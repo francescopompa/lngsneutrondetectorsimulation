@@ -1,0 +1,30 @@
+###################################
+## This is an alternative visualization macro
+## based on RayTracer. It produces 2-D images
+## from the direction set in this macro.
+## Such images may be utilized in publications and talks.
+## This is useful especially when other visualization
+## tools don't work.
+###################################
+
+# Set some default verbose
+#/control/verbose 2
+#/control/saveHistory
+/run/verbose 0
+/tracking/verbose 0
+/event/verbose 0
+#
+# Change the default number of threads (in multi-threaded mode)
+#/run/numberOfThreads 4
+#
+# Initialize kernel
+/run/initialize
+
+/vis/open RayTracer
+/vis/viewer/set/background ! ! ! 0
+/vis/viewer/set/upThetaPhi 10 0
+#/vis/viewer/set/viewpointThetaPhi 60 0
+/vis/viewer/set/viewpointVector 1 -1 0
+/vis/viewer/set/style surface
+/vis/drawVolume
+/vis/viewer/refresh

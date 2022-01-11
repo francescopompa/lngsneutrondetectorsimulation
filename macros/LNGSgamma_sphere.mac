@@ -1,0 +1,42 @@
+#This macro emits gammas isotropically from a spherical surface
+# The emission spectrum is taken from the article, entitled
+# "Gamma background measurements in the Gran Sasso National Laboratory"
+# by Dariusz Malczewski, Jan Kisiel and Jerzy Dorda, which seems to
+# be the most recent work in this type of measurements.
+# The distribution shown in Figure 2 (Location 4) is the basis
+# for the gamma energy spectrum. The measurement was taken in Hall A
+# of LNGS 16 m away from LVD and 70 cm above the concrete base
+# with a cylindirical HPGe (59 mm in length and 56.6 mm in diameter).
+# It resulted in the largest gamma rate among the other measurments
+# presented in the same paper (60 gammas/s, unshielded).
+# This rate corresponds to the rock gamma flux of roughly 0.4 gamma/cm2/s.
+# Set some default verbose
+/run/verbose 0
+/tracking/verbose 0
+/event/verbose 0
+
+# Initialize kernel
+/run/initialize
+
+/LNGS/analysis/outputFileDir ./SimulationOutput
+/LNGS/analysis/outputFileName gamma_LNGSRockGamma_24x24_1p25cm
+
+# source
+/gps/particle gamma
+
+# position-surface source (extended/exgps/macros/test06.mac)
+/gps/pos/type Surface
+/gps/pos/shape Sphere
+/gps/pos/centre 0 0 0 cm
+/gps/pos/radius 75 cm
+
+# angular distribution
+/gps/ang/type iso
+
+#energy
+/gps/ene/type Arb
+/gps/hist/file ./macros/spectra/LNGSRockGammaSpectrumMeV.dat
+/gps/hist/inter Lin
+
+/run/beamOn 50000
+exit

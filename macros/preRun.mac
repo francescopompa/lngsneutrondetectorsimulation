@@ -1,0 +1,45 @@
+#### Plastic Scintillator Dimensions
+/LNGS/detector/setScintBarLengthX 20. cm
+/LNGS/detector/setScintBarLengthY 2.5 cm
+/LNGS/detector/setScintBarLengthZ 2.5 cm
+
+#### Gdolinium and reflector thicknesses
+/LNGS/detector/setGdThickness 0.020 mm
+/LNGS/detector/setReflectorThickness 0.15 mm
+
+### Supermodule Pixelization
+/LNGS/detector/setNumberOfModulesY 2
+/LNGS/detector/setNumberOfModulesZ 2
+
+### Scintillator Supermodule Array Dimensions
+/LNGS/detector/setNumberOfSuperModulesY 6
+/LNGS/detector/setNumberOfSuperModulesZ 6
+
+### Air Gap Between Supermodules
+### To avoid tracking issues, do not set the air gap to zero, but to a tiny value instead.
+### If Checkers is chosen, set the z-air gap to 1.6 cm and y-air gap to 0.0001 mm
+### If Diamond is chosen, set both y-z air gaps to 0.0001 mm
+/LNGS/detector/setAirGapBetweenSuperModulesY 0.0001 mm
+/LNGS/detector/setAirGapBetweenSuperModulesZ 1.6 cm
+
+### Set the random seed for this run
+#/LNGS/run/setRandomSeed 819536
+
+### Turn on volume overlap checks
+/LNGS/detector/checkOverlap false
+
+### Add the PMT array to the detector geometry
+/LNGS/detector/assemblePMTArray false
+
+### Set the detector configuration (Diamond or Checkers)
+/LNGS/detector/setDetectorConfiguration Checkers
+
+### Show the time elapsed once in every N events
+/LNGS/event/setEventProgressFrequency 1000
+
+### Save only the steps with non-zero energy deposits in the output
+/LNGS/analysis/energyDepositsOnly true
+
+### Turn on Dicebox model for Gd and/or choose Photon Evaporation
+/LNGS/physics/setDiceboxGd true
+/LNGS/physics/setPhotonEvaporation true

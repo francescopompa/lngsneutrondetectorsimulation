@@ -1,0 +1,53 @@
+#ifndef LNGSNeutronDetectorEventDataStructure_HH
+#define LNGSNeutronDetectorEventDataStructure_HH 1
+
+#include <string>
+#include <vector>
+
+using std::string;
+using std::vector;
+
+class LNGSNeutronDetectorEventDataStructure
+{
+
+    public:
+        LNGSNeutronDetectorEventDataStructure();
+	~LNGSNeutronDetectorEventDataStructure();
+
+    public:
+        void Clear(); // To clear up all the vector
+
+    public:
+	
+        int eventNumber; // Self-explanatory
+//	int totalNumberOfEvents; // # of events per run
+//	int runID; // run ID assigned by G4
+
+	int numberOfScintSteps;
+	vector<string> *hitParticleName;
+	vector<string> *hitProcessName;
+        vector<string> *hitCreatorProcessName;
+	vector<string> *hitVolumeName;
+        vector<float> *hitTime_ns;
+        vector<float> *hitEnergyDeposit_keV;
+        vector<float> *hitEnergyKinetic_keV;
+	vector<int> *hitModuleNumber;
+	vector<int> *hitSuperModuleNumber;
+	vector<int> *hitTrackID;
+	vector<int> *hitParentID;
+
+        // Primary particle information
+	int numberOfPrimaries;
+        vector<string> *primaryParticleName;
+        vector<string> *primaryVolumeName;
+	vector<float> *primaryTime_ns;
+	vector<float> *primaryEnergy_keV;
+	vector<float> *primaryPositionX_mm;
+	vector<float> *primaryPositionY_mm;
+	vector<float> *primaryPositionZ_mm;
+	vector<float> *primaryDirectionX;
+	vector<float> *primaryDirectionY;
+	vector<float> *primaryDirectionZ;
+
+};
+#endif

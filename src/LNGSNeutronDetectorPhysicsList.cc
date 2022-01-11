@@ -1,0 +1,142 @@
+////////////////////////////////////////////////////////////////////////////////
+/*
+This class defines the list of physicsal procecess used for the detector
+simulation. The relevant physical processes are picked from G4's built-in
+physics container.
+********************************************************************************
+Change Log
+    Aug-23-2021 - Initial submission
+*/
+////////////////////////////////////////////////////////////////////////////////
+
+#include "LNGSNeutronDetectorPhysicsList.hh"
+#include "LNGSNeutronDetectorPhysicsListManager.hh"
+
+//Header files copy-pasted from a Darwin project
+//I will comment-out unnecessary ones later
+#include <iomanip>
+#include <vector>
+
+#include "globals.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4UnitsTable.hh"
+
+#include <G4OpticalPhysics.hh>
+#include <G4EmStandardPhysics.hh>
+#include <G4EmPenelopePhysics.hh>
+#include <G4EmExtraPhysics.hh>
+#include "G4EmLivermorePhysics.hh"
+#include <G4DecayPhysics.hh>
+#include "G4RadioactiveDecayPhysics.hh"
+#include <G4StoppingPhysics.hh>
+#include <G4NistManager.hh>
+#include <G4EmCalculator.hh>
+
+#include <G4HadronicProcessStore.hh>
+#include <G4ios.hh>
+#include "G4HadronElasticPhysicsHP.hh"
+//#include "G4HadronPhysicsFTFP_BERT_HP.hh"
+#include "G4HadronPhysicsQGSP_BIC_HP_Gd.hh" // new Gd model
+//#include "G4HadronPhysicsQGSP_BIC_HP.hh" // default inelastic physics list
+//#include "G4HadronPhysicsQGSP_BERT_HP.hh"
+//#include "G4HadronPhysicsQGSP_BERT.hh"
+#include "G4HadronInelasticQBBC.hh"
+#include "G4HadronPhysicsINCLXX.hh"
+#include "G4HadronPhysicsShielding.hh"
+#include "G4IonElasticPhysics.hh"
+#include "G4IonPhysics.hh"
+//#include "G4IonINCLXXPhysics.hh"
+
+#include "G4PhysListFactory.hh"
+#include "G4VModularPhysicsList.hh"
+
+// One can, in principle, choose "QGSP_BIC_HP" reference factory with all of its
+// physics lists therein.
+// This reference list is suitable for radiation protection and medical physics applications.
+// For the content of this reference physics list, check the link below:
+// https://github.com/Geant4/geant4/blob/v10.6.2/source/physics_lists/lists/src/QGSP_BIC_HP.cc
+// This reference list is suitable for radiation protection and medical physics applications.
+// In order to allow for the editing of individual physics lists and for a simpler main G4 script,,
+// I will instead register the
+// existing physics lists on the link above one-by-one manually, similar to Darwin simulations.
+
+// ADD THERMAL SCATTERING LATER!!!!
+// CHECK G4 MANUAL TO CHANGE DEFAULT CUT VALUES
+
+LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysicsList(){
+
+
+    physicsListManager = LNGSNeutronDetectorPhysicsListManager::GetInstance();	
+    VerboseLevel = 1;
+    SetVerboseLevel(VerboseLevel);
+
+    // Don't play with the intrinsic cut values at the moment
+    // GET BACK TO IT LATER!!!!
+//    defaultCutValue = 1.0 * mm; // Default number in Darwin simulation
+    
+    //Code snippet below from Darwin
+/*
+    cutForGamma    = defaultCutValue;
+    cutForElectron = defaultCutValue;
+    cutForPositron = defaultCutValue;
+*/
+    // Code snippet below from QGSP_BIC_HIP list
+/*
+    defaultCutValue = 0.7*CLHEP::mm;
+    SetCutValue(0, "proton");
+    SetVerboseLevel(ver);
+*/
+    // Apply QGSP_BIC_HIP defaults
+    myDefaultCutValue = 0.7*mm;
+    SetDefaultCutValue(myDefaultCutValue);
+    SetCutValue(0., "proton"); // Zero is the default for QGSP_BIC_HP. Dawrwin uses 1.*um for proton
+
+    //Currently no messenger is needed for this, hence commenting out
+//    m_pMessenger = new DarwinPhysicsMessenger(this);
+
+
+    // Turn off the optical physics at the moment
+/*    
+    /// G4OpticalPhysics
+    //  creates the following particles:
+    //  bosons:  G4OpticalPhoton
+    //  and adds the following physical processes to these particles:
+    //  G4OpAbsorption, G4OpRayleigh, G4OpMieHG, G4OpBoundaryProcess, G4OpWLS, G4Scintillation, G4Cerenkov
+    RegisterPhysics( OpticalPhysicsModel = new G4OpticalPhysics(VerboseLevel) );
+    ( (G4OpticalPhysics*) OpticalPhysicsModel )->Configure( kCerenkov, false);
+*/
+
+    // EM Standard Physics 
+    // The reference physics list used _option4. However, I will use the standard one!
+    // Darwin and other DM experiments use Livermore physics list.
+    // Then, follow the customs
+//    RegisterPhysics( new G4EmStandardPhysics(VerboseLevel, "") );
+    RegisterPhysics( new G4EmLivermorePhysics(VerboseLevel) );
+
+    // EM Extra Physics
+    // Synchroton Radiation & GN Physics
+    RegisterPhysics( new G4EmExtraPhysics(VerboseLevel) );
+
+    // Decays
+    RegisterPhysics( new G4DecayPhysics(VerboseLevel) );
+    RegisterPhysics( new G4RadioactiveDecayPhysics(VerboseLevel) );
+
+    // Hadron Elastic scattering
+    RegisterPhysics( new G4HadronElasticPhysicsHP(VerboseLevel) );
+
+    // Hadron Inelastic Physics
+    RegisterPhysics(  new G4HadronPhysicsQGSP_BIC_HP_Gd(VerboseLevel)); // with new Gd model
+
+    // Stopping Physics
+    RegisterPhysics( new G4StoppingPhysics(VerboseLevel) );
+
+    // Ion Physics
+    RegisterPhysics( new G4IonElasticPhysics(VerboseLevel) );
+    RegisterPhysics( new G4IonPhysics(VerboseLevel));
+
+
+}
+
+
+LNGSNeutronDetectorPhysicsList::~LNGSNeutronDetectorPhysicsList(){ ; }
+

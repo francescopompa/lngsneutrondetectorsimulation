@@ -1,0 +1,28 @@
+//------------------------------------
+//   LNGS Neutron Detector Parameters
+//   Based on lAR_Calorimetry example
+//------------------------------------
+
+//LabWorld dimensions
+labX = 6.*m;
+labY = 6.*m;
+labZ = 6.*m;
+
+//Dimensions for scintillator modules
+scintBarX = 20.*cm;
+scintBarY = 1.*cm;
+scintBarZ = 1.*cm;
+thicknessGd = 0.025*mm;
+thicknessReflector = 0.26*mm; // Based on LZ reflector
+
+//Pixels in each super modules
+nModulesY = 1;
+nModulesZ = 1;
+
+// Supermodule granularity
+nSuperModulesY = 4;
+nSuperModulesZ = 4;
+
+// Air gap
+airGapBetweenSuperModulesY = 0.*cm;
+airGapBetweenSuperModulesZ = 0.*cm;

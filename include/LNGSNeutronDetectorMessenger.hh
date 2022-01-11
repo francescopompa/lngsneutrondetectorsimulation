@@ -1,0 +1,62 @@
+#ifndef LNGSNeutronDetectorMessenger_HH
+#define LNGSNeutronDetectorMessenger_HH 1
+
+//
+// Geant4 Includes
+//
+#include "globals.hh"
+#include "G4UImessenger.hh"
+
+//
+// Geant4 Class Forwarding
+//
+class G4UIcommand;
+class G4UIdirectory;
+class G4UIcmdWithAnInteger;
+class G4UIcmdWithoutParameter;
+class G4UIcmdWithAString;
+class G4UIcmdWithABool;
+class G4UIcmdWithADoubleAndUnit;
+class G4UIcmdWithADouble;
+
+//
+// Project Class Forwarding
+//
+class LNGSNeutronDetectorConstruction;
+
+class LNGSNeutronDetectorMessenger: public G4UImessenger
+{
+    public:
+        LNGSNeutronDetectorMessenger(LNGSNeutronDetectorConstruction* pDetectorConstruction);
+	~LNGSNeutronDetectorMessenger();
+	void SetNewValue(G4UIcommand *command, G4String newValue);
+
+    private:
+	LNGSNeutronDetectorConstruction* detectorConstruction;
+	G4UIdirectory *detectorCmdDir;
+
+	G4UIcmdWithADoubleAndUnit *detectorScintBarLengthXCmd; 
+	G4UIcmdWithADoubleAndUnit *detectorScintBarLengthYCmd; 
+	G4UIcmdWithADoubleAndUnit *detectorScintBarLengthZCmd; 
+
+	G4UIcmdWithADoubleAndUnit *detectorGdThicknessCmd;
+	G4UIcmdWithADoubleAndUnit *detectorReflectorThicknessCmd;
+
+        G4UIcmdWithAnInteger *detectorNumberOfModulesYCmd;
+        G4UIcmdWithAnInteger *detectorNumberOfModulesZCmd;
+
+        G4UIcmdWithAnInteger *detectorNumberOfSuperModulesYCmd;
+        G4UIcmdWithAnInteger *detectorNumberOfSuperModulesZCmd;
+
+        G4UIcmdWithADoubleAndUnit *detectorAirGapBetweenSuperModulesYCmd;
+        G4UIcmdWithADoubleAndUnit *detectorAirGapBetweenSuperModulesZCmd;
+
+	G4UIcmdWithABool* detectorOverlapCheckCmd;	
+	G4UIcmdWithABool* detectorPMTAssemblyCmd;
+
+        G4UIcmdWithAString* detectorConfigurationCmd;	
+
+};
+
+#endif
+

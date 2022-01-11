@@ -1,0 +1,257 @@
+///////////////////////////////////////////////////////////////////////////////
+/*
+This is the analysis manager class for the LNGS neutron detector simulation,
+which is based on Darwin simulations. Its main duty is to transfer the
+physical quantities to an output ROOT file.
+********************************************************************************
+Change Log
+    Sep-16-2021 - Initial submission
+    Oct-26-2021 - Primary particle, eventID, trackID, parentID and kinetic energy
+                  information are added.
+    Oct-29-2021 - The run macros are stored in the output ROOT file.
+*/
+////////////////////////////////////////////////////////////////////////////////
+
+//Project Header Files
+#include "LNGSNeutronDetectorScintillatorModuleHit.hh"
+#include "LNGSNeutronDetectorEventDataStructure.hh"
+#include "LNGSNeutronDetectorAnalysisManager.hh"
+
+//C++ Header Files
+#include <numeric>
+#include <vector>
+#include <cmath>
+
+//Root Header Files
+#include <TROOT.h>
+#include <TFile.h>
+#include <TTree.h>
+
+//G4 Header Files
+#include <G4SDManager.hh>
+#include <G4Run.hh>
+#include <G4Event.hh>
+#include <G4Step.hh>
+#include <G4HCofThisEvent.hh>
+#include <G4SystemOfUnits.hh>
+#include <G4Navigator.hh>
+#include <G4PrimaryParticle.hh>
+#include <G4PrimaryVertex.hh>
+#include <G4TransportationManager.hh>
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        LNGSNeutronDetectorAnalysisManager()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+LNGSNeutronDetectorAnalysisManager::LNGSNeutronDetectorAnalysisManager()
+{
+
+    outputFileName="output";
+    outputFileDir=".";
+    saveNonZeroEnergyDepositsOnly=true;    
+    iScintillatorModuleHitsCollectionID = -1;
+    eventDataStructure = new LNGSNeutronDetectorEventDataStructure();        
+    pAnalysisMessenger = new LNGSNeutronDetectorAnalysisMessenger(this);
+
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        ~LNGSNeutronDetectorAnalysisManager()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+LNGSNeutronDetectorAnalysisManager::~LNGSNeutronDetectorAnalysisManager()
+{
+    delete pAnalysisMessenger;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        BeginOfRun()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long seed)
+{
+
+    G4String rootFileName = rootOutputFileName();
+    G4cout << "Saving the output in " << rootFileName << G4endl;
+
+    SetNumberOfEvents(pRun->GetNumberOfEventToBeProcessed());
+    SetSeedNumber(seed);
+
+    outputFile = new TFile(rootFileName.c_str(), "RECREATE"); // Output ROOT file definition
+
+    runDir = outputFile->mkdir("run");
+    runDir->cd();
+
+    numberOfEventsParam = new TParameter<int>("nEvents", numberOfEvents);
+    numberOfEventsParam->Write();
+
+    seedNumberParam = new TParameter<long>("seedNum", seedNumber);
+    G4cout << "Seed number in Analysis Manager = " << seedNumber << G4endl;
+    seedNumberParam->Write();
+
+    for(unsigned int i=0; i<macroList.size(); i++)
+        macroList[i]->Write(); // The macro files are saved under run directory.
+
+    outputFile->cd();
+
+    eventsDir = outputFile->mkdir("events");
+    eventsDir->cd();
+
+    outputEventTree = new TTree("events", "Tree containing event data for LNGS Neutron Detector");
+
+    gROOT->ProcessLine("#include <vector>"); // We have vectors to read out
+
+    // Event information
+    outputEventTree->Branch("eventNumber", &eventDataStructure->eventNumber, "eventNumber/I");
+
+    // Hit information
+    outputEventTree->Branch("numberOfScintSteps", &eventDataStructure->numberOfScintSteps, "numberOfScintSteps/I");
+    outputEventTree->Branch("stepParticleName", "vector<string>",  &eventDataStructure->hitParticleName);
+    outputEventTree->Branch("stepCreatorProcessName", "vector<string>",  &eventDataStructure->hitCreatorProcessName);
+    outputEventTree->Branch("stepVolumeName", "vector<string>",  &eventDataStructure->hitVolumeName);
+    outputEventTree->Branch("stepTime_ns", "vector<float>",  &eventDataStructure->hitTime_ns);
+    outputEventTree->Branch("stepEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitEnergyDeposit_keV);
+    outputEventTree->Branch("stepEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitEnergyKinetic_keV);
+    outputEventTree->Branch("stepModuleNumber", "vector<int>", &eventDataStructure->hitModuleNumber);
+    outputEventTree->Branch("stepSuperModuleNumber", "vector<int>", &eventDataStructure->hitSuperModuleNumber);
+    outputEventTree->Branch("stepTrackID", "vector<int>", &eventDataStructure->hitTrackID);
+    outputEventTree->Branch("stepParentID", "vector<int>", &eventDataStructure->hitParentID);
+
+    // Primary particle information
+    outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");
+    outputEventTree->Branch("primaryParticleName", "vector<string>", eventDataStructure->primaryParticleName);
+    outputEventTree->Branch("primaryVolumeName", "vector<string>", eventDataStructure->primaryVolumeName);
+    outputEventTree->Branch("primaryTime_ns", "vector<float>", eventDataStructure->primaryTime_ns);
+    outputEventTree->Branch("primaryEnergy_keV", "vector<float>", eventDataStructure->primaryEnergy_keV);
+    outputEventTree->Branch("primaryPositionX_mm", "vector<float>", eventDataStructure->primaryPositionX_mm);
+    outputEventTree->Branch("primaryPositionY_mm", "vector<float>", eventDataStructure->primaryPositionY_mm);
+    outputEventTree->Branch("primaryPositionZ_mm", "vector<float>", eventDataStructure->primaryPositionZ_mm);
+    outputEventTree->Branch("primaryDirectionX", "vector<float>", eventDataStructure->primaryDirectionX);
+    outputEventTree->Branch("primaryDirectionY", "vector<float>", eventDataStructure->primaryDirectionY);
+    outputEventTree->Branch("primaryDirectionZ", "vector<float>", eventDataStructure->primaryDirectionZ);
+
+    outputFile->cd();
+
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        EndOfRun()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+void LNGSNeutronDetectorAnalysisManager::EndOfRun(const G4Run *)
+{
+
+    outputFile->cd();
+    outputFile->Write();
+    outputFile->Close();
+
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        BeginOfEvent()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
+{
+
+    if(iScintillatorModuleHitsCollectionID == -1){
+        G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
+        iScintillatorModuleHitsCollectionID = pSDManager->GetCollectionID("ScintillatorModuleHitsCollection");
+    }
+
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        EndOfEvent()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
+{
+
+    eventsDir->cd();
+//    outputFile->cd();
+    G4HCofThisEvent* pHCofThisEvent = pEvent->GetHCofThisEvent();
+    LNGSNeutronDetectorScintillatorModuleHitsCollection *pScintModuleHitsCollection = 0;
+
+    G4int nScintHits = 0;
+    G4int nScintSteps = 0;
+
+    if(pHCofThisEvent){
+ 
+        if(iScintillatorModuleHitsCollectionID != -1){
+        
+            pScintModuleHitsCollection = (LNGSNeutronDetectorScintillatorModuleHitsCollection *)(pHCofThisEvent->GetHC(iScintillatorModuleHitsCollectionID));
+            nScintHits = (pScintModuleHitsCollection)?(pScintModuleHitsCollection->entries()):(0);
+        }
+    }
+
+    // Fill up the data structure
+    G4double energyDep = 0.;
+    
+    if (nScintHits){
+    
+        // Loop over scintillator module hits
+	for (G4int i=0; i<nScintHits; i++){
+            LNGSNeutronDetectorScintillatorModuleHit *pHit = (*pScintModuleHitsCollection)[i];
+	    energyDep = pHit->GetEnergyDeposit()/keV; // energy deposit in this hit
+            if ( saveNonZeroEnergyDepositsOnly && !energyDep ) continue; // ignore zero energy deposits
+            eventDataStructure->hitParticleName->push_back(pHit->GetParticleName());
+            eventDataStructure->hitCreatorProcessName->push_back(pHit->GetCreatorProcessName());
+            eventDataStructure->hitVolumeName->push_back(pHit->GetVolumeName());
+            eventDataStructure->hitEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
+            eventDataStructure->hitEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
+            eventDataStructure->hitTime_ns->push_back(pHit->GetTime()/ns);
+	    eventDataStructure->hitModuleNumber->push_back(pHit->GetModuleNumber());
+	    eventDataStructure->hitSuperModuleNumber->push_back(pHit->GetSuperModuleNumber());
+	    eventDataStructure->hitTrackID->push_back(pHit->GetTrackID());
+	    eventDataStructure->hitParentID->push_back(pHit->GetParentID());
+	    nScintSteps++;
+	}
+
+    }
+
+    // Step number information
+    eventDataStructure->numberOfScintSteps=nScintSteps;	    
+    // Event information
+    eventDataStructure->eventNumber = pEvent->GetEventID();
+
+    // Primary particle information
+    G4int numberOfPrimaryVertex = pEvent->GetNumberOfPrimaryVertex();
+    for (G4int i = 0; i < numberOfPrimaryVertex; ++i)
+    {
+        G4PrimaryVertex* primaryVertex(pEvent->GetPrimaryVertex(i));
+        G4int numberOfParticle = primaryVertex->GetNumberOfParticle();
+	eventDataStructure->numberOfPrimaries = numberOfParticle;
+        for (G4int j = 0; j < numberOfParticle; ++j)
+        {
+            G4PrimaryParticle* primary(primaryVertex->GetPrimary(j));
+	    eventDataStructure->primaryParticleName->push_back(primary->GetParticleDefinition()->GetParticleName());
+	    // Volume name
+            G4Navigator* g4Navigator = G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking();
+            const G4VPhysicalVolume* pv = g4Navigator->LocateGlobalPointAndSetup(primaryVertex->GetPosition(), nullptr, false, true);
+	    eventDataStructure->primaryVolumeName->push_back(pv->GetName());
+	    eventDataStructure->primaryTime_ns->push_back(primaryVertex->GetT0() / ns);
+	    eventDataStructure->primaryEnergy_keV->push_back(primary->GetKineticEnergy() / keV);
+	    eventDataStructure->primaryPositionX_mm->push_back(primaryVertex->GetX0() / mm);
+	    eventDataStructure->primaryPositionY_mm->push_back(primaryVertex->GetY0() / mm);
+	    eventDataStructure->primaryPositionZ_mm->push_back(primaryVertex->GetZ0() / mm);
+	    eventDataStructure->primaryDirectionX->push_back(primary->GetMomentumDirection().x());
+	    eventDataStructure->primaryDirectionY->push_back(primary->GetMomentumDirection().y());
+	    eventDataStructure->primaryDirectionZ->push_back(primary->GetMomentumDirection().z());
+        }	
+    }
+
+    // Fill up the ROOT tree
+    outputEventTree->Fill();
+
+    eventDataStructure->Clear();
+    outputFile->cd();
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        Step()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+void LNGSNeutronDetectorAnalysisManager::Step(const G4Step *)
+{
+}

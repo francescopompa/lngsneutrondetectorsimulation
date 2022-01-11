@@ -1,0 +1,128 @@
+///////////////////////////////////////////////////////////////////////////////
+/*
+This Geant4 ROOT ouput formatting class is basedn on Darwin simulations.
+This class hosts the reduced quantities inferred from G4 hits.
+Later these quantities will be called by Analysis Manager class, which will
+save them to a ROOT file on event-by-event basis.
+Eventually, this event tree will contain hit information not only from
+scintillator modules but also from PMTs.
+********************************************************************************
+Change Log
+    Sep-16-2021 - Initial submission
+    Oct-25-2021 - Primary particle and module number (with hits) added
+    Oct-26-2021 - TrackID and ParentID information added
+    Dec-3-2021  - Supermodule number added
+*/
+////////////////////////////////////////////////////////////////////////////////
+
+#include "LNGSNeutronDetectorEventDataStructure.hh"
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        LNGSNeutronDetectorEventDataStructure()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
+{
+
+    // Event Information
+    eventNumber=0;	
+
+    // Hit information	
+    numberOfScintSteps=0;
+    hitParticleName = new vector<string>;
+    hitVolumeName = new vector<string>;
+    hitProcessName = new vector<string>;
+    hitCreatorProcessName = new vector<string>;
+    hitTime_ns = new vector<float>; 
+    hitEnergyDeposit_keV = new vector<float>;
+    hitEnergyKinetic_keV = new vector<float>;
+    hitModuleNumber = new vector<int>;
+    hitSuperModuleNumber = new vector<int>;
+    hitTrackID = new vector<int>;
+    hitParentID = new vector<int>;
+
+    //Primary information
+    numberOfPrimaries=0;
+    primaryParticleName = new vector<string>;
+    primaryVolumeName = new vector<string>;
+    primaryTime_ns = new vector<float>;
+    primaryEnergy_keV = new vector<float>;
+    primaryPositionX_mm = new vector<float>;
+    primaryPositionY_mm = new vector<float>;
+    primaryPositionZ_mm = new vector<float>;
+    primaryDirectionX = new vector<float>;
+    primaryDirectionY = new vector<float>;
+    primaryDirectionZ = new vector<float>;
+        
+}
+
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        ~LNGSNeutronDetectorEventDataStructure()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
+{
+
+    delete hitParticleName;
+    delete hitVolumeName;
+    delete hitProcessName;
+    delete hitCreatorProcessName;
+    delete hitTime_ns;
+    delete hitEnergyDeposit_keV;
+    delete hitEnergyKinetic_keV;
+    delete hitModuleNumber;
+    delete hitSuperModuleNumber;
+    delete hitTrackID;
+    delete hitParentID;
+
+    delete primaryParticleName;
+    delete primaryVolumeName;
+    delete primaryTime_ns;
+    delete primaryEnergy_keV;
+    delete primaryPositionX_mm;
+    delete primaryPositionY_mm;
+    delete primaryPositionZ_mm;
+    delete primaryDirectionX;
+    delete primaryDirectionY;
+    delete primaryDirectionZ;
+
+}
+
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        Clear()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
+void LNGSNeutronDetectorEventDataStructure::Clear()
+{
+
+    eventNumber=0;
+
+    numberOfScintSteps=0;
+    hitParticleName->clear();
+    hitVolumeName->clear();
+    hitProcessName->clear();
+    hitCreatorProcessName->clear();
+    hitTime_ns->clear();
+    hitEnergyDeposit_keV->clear();
+    hitEnergyKinetic_keV->clear();
+    hitModuleNumber->clear();
+    hitSuperModuleNumber->clear();
+    hitTrackID->clear();
+    hitParentID->clear();
+
+    numberOfPrimaries=0;
+    primaryParticleName->clear();
+    primaryVolumeName->clear();
+    primaryTime_ns->clear();
+    primaryEnergy_keV->clear();
+    primaryPositionX_mm->clear();
+    primaryPositionY_mm->clear();
+    primaryPositionZ_mm->clear();
+    primaryDirectionX->clear();
+    primaryDirectionY->clear();
+    primaryDirectionZ->clear();
+
+}
+

@@ -1,0 +1,37 @@
+
+#ifndef LNGSNeutronDetectorMaterials_HH
+#define LNGSNeutronDetectorMaterials_HH 1
+
+#include "G4Material.hh"
+#include "G4MaterialTable.hh"
+#include "G4Element.hh"
+#include "G4Isotope.hh"
+#include "G4VisAttributes.hh"
+#include "globals.hh"
+
+class LNGSNeutronDetectorMaterials
+{
+
+    public:
+        
+        LNGSNeutronDetectorMaterials();
+        ~LNGSNeutronDetectorMaterials();
+        static LNGSNeutronDetectorMaterials * ptrMaterials;	
+        static LNGSNeutronDetectorMaterials * GetInstance();
+	G4Material * GetMaterial(G4String);
+	G4VisAttributes * GetVisAttributes(G4String);
+	void PrintMaterials();
+
+    private:
+        
+        G4Element *Hydrogen, *Carbon, *Oxygen;
+	G4Material *Air, *Lead, *Gadolinium, *PVT, *Vacuum;
+	G4Material *PVTGdDoped, *AluminizedMylar, *Tyvek;
+	G4Material *BorosilicateGlass, *Bialkali, *Kovar, *Ceramic;
+	G4Material *Steel, *NiFeAlloy, *Polyethylene;
+	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
+	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
+	G4VisAttributes *LGreen, *Brown;	
+
+};
+#endif
