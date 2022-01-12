@@ -1,7 +1,11 @@
 ////////////////////////////////////////////////////////////////////////////////
 /*
-This class is to  define the neutron capture model manager, which sets the capture
-models in the G4ParticleHPCaptureFS_Gd class.
+This class is a movable physics list manager, which can set the capture
+models in the G4ParticleHPCaptureFS_Gd class and also edit the defaults
+in the LNGSNeutronDetectorPhysicsList.cc class. By nature,
+the class is instantiated as a shared pointer across different classes.
+The physics list messenger is connected to this manager,
+rather than the physics list class itself.
 ********************************************************************************
 Change log
     Dec-10-2021 - Initial submission
@@ -10,8 +14,6 @@ Change log
 
 // Project Includes
 #include "LNGSNeutronDetectorPhysicsListManager.hh"
-
-//LNGSNeutronDetectorPhysicsListManager *LNGSNeutronDetectorPhysicsListManager::ptrPhysicsListManager = NULL;
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 //                  LNGSNeutronDetectorPhysicsListManager()
@@ -32,12 +34,6 @@ LNGSNeutronDetectorPhysicsListManager::LNGSNeutronDetectorPhysicsListManager()
 
 std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> LNGSNeutronDetectorPhysicsListManager::GetInstance()
 {
-/*
-    if (ptrPhysicsListManager == NULL){
-        ptrPhysicsListManager = new LNGSNeutronDetectorPhysicsListManager();
-    }
-    return ptrPhysicsListManager;
-*/
 
     static std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> instance(new LNGSNeutronDetectorPhysicsListManager());
     return instance;    
@@ -50,5 +46,7 @@ std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> LNGSNeutronDetectorPhysic
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 LNGSNeutronDetectorPhysicsListManager::~LNGSNeutronDetectorPhysicsListManager()
 {
+// Trying to delete the messenger gives seg-faults.
+// Thus, the line below must be commented out.	
 //    delete pPhysicsListMessenger;	
 }	

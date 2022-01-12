@@ -19,18 +19,8 @@ class LNGSNeutronDetectorPhysicsListManager
         ~LNGSNeutronDetectorPhysicsListManager();
 	//  Get instance
         static std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> GetInstance();
-//        static LNGSNeutronDetectorCaptureModelManager* ptrCaptureModelManager;
-//        static LNGSNeutronDetectorCaptureModelManager* GetInstance();
-/*
-        // this is a singleton, no copy or assignment!
-        BaccManager(BaccManager const&) = delete;
-        void operator=(BaccManager const&) = delete;
-        ~BaccManager();
 
-    //  General methods
-    static std::shared_ptr<BaccManager> GetManager();
-*/
-        G4bool GetDiceboxGd(){return useDiceboxGd;}
+	G4bool GetDiceboxGd(){return useDiceboxGd;}
 	void SetDiceboxGd(G4bool val){useDiceboxGd = val;}
 
 	G4bool GetPhotonEvaporation(){return usePhotonEvaporation;}
