@@ -1,48 +1,53 @@
-
 #ifndef LNGSNeutronDetectorPhysicsList_HH
 #define LNGSNeutronDetectorPhysicsList_HH 1
-
-#include "G4VModularPhysicsList.hh"
-//#include "DarwinPhysicsMessenger.hh"
-#include "globals.hh"
-
+//
+// C++ Includes
+//
 #include <vector>
-using namespace std;
-
+#include <memory>
+//
+// Geant4 Includes
+//
+#include "G4VModularPhysicsList.hh"
+#include "globals.hh"
+//
+// Project Includes and Class Forwarding
+//
+#include "LNGSNeutronDetectorPhysicsListMessenger.hh"
 class LNGSNeutronDetectorPhysicsListManager;
+
+using namespace std;
 
 class LNGSNeutronDetectorPhysicsList: public G4VModularPhysicsList
 {
 
-public:
-    LNGSNeutronDetectorPhysicsList();
-    virtual ~LNGSNeutronDetectorPhysicsList(); // virtual expression is in QGSP_BIC.hh file
+    public:
+        LNGSNeutronDetectorPhysicsList();
+        virtual ~LNGSNeutronDetectorPhysicsList(); // virtual expression is in QGSP_BIC.hh file
 
-public:
-//  void SetCuts();
+    public:
+        //  void SetCuts();
 
-  // functions for the messenger interface
-//  void SetCerenkov(G4bool useCerenkov);
-//  void SetEMlowEnergyModel(G4String theModel);
-//  void SetHadronicModel(G4String theModel);
+        // Functions for the messenger interface
+        void SetDiceboxGd(G4bool);
+        void SetPhotonEvaporation(G4bool);
 
-private:
+    private:
 
-    std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> physicsListManager;
-//  G4VPhysicsConstructor *OpticalPhysicsModel;
+        std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> physicsListManager;
+    //  G4VPhysicsConstructor *OpticalPhysicsModel;
 
+        G4double myDefaultCutValue;
+/*
+        // Copy-paste below from Darwin
+  	G4double defaultCutValue;
+  	G4double cutForGamma;
+  	G4double cutForElectron;
+  	G4double cutForPositron;
+*/
+        G4int VerboseLevel;
+        LNGSNeutronDetectorPhysicsListMessenger *physicsListMessenger;
 
-    G4double myDefaultCutValue; //
-//  G4double cutForGamma;
-//  G4double cutForElectron;
-//  G4double cutForPositron;
-
-    G4int VerboseLevel;
-
-//  DarwinPhysicsMessenger *m_pMessenger;
-//  G4String m_hEMlowEnergyModel;
-//  G4String m_hHadronicModel;
-//  G4bool m_bCerenkov;
 };
 #endif
 

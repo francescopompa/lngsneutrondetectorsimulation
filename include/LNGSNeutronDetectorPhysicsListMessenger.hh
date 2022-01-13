@@ -1,11 +1,5 @@
 #ifndef LNGSNeutronDetectorPhysicsListMessenger_HH
 #define LNGSNeutronDetectorPhysicsListMessenger_HH 1
-
-//
-// C++ Includes
-//
-#include <memory>
-
 //
 // Geant4 Includes
 //
@@ -22,18 +16,18 @@ class G4UIcmdWithABool;
 //
 // Project Class Forwarding
 //
-class LNGSNeutronDetectorPhysicsListManager;
+class LNGSNeutronDetectorPhysicsList;
 
 class LNGSNeutronDetectorPhysicsListMessenger: public G4UImessenger
 {
     public:
-        LNGSNeutronDetectorPhysicsListMessenger(LNGSNeutronDetectorPhysicsListManager* pPhysicsListManager);
+        LNGSNeutronDetectorPhysicsListMessenger(LNGSNeutronDetectorPhysicsList* pPhysicsList);
         ~LNGSNeutronDetectorPhysicsListMessenger();
         void SetNewValue(G4UIcommand *command, G4String newValue);
 
     private:
-	std::shared_ptr <LNGSNeutronDetectorPhysicsListManager> physicsListManager;
-        G4UIdirectory *physicsCmdDir;
+        LNGSNeutronDetectorPhysicsList* physicsList;
+	G4UIdirectory *physicsCmdDir;
 
         G4UIcmdWithABool* setDiceboxGdCmd;
         G4UIcmdWithABool* setPhotonEvaporationCmd;
@@ -41,4 +35,3 @@ class LNGSNeutronDetectorPhysicsListMessenger: public G4UImessenger
 };
 
 #endif
-

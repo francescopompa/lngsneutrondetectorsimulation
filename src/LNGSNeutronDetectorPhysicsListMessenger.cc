@@ -1,11 +1,10 @@
 ////////////////////////////////////////////////////////////////////////////////
 /*
-This class is to  define the neutron capture model messenger, which allows
-us to switch between final state (G4 default), photon evaporation and
-Dicebox-based neutron capture models.
+This class describes the physics list  messenger.
 ********************************************************************************
 Change log
     Dec-10-2021 - Initial submission
+    Jan-13-2022 - This class is now tied to the physics list not the manager
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -14,15 +13,15 @@ Change log
 #include "G4UIdirectory.hh"
 
 // Project Header Files
-#include "LNGSNeutronDetectorPhysicsListManager.hh"
+#include "LNGSNeutronDetectorPhysicsList.hh"
 #include "LNGSNeutronDetectorPhysicsListMessenger.hh"
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 //                  LNGSNeutronDetectorPhysicsListMessenger()
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 
-LNGSNeutronDetectorPhysicsListMessenger::LNGSNeutronDetectorPhysicsListMessenger(LNGSNeutronDetectorPhysicsListManager *pPhysicsListManager)
-:physicsListManager(pPhysicsListManager)
+LNGSNeutronDetectorPhysicsListMessenger::LNGSNeutronDetectorPhysicsListMessenger(LNGSNeutronDetectorPhysicsList *pPhysicsList)
+:physicsList(pPhysicsList)
 {
 
     physicsCmdDir = new G4UIdirectory("/LNGS/capture/");
@@ -57,8 +56,8 @@ void LNGSNeutronDetectorPhysicsListMessenger::SetNewValue(G4UIcommand* command, 
 {
 
     if (command==setDiceboxGdCmd)
-       	physicsListManager->SetDiceboxGd(setDiceboxGdCmd->GetNewBoolValue(newValue));    
+       	physicsList->SetDiceboxGd(setDiceboxGdCmd->GetNewBoolValue(newValue));    
     if (command==setPhotonEvaporationCmd)
-       	physicsListManager->SetPhotonEvaporation(setPhotonEvaporationCmd->GetNewBoolValue(newValue));    
+       	physicsList->SetPhotonEvaporation(setPhotonEvaporationCmd->GetNewBoolValue(newValue));    
 
 }	

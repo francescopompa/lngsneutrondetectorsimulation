@@ -1,9 +1,13 @@
 #ifndef LNGSNeutronDetectorPhysicsListManager_HH
 #define LNGSNeutronDetectorPhysicsListManager_HH 1
-
+//
+// C++ Includes
+//
 #include <memory>
+//
+// Geant4 Includes
+//
 #include "globals.hh"
-#include "LNGSNeutronDetectorPhysicsListMessenger.hh"
 
 class LNGSNeutronDetectorPhysicsListManager
 {
@@ -34,7 +38,6 @@ class LNGSNeutronDetectorPhysicsListManager
         G4bool useDiceboxGd;
         G4bool usePhotonEvaporation;
         G4bool useFinalState; // This may be reduntant to define, but anyways
-        LNGSNeutronDetectorPhysicsListMessenger *pPhysicsListMessenger;	
 
 };
 #endif

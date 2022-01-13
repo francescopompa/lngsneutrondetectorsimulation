@@ -1,11 +1,12 @@
 ////////////////////////////////////////////////////////////////////////////////
 /*
-This class defines the list of physicsal procecess used for the detector
+This class defines the list of physical processes used for the detector
 simulation. The relevant physical processes are picked from G4's built-in
 physics container.
 ********************************************************************************
 Change Log
     Aug-23-2021 - Initial submission
+    Jan-13-2022 - Both physics list manager and messenger are now attached
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -63,25 +64,28 @@ Change Log
 // ADD THERMAL SCATTERING LATER!!!!
 // CHECK G4 MANUAL TO CHANGE DEFAULT CUT VALUES
 
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  LNGSNeutronDetectorPhysicsList()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+
 LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysicsList(){
 
-
     physicsListManager = LNGSNeutronDetectorPhysicsListManager::GetInstance();	
+    physicsListMessenger = new LNGSNeutronDetectorPhysicsListMessenger(this);
     VerboseLevel = 1;
     SetVerboseLevel(VerboseLevel);
 
     // Don't play with the intrinsic cut values at the moment
-    // GET BACK TO IT LATER!!!!
+    // GET BACK TO THIS LATER!!!!
 //    defaultCutValue = 1.0 * mm; // Default number in Darwin simulation
     
-    //Code snippet below from Darwin
 /*
+    //Code snippet below from Darwin
     cutForGamma    = defaultCutValue;
     cutForElectron = defaultCutValue;
     cutForPositron = defaultCutValue;
-*/
+
     // Code snippet below from QGSP_BIC_HIP list
-/*
     defaultCutValue = 0.7*CLHEP::mm;
     SetCutValue(0, "proton");
     SetVerboseLevel(ver);
@@ -90,10 +94,6 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     myDefaultCutValue = 0.7*mm;
     SetDefaultCutValue(myDefaultCutValue);
     SetCutValue(0., "proton"); // Zero is the default for QGSP_BIC_HP. Dawrwin uses 1.*um for proton
-
-    //Currently no messenger is needed for this, hence commenting out
-//    m_pMessenger = new DarwinPhysicsMessenger(this);
-
 
     // Turn off the optical physics at the moment
 /*    
@@ -138,5 +138,27 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
 }
 
 
-LNGSNeutronDetectorPhysicsList::~LNGSNeutronDetectorPhysicsList(){ ; }
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  ~LNGSNeutronDetectorPhysicsList()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+LNGSNeutronDetectorPhysicsList::~LNGSNeutronDetectorPhysicsList()
+{
+    delete physicsListMessenger;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  SetDiceboxGd()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorPhysicsList::SetDiceboxGd(G4bool val)
+{
+    physicsListManager->SetDiceboxGd(val);    
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  SetPhotonEvaporation()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorPhysicsList::SetPhotonEvaporation(G4bool val)
+{
+    physicsListManager->SetPhotonEvaporation(val);    
+}
 
