@@ -43,3 +43,11 @@
 ### Turn on Dicebox model for Gd and/or choose Photon Evaporation
 /LNGS/physics/setDiceboxGd true
 /LNGS/physics/setPhotonEvaporation true
+
+### Turn on/off scintillation and Cerenkov light
+### For energy-only sims, turn them both off
+### These commands disable just optical photon generation from gamma/electrons
+### If optical photons are generated as primary particles,
+### absorption/reflection/boundary processes will not be impacted.
+/LNGS/physics/setScintillation false
+/LNGS/physics/setCerenkov false

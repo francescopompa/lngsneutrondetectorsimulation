@@ -31,6 +31,8 @@ class LNGSNeutronDetectorPhysicsListMessenger: public G4UImessenger
 
         G4UIcmdWithABool* setDiceboxGdCmd;
         G4UIcmdWithABool* setPhotonEvaporationCmd;
+        G4UIcmdWithABool* setScintillationCmd;
+        G4UIcmdWithABool* setCerenkovCmd;
 
 };
 
