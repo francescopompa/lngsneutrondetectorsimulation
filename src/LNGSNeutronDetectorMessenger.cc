@@ -7,7 +7,8 @@ Change log
     Oct-6-2021 - Initial submission
     Dec-3-2021 - Supermodule dimensions and the air gap between them
     		 can now be set with macro commands.
-    Jan-7-2022 - PMT array can be switched on/off		 
+    Jan-7-2022 - PMT array can be switched on/off
+    Jan-16-2022 - Reflectivity and absorption length commands in place    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -91,6 +92,13 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorConfigurationCmd->SetGuidance("Switch between Diamond (PMTs on one side) and Checkers (PMTs on both sides) geometry configurations");
     detectorConfigurationCmd->AvailableForStates(G4State_PreInit, G4State_Idle); 
 
+    detectorScintAbsLengthCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setScintAbsLength", this);
+    detectorScintAbsLengthCmd->SetGuidance("Setting the absorption length for the plastic scintillator");
+    detectorScintAbsLengthCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorAlMylarReflectivityCmd = new G4UIcmdWithADouble("/LNGS/detector/setAlMylarReflectivity", this);
+    detectorAlMylarReflectivityCmd->SetGuidance("Setting the reflectivity of the aluminized mylar reflector");
+    detectorAlMylarReflectivityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -115,6 +123,8 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorOverlapCheckCmd;
     delete detectorPMTAssemblyCmd;
     delete detectorConfigurationCmd;
+    delete detectorScintAbsLengthCmd;
+    delete detectorAlMylarReflectivityCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -166,4 +176,9 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
     if (command==detectorConfigurationCmd)
         detectorConstruction->SetDetectorConfiguration(newValue);
 
+    if (command==detectorScintAbsLengthCmd)
+        detectorConstruction->SetScintillatorAbsLength(detectorScintAbsLengthCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorAlMylarReflectivityCmd)
+        detectorConstruction->SetAlMylarReflectivity(detectorAlMylarReflectivityCmd->GetNewDoubleValue(newValue));	    
 }

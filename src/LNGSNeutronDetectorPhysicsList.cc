@@ -102,7 +102,7 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     //  bosons:  G4OpticalPhoton
     //  and adds the following physical processes to these particles:
     //  G4OpAbsorption, G4OpRayleigh, G4OpMieHG, G4OpBoundaryProcess, G4OpWLS, G4Scintillation, G4Cerenkov
-    RegisterPhysics( OpticalPhysicsModel = new G4OpticalPhysics(VerboseLevel) );
+    RegisterPhysics( OpticalPhysicsModel = new G4OpticalPhysics() ); // There is cluttering when verbosity=1
     // Turn off Cerenkov light automatically at the moment
     ( (G4OpticalPhysics*) OpticalPhysicsModel )->Configure( kCerenkov, false);
 

@@ -51,3 +51,7 @@
 ### absorption/reflection/boundary processes will not be impacted.
 /LNGS/physics/setScintillation false
 /LNGS/physics/setCerenkov false
+
+### Set optical properties for the scintillator and the reflector
+#/LNGS/detector/setScintAbsLength 380 m
+#/LNGS/detector/setAlMylarReflectivity 0.95

@@ -1,4 +1,3 @@
-
 #ifndef LNGSNeutronDetectorMaterials_HH
 #define LNGSNeutronDetectorMaterials_HH 1
 
@@ -8,6 +7,8 @@
 #include "G4Isotope.hh"
 #include "G4VisAttributes.hh"
 #include "globals.hh"
+#include "G4MaterialPropertiesTable.hh"
+#include "G4OpticalSurface.hh"
 
 class LNGSNeutronDetectorMaterials
 {
@@ -20,6 +21,10 @@ class LNGSNeutronDetectorMaterials
         static LNGSNeutronDetectorMaterials * GetInstance();
 	G4Material * GetMaterial(G4String);
 	G4VisAttributes * GetVisAttributes(G4String);
+	G4MaterialPropertiesTable * AluminizedMylarTable(){return alMylarMPT;}
+	G4MaterialPropertiesTable * PVTTable(){return pvtMPT;}
+	void SetAlMylarReflectivity(G4double);
+	void SetPVTAbsorptionLength(G4double);
 	void PrintMaterials();
 
     private:
@@ -31,7 +36,8 @@ class LNGSNeutronDetectorMaterials
 	G4Material *Steel, *NiFeAlloy, *Polyethylene;
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
-	G4VisAttributes *LGreen, *Brown;	
+	G4VisAttributes *LGreen, *Brown;
+        G4MaterialPropertiesTable *alMylarMPT, *pvtMPT;	
 
 };
 #endif

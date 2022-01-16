@@ -42,6 +42,8 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     checkOverlap=false; // By default, don't check the overlaps	
     assemblePMTArray=true;
     detectorConfig="Checkers"; // Other option is "Diamond"
+    // Construction of materials
+    ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
     detectorMessenger = new LNGSNeutronDetectorMessenger(this);
 
@@ -62,13 +64,14 @@ LNGSNeutronDetectorConstruction::~LNGSNeutronDetectorConstruction()
 
 G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 
+/*	
     //-----------------------------
     // construction of materials
     //-----------------------------
   
     LNGSNeutronDetectorMaterials * ptrMaterials = 
     LNGSNeutronDetectorMaterials::GetInstance();	
-
+*/
     // Print out all the available materials
     ptrMaterials->PrintMaterials();
 
@@ -352,3 +355,21 @@ void LNGSNeutronDetectorConstruction::SetDetectorConfiguration(G4String val)
     }
     else detectorConfig = val;
 }
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetScintillatorAbsLength()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the absorption length for the plastic scintillator
+void LNGSNeutronDetectorConstruction::SetScintillatorAbsLength(G4double val)
+{
+    ptrMaterials->SetPVTAbsorptionLength(val);
+}	
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetAlMylarReflectivity()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the reflectivity for the aluminized mylar reflectivity
+void LNGSNeutronDetectorConstruction::SetAlMylarReflectivity(G4double val)
+{
+    ptrMaterials->SetAlMylarReflectivity(val);	
+}	

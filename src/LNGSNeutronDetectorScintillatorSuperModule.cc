@@ -111,6 +111,13 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
     reflectorPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
         reflectorLogicalVolume, "ReflectorLayer", plasticLogicalVolume, false, 0, true);
 
+    // Make the reflector optically sensitive
+    mylarOpticalSurface = new G4OpticalSurface("AlMylarOpticalSurface", glisur,
+        ground, dielectric_metal);
+    mylarOpticalSurface->SetMaterialPropertiesTable(ptrMaterials->AluminizedMylarTable());
+
+    new G4LogicalSkinSurface("AlMylarOpticalSkinSurface", reflectorLogicalVolume, mylarOpticalSurface);
+
     // I got errors when I was trying to implement G4PVReplica method
     // I will use G4PVPlacement method to place individual modules
     G4double xOffset, yOffset, zOffset;

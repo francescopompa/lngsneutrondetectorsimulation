@@ -2,6 +2,8 @@
 #define LNGSNeutronDetectorScintillatorSuperModule_HH 1
 
 #include "globals.hh"
+#include "G4OpticalSurface.hh"
+#include "G4LogicalSkinSurface.hh"
 #include "LNGSNeutronDetectorMaterials.hh"
 
 class G4LogicalVolume;
@@ -34,6 +36,8 @@ private:
     G4double superModuleLengthX;
     G4double superModuleLengthY;
     G4double superModuleLengthZ;
+
+    G4OpticalSurface* mylarOpticalSurface;
 
 };
 
