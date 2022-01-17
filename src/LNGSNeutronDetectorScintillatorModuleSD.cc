@@ -42,7 +42,10 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
     G4double dEnergyDeposited = pStep->GetTotalEnergyDeposit();
     G4Track *pTrack = pStep->GetTrack();
 //    if ( dEnergyDeposited == 0.) return false;
-
+   
+    // Ignore optical photons for now
+    if (strcmp(pTrack->GetDefinition()->GetParticleName(), "opticalphoton") == 0) return false;
+    
     LNGSNeutronDetectorScintillatorModuleHit* pHit = new LNGSNeutronDetectorScintillatorModuleHit();
 
     pHit->SetParticleName(pTrack->GetDefinition()->GetParticleName());
