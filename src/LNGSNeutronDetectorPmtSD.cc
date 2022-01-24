@@ -44,8 +44,8 @@ G4bool LNGSNeutronDetectorPmtSD::ProcessHits(G4Step* pStep, G4TouchableHistory *
     if(pTrack->GetDefinition()->GetParticleName() == "opticalphoton")
     {
         LNGSNeutronDetectorPmtHit* pHit = new LNGSNeutronDetectorPmtHit();
-        G4cout << "PMT hit in module" << pTrack->GetTouchable()->GetVolume(4)->GetCopyNo() << G4endl;
-        pHit->SetPmtNumber(pTrack->GetTouchable()->GetVolume(4)->GetCopyNo());
+//        G4cout << "PMT hit in module " << pTrack->GetTouchable()->GetVolume(4)->GetCopyNo() << G4endl;
+        pHit->SetPmtNumber(pTrack->GetTouchable()->GetVolume(4)->GetCopyNo()); // Cathode=4, Window=3
         pHit->SetTime(pStep->GetPreStepPoint()->GetGlobalTime()); // time when photon hits the surface of the sensitive volume
         pHit->SetEnergy(pStep->GetPreStepPoint()->GetKineticEnergy()); // Store the kinetic energy and convert to a wavelength later
         pLNGSNeutronDetectorPmtHitsCollection->insert(pHit);

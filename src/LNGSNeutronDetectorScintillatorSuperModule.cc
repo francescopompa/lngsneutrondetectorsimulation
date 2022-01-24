@@ -7,7 +7,9 @@ Then, the whole structure gets covered by the Gd foil everywhere except
 front and back ends.
 ********************************************************************************
 Change log
-    Nov-29-2021 - Initial submission   
+    Nov-29-2021 - Initial submission
+    Jan-16-2022 - Optical surface for the reflector added
+    Jan-17-2022 - Tiny air gap added to the skin of the plastic scintillator   
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -58,6 +60,8 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
     superModuleLengthY = nModuleY * moduleLengthY;
     G4double moduleLengthZ = scintZ+2.*(thicknessReflector+thicknessGd);
     superModuleLengthZ = nModuleZ * moduleLengthZ;
+    // Add a tiny air gap between plastic scintillator and the reflector
+    G4double airGapThickness = 0.001*mm;
 
     // Define the whole super module as a PVT cubical volume 
     G4Box *scint_boxBig = new G4Box("scint_boxBig",
@@ -117,6 +121,24 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
     mylarOpticalSurface->SetMaterialPropertiesTable(ptrMaterials->AluminizedMylarTable());
 
     new G4LogicalSkinSurface("AlMylarOpticalSkinSurface", reflectorLogicalVolume, mylarOpticalSurface);
+
+    // Place a thin air gap on the skin of the plastic scintillator
+    G4Box *airGap_solid1 = new G4Box("airGap_solid1",
+        scintX/2, scintY/2, scintZ/2);
+
+    G4Box *airGap_solid2 = new G4Box("airGap_solid2",
+        scintX/2, scintY/2-airGapThickness, scintZ/2-airGapThickness);
+
+    G4SubtractionSolid *airGap_solid3 = new G4SubtractionSolid("airGap_solid3",
+        airGap_solid1, airGap_solid2, 0, G4ThreeVector(airGapThickness,0.,0.));
+
+    airGapLogicalVolume = new G4LogicalVolume(airGap_solid3,  ptrMaterials->GetMaterial("Air"),
+        "AirGapLogical");
+
+    airGapLogicalVolume->SetVisAttributes(G4VisAttributes::GetInvisible());
+
+    airGapPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(thicknessReflector/2., 0, 0),
+        airGapLogicalVolume, "AirGap", plasticLogicalVolume, false, 0, true);
 
     // I got errors when I was trying to implement G4PVReplica method
     // I will use G4PVPlacement method to place individual modules

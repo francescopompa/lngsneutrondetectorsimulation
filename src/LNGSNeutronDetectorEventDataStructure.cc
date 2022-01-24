@@ -12,6 +12,7 @@ Change Log
     Oct-25-2021 - Primary particle and module number (with hits) added
     Oct-26-2021 - TrackID and ParentID information added
     Dec-3-2021  - Supermodule number added
+    Jan-17-2022 - Basic PMT hit information added
 */
 ////////////////////////////////////////////////////////////////////////////////
 

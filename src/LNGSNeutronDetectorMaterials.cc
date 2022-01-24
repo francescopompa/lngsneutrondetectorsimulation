@@ -137,7 +137,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     BorosilicateGlass->AddElement(pNistManager->FindOrBuildElement("K"), 0.003319);
     // Add optical properties
     G4double boroSiGlassRefractiveIndex[5] = {1.51, 1.51, 1.51, 1.51, 1.51};
-    G4double boroSiGlassAbsorption[5] = {30*m, 30*m, 30*m, 30*m, 30*m};
+    G4double boroSiGlassAbsorption[5] = {3000*m, 3000*m, 3000*m, 3000*m, 3000*m};
 
     G4MaterialPropertiesTable* boroSiGlassMPT = new G4MaterialPropertiesTable();
     boroSiGlassMPT->AddProperty("RINDEX", pvtEnergy, boroSiGlassRefractiveIndex, 5);

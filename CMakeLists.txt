@@ -101,6 +101,9 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/Cf252_neutron_run.mac
   macros/Cf252_neutron_shooting_straight.mac
   macros/LNGSgamma_sphere.mac
+  macros/optPhoton_run_volume.mac
+  macros/optPhoton_run.mac
+  macros/thermalNeutron_run_GdFoil.mac
   macros/spectra/Cf252_NeutronISOSpectrum.dat
   macros/spectra/Cf252_NeutronISOSpectrum2.dat
   macros/spectra/Cf252_NeutronISOSpectrum3.dat

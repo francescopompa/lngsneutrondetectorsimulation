@@ -9,6 +9,7 @@ Change Log
     Oct-26-2021 - Primary particle, eventID, trackID, parentID and kinetic energy
                   information are added.
     Oct-29-2021 - The run macros are stored in the output ROOT file.
+    Jan-17-2022 - The PMT hit branches added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -106,7 +107,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     // Event information
     outputEventTree->Branch("eventNumber", &eventDataStructure->eventNumber, "eventNumber/I");
 
-    // Hit information
+    // Scintillator hit information
     outputEventTree->Branch("numberOfScintSteps", &eventDataStructure->numberOfScintSteps, "numberOfScintSteps/I");
     outputEventTree->Branch("stepParticleName", "vector<string>",  &eventDataStructure->hitParticleName);
     outputEventTree->Branch("stepCreatorProcessName", "vector<string>",  &eventDataStructure->hitCreatorProcessName);
@@ -118,6 +119,12 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepSuperModuleNumber", "vector<int>", &eventDataStructure->hitSuperModuleNumber);
     outputEventTree->Branch("stepTrackID", "vector<int>", &eventDataStructure->hitTrackID);
     outputEventTree->Branch("stepParentID", "vector<int>", &eventDataStructure->hitParentID);
+
+    // PMT hit information
+    outputEventTree->Branch("numberOfPmtHits", &eventDataStructure->numberOfPmtHits, "numberOfPmtHits/I");
+    outputEventTree->Branch("pmtHitTime_ns", "vector<float>", &eventDataStructure->hitPmtTime_ns);
+    outputEventTree->Branch("pmtHitEnergy_eV", "vector<float>", &eventDataStructure->hitPmtEnergy_eV);
+    outputEventTree->Branch("pmtNumber", "vector<int>", &eventDataStructure->hitPmtNumber);
 
     // Primary particle information
     outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");

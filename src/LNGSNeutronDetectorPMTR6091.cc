@@ -9,6 +9,7 @@ Change log
                  used in LZ and Darwin simulations
     Jan-5-2022 - Adding socket and magnetic shield case, and making
                  the PMT cap entirely out of PMT window
+    Jan-17-2022 - Making the photocathode a sensitive volume		 
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -424,9 +425,11 @@ LNGSNeutronDetectorPMTR6091::LNGSNeutronDetectorPMTR6091()
         pLNGSNeutronDetectorPmtSD = new LNGSNeutronDetectorPmtSD("LNGSNeutronDetector/PmtSD");
         pSDManager->AddNewDetector(pLNGSNeutronDetectorPmtSD);
         pmtPhotoCathode_log->SetSensitiveDetector(pLNGSNeutronDetectorPmtSD);
+//        pmtWindow_log->SetSensitiveDetector(pLNGSNeutronDetectorPmtSD);
     }
     else {
         pmtPhotoCathode_log->SetSensitiveDetector(pSDManager->FindSensitiveDetector("LNGSNeutronDetector/PmtSD", true));
+//        pmtWindow_log->SetSensitiveDetector(pSDManager->FindSensitiveDetector("LNGSNeutronDetector/PmtSD", true));
     }
 
 
