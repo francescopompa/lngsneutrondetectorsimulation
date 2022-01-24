@@ -7,6 +7,7 @@ physics container.
 Change Log
     Aug-23-2021 - Initial submission
     Jan-13-2022 - Both physics list manager and messenger are now attached
+    Jan-14-2022 - Functions to turn on/off scintillation/Cerenkov light added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -95,16 +96,16 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     SetDefaultCutValue(myDefaultCutValue);
     SetCutValue(0., "proton"); // Zero is the default for QGSP_BIC_HP. Dawrwin uses 1.*um for proton
 
-    // Turn off the optical physics at the moment
-/*    
+    
     /// G4OpticalPhysics
     //  creates the following particles:
     //  bosons:  G4OpticalPhoton
     //  and adds the following physical processes to these particles:
     //  G4OpAbsorption, G4OpRayleigh, G4OpMieHG, G4OpBoundaryProcess, G4OpWLS, G4Scintillation, G4Cerenkov
-    RegisterPhysics( OpticalPhysicsModel = new G4OpticalPhysics(VerboseLevel) );
+    RegisterPhysics( OpticalPhysicsModel = new G4OpticalPhysics() ); // There is cluttering when verbosity=1
+    // Turn off Cerenkov light automatically at the moment
     ( (G4OpticalPhysics*) OpticalPhysicsModel )->Configure( kCerenkov, false);
-*/
+
 
     // EM Standard Physics 
     // The reference physics list used _option4. However, I will use the standard one!
@@ -162,3 +163,20 @@ void LNGSNeutronDetectorPhysicsList::SetPhotonEvaporation(G4bool val)
     physicsListManager->SetPhotonEvaporation(val);    
 }
 
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  SetScintillation()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorPhysicsList::SetScintillation(G4bool val)
+{
+    ((G4OpticalPhysics *)OpticalPhysicsModel)->Configure(kScintillation, val);
+    G4cout << "LNGSNeutronDetectorPhysicsList::SetScintillation(): " << val << G4endl;    
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  SetCerenkov()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorPhysicsList::SetCerenkov(G4bool val)
+{
+    ((G4OpticalPhysics *)OpticalPhysicsModel)->Configure(kCerenkov, val);
+    G4cout << "LNGSNeutronDetectorPhysicsList::SetCerenkov(): " << val << G4endl;
+}

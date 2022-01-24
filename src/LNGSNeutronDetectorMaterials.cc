@@ -10,6 +10,7 @@ https://github.com/Geant4/geant4/blob/v10.6.2/examples/advanced/lAr_calorimeter/
 ********************************************************************************
 Change Log
     Aug-31-2021 - Initial submission
+    Jan-15-2022 - Optical properties added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -33,10 +34,31 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
 
     // Materials and elements to retrieve directly from G4 database
     Air = pNistManager->FindOrBuildMaterial("G4_AIR");
+    //Add optical properties
+    G4double airEnergy[2] = {1.5*eV, 6.*eV};
+    G4double airRefractiveIndex[2] = {1., 1.};
+    G4double airAbsorption[2] = { 1700*m, 1700*m}; // Make it really large
+    G4MaterialPropertiesTable *airMPT = new G4MaterialPropertiesTable();
+    airMPT->AddProperty("RINDEX", airEnergy, airRefractiveIndex, 2);
+    airMPT->AddProperty("ABSLENGTH", airEnergy, airAbsorption, 2);
+    Air->SetMaterialPropertiesTable(airMPT);
+
     Lead = pNistManager->FindOrBuildMaterial("G4_Pb");
+
     Gadolinium = pNistManager->FindOrBuildMaterial("G4_Gd");
+
     Polyethylene = pNistManager->FindOrBuildMaterial("G4_POLYETHYLENE");
+
     Vacuum = pNistManager->FindOrBuildMaterial("G4_Galactic");
+    //Add optical properties
+    G4double vacEnergy[2] = {1.5*eV, 6.*eV}; // Copy of airMPT
+    G4double vacRefractiveIndex[2] = {1., 1.};
+    G4double vacAbsorption[2] = { 1700*m, 1700*m}; // Make it really large
+    G4MaterialPropertiesTable *vacMPT = new G4MaterialPropertiesTable();
+    vacMPT->AddProperty("RINDEX", vacEnergy, vacRefractiveIndex, 2);
+    vacMPT->AddProperty("ABSLENGTH", vacEnergy, vacAbsorption, 2);
+    Vacuum->SetMaterialPropertiesTable(vacMPT);
+
     Steel = pNistManager->FindOrBuildMaterial("G4_STAINLESS-STEEL");
 
     Hydrogen = new G4Element("TS_H_of_Polyethylene", "H", 1., 1.0079 * g / mole); // Need a trick to incorporate the thermal scattering effect. Note the nomenclature (TS)
@@ -49,6 +71,34 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     PVT = new G4Material("Polyvinyltoluene", 1.023 * g / cm3, 2, kStateSolid);
     PVT->AddElement(Carbon, 9);
     PVT->AddElement(Hydrogen, 10);
+    // Add optical properties
+    G4double pvtEnergy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
+    G4double pvtRefractiveIndex[5] = {1.58, 1.58, 1.58, 1.58, 1.58};
+    G4double pvtAbsorption[5] = {380*cm, 380*cm, 380*cm, 380*cm, 380*cm};
+    // Scintillation emission spectrum as a placeholder
+    // BC-408 spec as a proxy from :
+    // https://github.com/alicelynch/PlasticScint_Fibre/blob/master/src/PSDetectorConstruction.cc
+    const G4int nEntries2= 35;
+    G4double pvtEnergy2[nEntries2]= { 3.55*eV, 3.47*eV, 3.393*eV, 3.315*eV, 3.256*eV, 3.195*eV, 3.141*eV,
+       	3.103*eV, 3.077*eV, 3.056*eV, 3.031*eV, 3.011*eV, 2.997*eV, 2.983*eV, 2.965*eV, 2.956*eV,
+	2.939*eV, 2.921*eV, 2.906*eV, 2.890*eV, 2.867*eV, 2.852*eV, 2.834*eV, 2.83*eV, 2.81*eV, 2.796*eV,
+	2.766*eV, 2.72*eV, 2.686*eV, 2.653*eV, 2.60*eV, 2.55*eV, 2.49*eV, 2.38*eV, 2.25*eV};
+    G4double pvtScintillation[nEntries2] = {0, 0.017, 0.03, 0.049, 0.071, 0.101, 0.152, 0.220, 0.288, 0.374,
+	0.478, 0.585, 0.668, 0.735, 0.804, 0.846, 0.897, 0.947, 0.984, 1.0, 0.981, 0.945, 0.877, 0.796, 0.698,
+	0.614, 0.534, 0.451, 0.366, 0.278, 0.191, 0.133, 0.076, 0.025, 0};
+    //Add optical properties
+    pvtMPT = new G4MaterialPropertiesTable();
+    pvtMPT->AddProperty("RINDEX", pvtEnergy, pvtRefractiveIndex, 5);
+    pvtMPT->AddProperty("ABSLENGTH", pvtEnergy, pvtAbsorption, 5);
+    pvtMPT->AddProperty("FASTCOMPONENT", pvtEnergy2, pvtScintillation, nEntries2);
+
+    pvtMPT->AddConstProperty("SCINTILLATIONYIELD", 10000./MeV);
+    pvtMPT->AddConstProperty("RESOLUTIONSCALE", 1.); // Intrinsic resolution
+    pvtMPT->AddConstProperty("RISETIMECONSTANT", 0.9*ns);
+    pvtMPT->AddConstProperty("FASTTIMECONSTANT", 2.1*ns);
+    pvtMPT->AddConstProperty("YIELDRATIO", 1); // the strength of the fast component as a function of total scintillation yield
+
+    PVT->SetMaterialPropertiesTable(pvtMPT);
 
     // For experimental studies, a Gd-doped PVT is defined here
     // The Gd concentration can be varied as one likes it (default 1.%).
@@ -69,6 +119,13 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_C"),  0.63);
     AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_O"),  0.32);
     AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_Al"),  0.02);
+    // Add optical properties
+    G4double alMylarReflectivity[5] = {0.95, 0.95, 0.95, 0.95, 0.95};	    
+    G4double alMylarEfficiency[5] = {0., 0., 0., 0., 0.}; // Not sure if this is useful, but let's keep it	    
+    alMylarMPT = new G4MaterialPropertiesTable();
+    alMylarMPT->AddProperty("REFLECTIVITY", pvtEnergy, alMylarReflectivity, 5);
+    alMylarMPT->AddProperty("EFFICIENCY", pvtEnergy, alMylarEfficiency, 5);
+    AluminizedMylar->SetMaterialPropertiesTable(alMylarMPT);
 
     // PMT Borosilicate glass, constituting the PMT window
     BorosilicateGlass = new G4Material("BorosilicateGlass", 2.23* g / cm3, 6, kStateSolid);
@@ -78,12 +135,28 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     BorosilicateGlass->AddElement(pNistManager->FindOrBuildElement("Al"), 0.011644);
     BorosilicateGlass->AddElement(pNistManager->FindOrBuildElement("Si"), 0.377220);
     BorosilicateGlass->AddElement(pNistManager->FindOrBuildElement("K"), 0.003319);
+    // Add optical properties
+    G4double boroSiGlassRefractiveIndex[5] = {1.51, 1.51, 1.51, 1.51, 1.51};
+    G4double boroSiGlassAbsorption[5] = {3000*m, 3000*m, 3000*m, 3000*m, 3000*m};
+
+    G4MaterialPropertiesTable* boroSiGlassMPT = new G4MaterialPropertiesTable();
+    boroSiGlassMPT->AddProperty("RINDEX", pvtEnergy, boroSiGlassRefractiveIndex, 5);
+    boroSiGlassMPT->AddProperty("ABSLENGTH", pvtEnergy, boroSiGlassAbsorption, 5);
+
+    BorosilicateGlass->SetMaterialPropertiesTable(boroSiGlassMPT);
 
     // Bialkali photocathode
     Bialkali = new G4Material("Bialkali", 3* g / cm3, 3, kStateSolid);
     Bialkali->AddElement(pNistManager->FindOrBuildElement("Sb"), 1);
     Bialkali->AddElement(pNistManager->FindOrBuildElement("Rb"), 1);
     Bialkali->AddElement(pNistManager->FindOrBuildElement("Cs"), 1);
+    // Add optical properties
+    G4MaterialPropertiesTable* bialkaliMPT = new G4MaterialPropertiesTable();
+    G4double bialkaliAbsorption[5] = {0.1*nm, 0.1*nm, 0.1*nm, 0.1*nm, 0.1*nm};
+    bialkaliMPT->AddProperty("RINDEX", pvtEnergy, boroSiGlassRefractiveIndex, 5); // Same as borosilicate
+    bialkaliMPT->AddProperty("ABSLENGTH", pvtEnergy, bialkaliAbsorption, 5); // kill all the photons
+
+    Bialkali->SetMaterialPropertiesTable(bialkaliMPT);
 
     // Kovar
     Kovar = new G4Material("Kovar", 8.33 * g / cm3, 6, kStateSolid);
@@ -243,6 +316,29 @@ G4VisAttributes * LNGSNeutronDetectorMaterials::GetVisAttributes(G4String name)
     return vis;
 
 }
+
+void LNGSNeutronDetectorMaterials::SetAlMylarReflectivity(G4double refl)
+{
+    if (refl < 0. || refl > 1.0) G4cout << "LNGSNeutronDetectorMaterials::Abnormal reflectivity. This will cause problems!!!" << G4endl;	
+    G4double energy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
+    G4double newReflectivity[5] = {refl, refl, refl, refl, refl};
+
+    alMylarMPT->RemoveProperty("REFLECTIVITY");
+    alMylarMPT->AddProperty("REFLECTIVITY", energy, newReflectivity, 5);
+
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the mylar reflectivity to " << refl << G4endl;    
+}	
+
+void LNGSNeutronDetectorMaterials::SetPVTAbsorptionLength(G4double abs)
+{
+    G4double energy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
+    G4double newAbsorption[5] = {abs, abs, abs, abs, abs};
+
+    pvtMPT->RemoveProperty("ABSLENGTH");
+    pvtMPT->AddProperty("ABSLENGTH", energy, newAbsorption, 5);
+
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the PVT absorption length to " << abs << G4endl;
+}	
 
 void LNGSNeutronDetectorMaterials::PrintMaterials()
 {

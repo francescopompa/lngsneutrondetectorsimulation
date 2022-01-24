@@ -76,6 +76,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         G4String outputFileName;
 	G4String outputFileDir;
         G4int iScintillatorModuleHitsCollectionID;
+        G4int iPmtHitsCollectionID;
 
 	TFile *outputFile;
 	TTree *outputEventTree;

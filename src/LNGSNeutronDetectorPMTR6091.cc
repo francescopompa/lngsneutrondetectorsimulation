@@ -9,13 +9,14 @@ Change log
                  used in LZ and Darwin simulations
     Jan-5-2022 - Adding socket and magnetic shield case, and making
                  the PMT cap entirely out of PMT window
+    Jan-17-2022 - Making the photocathode a sensitive volume		 
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "LNGSNeutronDetectorPMTR6091.hh"
 #include "LNGSNeutronDetectorMaterials.hh"
-//#include "LNGSNeutronDetectorPMTSD.hh"
+#include "LNGSNeutronDetectorPmtSD.hh"
 
 #include "G4PhysicalConstants.hh"
 #include "G4SystemOfUnits.hh"
@@ -411,6 +412,26 @@ LNGSNeutronDetectorPMTR6091::LNGSNeutronDetectorPMTR6091()
 
     SocketHousing = new G4PVPlacement(0, G4ThreeVector(0., 0., zOffset),
         socketHousing_log, "PMTSocketHousing", socketBody_log, false, 0, true);
+
+    // Here we declare that the photocathode is sensitive detector
+    // This part is inspired from Darwin simulation code.
+
+    G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
+    LNGSNeutronDetectorPmtSD* pLNGSNeutronDetectorPmtSD;
+
+    if (pSDManager->GetCollectionID("PmtHitsCollection")==-1){
+        G4cout <<"Creating a new sensitive detector for the PMTs." << G4endl;
+        G4cout <<"You may safely ignore the -hit collection not found- error above." << G4endl;
+        pLNGSNeutronDetectorPmtSD = new LNGSNeutronDetectorPmtSD("LNGSNeutronDetector/PmtSD");
+        pSDManager->AddNewDetector(pLNGSNeutronDetectorPmtSD);
+        pmtPhotoCathode_log->SetSensitiveDetector(pLNGSNeutronDetectorPmtSD);
+//        pmtWindow_log->SetSensitiveDetector(pLNGSNeutronDetectorPmtSD);
+    }
+    else {
+        pmtPhotoCathode_log->SetSensitiveDetector(pSDManager->FindSensitiveDetector("LNGSNeutronDetector/PmtSD", true));
+//        pmtWindow_log->SetSensitiveDetector(pSDManager->FindSensitiveDetector("LNGSNeutronDetector/PmtSD", true));
+    }
+
 
 }
 

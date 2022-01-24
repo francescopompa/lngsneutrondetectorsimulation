@@ -12,7 +12,7 @@
 # Initialize kernel
 /run/initialize
 
-/LNGS/analysis/outputFileDir ./SimulationOutput
+/LNGS/analysis/outputFileDir .
 /LNGS/analysis/outputFileName neutron_dummy
 
 /gps/particle neutron

@@ -9,11 +9,13 @@ Change Log
     Oct-26-2021 - Primary particle, eventID, trackID, parentID and kinetic energy
                   information are added.
     Oct-29-2021 - The run macros are stored in the output ROOT file.
+    Jan-17-2022 - The PMT hit branches added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
 //Project Header Files
 #include "LNGSNeutronDetectorScintillatorModuleHit.hh"
+#include "LNGSNeutronDetectorPmtHit.hh"
 #include "LNGSNeutronDetectorEventDataStructure.hh"
 #include "LNGSNeutronDetectorAnalysisManager.hh"
 
@@ -50,6 +52,7 @@ LNGSNeutronDetectorAnalysisManager::LNGSNeutronDetectorAnalysisManager()
     outputFileDir=".";
     saveNonZeroEnergyDepositsOnly=true;    
     iScintillatorModuleHitsCollectionID = -1;
+    iPmtHitsCollectionID = -1;
     eventDataStructure = new LNGSNeutronDetectorEventDataStructure();        
     pAnalysisMessenger = new LNGSNeutronDetectorAnalysisMessenger(this);
 
@@ -104,7 +107,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     // Event information
     outputEventTree->Branch("eventNumber", &eventDataStructure->eventNumber, "eventNumber/I");
 
-    // Hit information
+    // Scintillator hit information
     outputEventTree->Branch("numberOfScintSteps", &eventDataStructure->numberOfScintSteps, "numberOfScintSteps/I");
     outputEventTree->Branch("stepParticleName", "vector<string>",  &eventDataStructure->hitParticleName);
     outputEventTree->Branch("stepCreatorProcessName", "vector<string>",  &eventDataStructure->hitCreatorProcessName);
@@ -116,6 +119,12 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepSuperModuleNumber", "vector<int>", &eventDataStructure->hitSuperModuleNumber);
     outputEventTree->Branch("stepTrackID", "vector<int>", &eventDataStructure->hitTrackID);
     outputEventTree->Branch("stepParentID", "vector<int>", &eventDataStructure->hitParentID);
+
+    // PMT hit information
+    outputEventTree->Branch("numberOfPmtHits", &eventDataStructure->numberOfPmtHits, "numberOfPmtHits/I");
+    outputEventTree->Branch("pmtHitTime_ns", "vector<float>", &eventDataStructure->hitPmtTime_ns);
+    outputEventTree->Branch("pmtHitEnergy_eV", "vector<float>", &eventDataStructure->hitPmtEnergy_eV);
+    outputEventTree->Branch("pmtNumber", "vector<int>", &eventDataStructure->hitPmtNumber);
 
     // Primary particle information
     outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");
@@ -158,6 +167,10 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
         G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
         iScintillatorModuleHitsCollectionID = pSDManager->GetCollectionID("ScintillatorModuleHitsCollection");
     }
+    if(iPmtHitsCollectionID == -1){
+        G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
+        iPmtHitsCollectionID = pSDManager->GetCollectionID("PmtHitsCollection");
+    }
 
 }
 
@@ -172,23 +185,30 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 //    outputFile->cd();
     G4HCofThisEvent* pHCofThisEvent = pEvent->GetHCofThisEvent();
     LNGSNeutronDetectorScintillatorModuleHitsCollection *pScintModuleHitsCollection = 0;
+    LNGSNeutronDetectorPmtHitsCollection *pPmtHitsCollection = 0;
 
     G4int nScintHits = 0;
     G4int nScintSteps = 0;
+    G4int nPmtHits = 0;
 
     if(pHCofThisEvent){
  
         if(iScintillatorModuleHitsCollectionID != -1){
-        
             pScintModuleHitsCollection = (LNGSNeutronDetectorScintillatorModuleHitsCollection *)(pHCofThisEvent->GetHC(iScintillatorModuleHitsCollectionID));
             nScintHits = (pScintModuleHitsCollection)?(pScintModuleHitsCollection->entries()):(0);
         }
+
+        if(iPmtHitsCollectionID != -1){
+            pPmtHitsCollection = (LNGSNeutronDetectorPmtHitsCollection *)(pHCofThisEvent->GetHC(iPmtHitsCollectionID));
+            nPmtHits = (pPmtHitsCollection)?(pPmtHitsCollection->entries()):(0);
+        }
+
     }
 
     // Fill up the data structure
     G4double energyDep = 0.;
     
-    if (nScintHits){
+    if (nScintHits || nPmtHits){
     
         // Loop over scintillator module hits
 	for (G4int i=0; i<nScintHits; i++){
@@ -208,10 +228,19 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 	    nScintSteps++;
 	}
 
+	// Loop over PMT hits
+	for (G4int i=0; i<nPmtHits; i++){
+	    LNGSNeutronDetectorPmtHit *pHit = (*pPmtHitsCollection)[i];
+            eventDataStructure->hitPmtTime_ns->push_back(pHit->GetTime()/ns);
+            eventDataStructure->hitPmtEnergy_eV->push_back(pHit->GetEnergy()/eV);
+            eventDataStructure->hitPmtNumber->push_back(pHit->GetPmtNumber());
+	}	
+
     }
 
     // Step number information
-    eventDataStructure->numberOfScintSteps=nScintSteps;	    
+    eventDataStructure->numberOfScintSteps=nScintSteps;
+    eventDataStructure->numberOfPmtHits=nPmtHits;    
     // Event information
     eventDataStructure->eventNumber = pEvent->GetEventID();
 

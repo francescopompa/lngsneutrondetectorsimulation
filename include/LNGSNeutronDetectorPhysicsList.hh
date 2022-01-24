@@ -31,11 +31,13 @@ class LNGSNeutronDetectorPhysicsList: public G4VModularPhysicsList
         // Functions for the messenger interface
         void SetDiceboxGd(G4bool);
         void SetPhotonEvaporation(G4bool);
+	void SetScintillation(G4bool);
+	void SetCerenkov(G4bool);
 
     private:
 
         std::shared_ptr<LNGSNeutronDetectorPhysicsListManager> physicsListManager;
-    //  G4VPhysicsConstructor *OpticalPhysicsModel;
+        G4VPhysicsConstructor *OpticalPhysicsModel;
 
         G4double myDefaultCutValue;
 /*

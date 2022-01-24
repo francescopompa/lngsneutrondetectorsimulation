@@ -23,6 +23,7 @@ class LNGSNeutronDetectorEventDataStructure
 //	int totalNumberOfEvents; // # of events per run
 //	int runID; // run ID assigned by G4
 
+	// Scintillator
 	int numberOfScintSteps;
 	vector<string> *hitParticleName;
 	vector<string> *hitProcessName;
@@ -35,6 +36,12 @@ class LNGSNeutronDetectorEventDataStructure
 	vector<int> *hitSuperModuleNumber;
 	vector<int> *hitTrackID;
 	vector<int> *hitParentID;
+
+        // PMT
+	int numberOfPmtHits;
+	vector<float> *hitPmtTime_ns;
+	vector<float> *hitPmtEnergy_eV;
+	vector<int> *hitPmtNumber;
 
         // Primary particle information
 	int numberOfPrimaries;

@@ -60,7 +60,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 //        std::vector<LNGSNeutronDetectorScintillatorModule*> scintModule;
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;
         LNGSNeutronDetectorPMTR6091* pmt6091;
-
+        LNGSNeutronDetectorMaterials * ptrMaterials;
         LNGSNeutronDetectorMessenger* detectorMessenger;	
 
     public:
@@ -85,7 +85,9 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
      
         void SetOverlapCheck(G4bool val){checkOverlap=val;}
         void SetPMTAssembly(G4bool val){assemblePMTArray=val;}
-        void SetDetectorConfiguration (G4String);	
+        void SetDetectorConfiguration (G4String);
+        void SetScintillatorAbsLength (G4double);	
+        void SetAlMylarReflectivity (G4double);	
 
 };
 

@@ -12,6 +12,7 @@ Change Log
     Oct-25-2021 - Primary particle and module number (with hits) added
     Oct-26-2021 - TrackID and ParentID information added
     Dec-3-2021  - Supermodule number added
+    Jan-17-2022 - Basic PMT hit information added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -27,7 +28,7 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     // Event Information
     eventNumber=0;	
 
-    // Hit information	
+    // Scintillator hit information	
     numberOfScintSteps=0;
     hitParticleName = new vector<string>;
     hitVolumeName = new vector<string>;
@@ -40,6 +41,12 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitSuperModuleNumber = new vector<int>;
     hitTrackID = new vector<int>;
     hitParentID = new vector<int>;
+
+    // PMT hit information
+    numberOfPmtHits=0;
+    hitPmtTime_ns = new vector<float>;
+    hitPmtEnergy_eV = new vector<float>;
+    hitPmtNumber = new vector<int>;
 
     //Primary information
     numberOfPrimaries=0;
@@ -76,6 +83,10 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitTrackID;
     delete hitParentID;
 
+    delete hitPmtTime_ns;
+    delete hitPmtEnergy_eV;
+    delete hitPmtNumber;
+
     delete primaryParticleName;
     delete primaryVolumeName;
     delete primaryTime_ns;
@@ -111,6 +122,11 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitSuperModuleNumber->clear();
     hitTrackID->clear();
     hitParentID->clear();
+
+    numberOfPmtHits=0;
+    hitPmtTime_ns->clear();
+    hitPmtEnergy_eV->clear();
+    hitPmtNumber->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();

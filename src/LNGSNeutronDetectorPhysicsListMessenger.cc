@@ -5,6 +5,8 @@ This class describes the physics list  messenger.
 Change log
     Dec-10-2021 - Initial submission
     Jan-13-2022 - This class is now tied to the physics list not the manager
+    Jan-14-2022 - Macros for scintillation/Cerenkov light activation/deactivation
+                  now in place
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -24,7 +26,7 @@ LNGSNeutronDetectorPhysicsListMessenger::LNGSNeutronDetectorPhysicsListMessenger
 :physicsList(pPhysicsList)
 {
 
-    physicsCmdDir = new G4UIdirectory("/LNGS/capture/");
+    physicsCmdDir = new G4UIdirectory("/LNGS/physics/");
     physicsCmdDir->SetGuidance("The directory pertaining to physics commands");
 
     setDiceboxGdCmd = new G4UIcmdWithABool("/LNGS/physics/setDiceboxGd", this);
@@ -34,6 +36,14 @@ LNGSNeutronDetectorPhysicsListMessenger::LNGSNeutronDetectorPhysicsListMessenger
     setPhotonEvaporationCmd = new G4UIcmdWithABool("/LNGS/physics/setPhotonEvaporation", this);
     setPhotonEvaporationCmd->SetGuidance("Turn on the evaporation model for all isotopes");
     setPhotonEvaporationCmd->AvailableForStates(G4State_PreInit);
+
+    setScintillationCmd = new G4UIcmdWithABool("/LNGS/physics/setScintillation", this);
+    setScintillationCmd->SetGuidance("Turn on (DEFAULT)/off the scintillation light");
+    setScintillationCmd->AvailableForStates(G4State_PreInit);
+
+    setCerenkovCmd = new G4UIcmdWithABool("/LNGS/physics/setCerenkov", this);
+    setCerenkovCmd->SetGuidance("Turn on (DEFAULT)/off the Cerenkov light");
+    setCerenkovCmd->AvailableForStates(G4State_PreInit);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -46,6 +56,8 @@ LNGSNeutronDetectorPhysicsListMessenger::~LNGSNeutronDetectorPhysicsListMessenge
     delete physicsCmdDir;
     delete setDiceboxGdCmd;
     delete setPhotonEvaporationCmd;
+    delete setScintillationCmd;
+    delete setCerenkovCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -58,6 +70,10 @@ void LNGSNeutronDetectorPhysicsListMessenger::SetNewValue(G4UIcommand* command, 
     if (command==setDiceboxGdCmd)
        	physicsList->SetDiceboxGd(setDiceboxGdCmd->GetNewBoolValue(newValue));    
     if (command==setPhotonEvaporationCmd)
-       	physicsList->SetPhotonEvaporation(setPhotonEvaporationCmd->GetNewBoolValue(newValue));    
+       	physicsList->SetPhotonEvaporation(setPhotonEvaporationCmd->GetNewBoolValue(newValue));
+    if (command==setScintillationCmd)
+        physicsList->SetScintillation(setScintillationCmd->GetNewBoolValue(newValue));	    
+    if (command==setCerenkovCmd)
+        physicsList->SetCerenkov(setCerenkovCmd->GetNewBoolValue(newValue));	    
 
 }	

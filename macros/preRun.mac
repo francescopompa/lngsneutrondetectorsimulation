@@ -35,7 +35,7 @@
 /LNGS/detector/setDetectorConfiguration Checkers
 
 ### Show the time elapsed once in every N events
-/LNGS/event/setEventProgressFrequency 1000
+/LNGS/event/setEventProgressFrequency 10000
 
 ### Save only the steps with non-zero energy deposits in the output
 /LNGS/analysis/energyDepositsOnly true
@@ -43,3 +43,15 @@
 ### Turn on Dicebox model for Gd and/or choose Photon Evaporation
 /LNGS/physics/setDiceboxGd true
 /LNGS/physics/setPhotonEvaporation true
+
+### Turn on/off scintillation and Cerenkov light
+### For energy-only sims, turn them both off
+### These commands disable just optical photon generation from gamma/electrons
+### If optical photons are generated as primary particles,
+### absorption/reflection/boundary processes will not be impacted.
+/LNGS/physics/setScintillation false
+/LNGS/physics/setCerenkov false
+
+### Set optical properties for the scintillator and the reflector
+#/LNGS/detector/setScintAbsLength 380 cm
+#/LNGS/detector/setAlMylarReflectivity 0.95
