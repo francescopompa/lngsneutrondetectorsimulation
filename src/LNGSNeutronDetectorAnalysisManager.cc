@@ -10,6 +10,7 @@ Change Log
                   information are added.
     Oct-29-2021 - The run macros are stored in the output ROOT file.
     Jan-17-2022 - The PMT hit branches added
+    Jan-28-2022 - The seed number appended to the output file name
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -23,6 +24,7 @@ Change Log
 #include <numeric>
 #include <vector>
 #include <cmath>
+#include <sstream>
 
 //Root Header Files
 #include <TROOT.h>
@@ -74,11 +76,17 @@ LNGSNeutronDetectorAnalysisManager::~LNGSNeutronDetectorAnalysisManager()
 void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long seed)
 {
 
-    G4String rootFileName = rootOutputFileName();
-    G4cout << "Saving the output in " << rootFileName << G4endl;
-
     SetNumberOfEvents(pRun->GetNumberOfEventToBeProcessed());
     SetSeedNumber(seed);
+
+    // In order to give a unique name to each output file,
+    // seed number is appended to the file name.
+    std::stringstream seedStream;
+    seedStream << seedNumber;
+    G4String seedStr = seedStream.str();
+
+    G4String rootFileName = rootOutputFileName(seedStr);
+    G4cout << "Saving the output in " << rootFileName << G4endl;
 
     outputFile = new TFile(rootFileName.c_str(), "RECREATE"); // Output ROOT file definition
 

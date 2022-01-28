@@ -65,10 +65,11 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
     // The function below creates one coherent output file name	
     private:
 	
-        G4String rootOutputFileName(){
+        G4String rootOutputFileName(const G4String& seedStr){
             G4String rootFileName = "";
             rootFileName += outputFileDir + "/";
-            rootFileName += outputFileName + ".root";
+            rootFileName += outputFileName + "_";
+            rootFileName += seedStr + ".root";
             return rootFileName;	    
 	}	
 
