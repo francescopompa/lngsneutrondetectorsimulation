@@ -27,15 +27,17 @@
 # Initialize kernel
 /run/initialize
 
-/LNGS/analysis/outputFileDir ./SimulationOutput
-#/LNGS/analysis/outputFileName neutron_Cf252_UniformScintillator_CaptureTime_24x24_1p25cm_25um_Gd
+/LNGS/analysis/outputFileDir .
 /LNGS/analysis/outputFileName neutron_Cf252_dummy
 
 # source
 /gps/particle neutron
 
-# position
-#/gps/position 0 70 0 cm
+# position-surface source (extended/exgps/macros/test06.mac)
+/gps/pos/type Surface
+/gps/pos/shape Sphere
+/gps/pos/centre 0 0 0 cm
+/gps/pos/radius 30 cm
 
 # angular distribution
 /gps/ang/type iso 
@@ -45,22 +47,5 @@
 /gps/hist/file ./macros/spectra/Cf252_NeutronISOSpectrum.dat
 /gps/hist/inter Lin
 
-#### Uniform position distribution over scintillator ####
-/gps/pos/type Volume
-/gps/pos/shape Para
-/gps/pos/confine PlasticScintillator
-/gps/pos/centre 0 0 0 cm
-/gps/pos/halfx 50 cm
-/gps/pos/halfy 50 cm
-/gps/pos/halfz 50 cm
-
-#### To be useful later ####
-# surface source (extended/exgps/macros/test06.mac)
-#/gps/pos/type Surface
-#/gps/pos/shape Sphere
-#/gps/pos/centre -2. 2. 2. cm
-#/gps/pos/radius 2.5 cm
-
-#/run/beamOn 700000
-/run/beamOn 30
+/run/beamOn 100
 exit
