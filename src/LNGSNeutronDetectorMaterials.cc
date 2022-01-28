@@ -11,6 +11,7 @@ https://github.com/Geant4/geant4/blob/v10.6.2/examples/advanced/lAr_calorimeter/
 Change Log
     Aug-31-2021 - Initial submission
     Jan-15-2022 - Optical properties added
+    Jan-25-2022 - True EJ-200 spectrum implemented
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -75,6 +76,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     G4double pvtEnergy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
     G4double pvtRefractiveIndex[5] = {1.58, 1.58, 1.58, 1.58, 1.58};
     G4double pvtAbsorption[5] = {380*cm, 380*cm, 380*cm, 380*cm, 380*cm};
+/*
     // Scintillation emission spectrum as a placeholder
     // BC-408 spec as a proxy from :
     // https://github.com/alicelynch/PlasticScint_Fibre/blob/master/src/PSDetectorConstruction.cc
@@ -86,6 +88,20 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     G4double pvtScintillation[nEntries2] = {0, 0.017, 0.03, 0.049, 0.071, 0.101, 0.152, 0.220, 0.288, 0.374,
 	0.478, 0.585, 0.668, 0.735, 0.804, 0.846, 0.897, 0.947, 0.984, 1.0, 0.981, 0.945, 0.877, 0.796, 0.698,
 	0.614, 0.534, 0.451, 0.366, 0.278, 0.191, 0.133, 0.076, 0.025, 0};
+*/
+    // EJ-200 scintillation spectrum
+    // https://eljentechnology.com/products/plastic-scintillators/ej-200-ej-204-ej-208-ej-212
+    // First and last data points are added by hand and set to zero to avoid any cut-off in the spectrum
+    const G4int nEntries2= 42;
+    G4double pvtEnergy2[nEntries2]= {2.384*eV, 2.482*eV, 2.498*eV, 2.516*eV, 2.534*eV, 2.552*eV, 2.570*eV, 2.589*eV,
+        2.608*eV, 2.627*eV, 2.646*eV, 2.666*eV, 2.686*eV, 2.707*eV, 2.727*eV, 2.748*eV, 2.770*eV, 2.789*eV, 2.807*eV,
+        2.824*eV, 2.841*eV, 2.859*eV, 2.881*eV, 2.905*eV, 2.928*eV, 2.945*eV, 2.954*eV, 2.962*eV, 2.968*eV, 2.975*eV,
+        2.982*eV, 2.989*eV, 2.995*eV, 3.002*eV, 3.010*eV, 3.020*eV, 3.030*eV, 3.043*eV, 3.057*eV, 3.076*eV, 3.102*eV,	
+        3.131*eV};
+    G4double pvtScintillation[nEntries2] = {0, 0.0611, 0.0745, 0.0911, 0.1082, 0.1312, 0.1582, 0.1920, 0.2312,
+        0.2811, 0.3410, 0.3902, 0.4222, 0.4539, 0.4922, 0.5379, 0.5940, 0.6566, 0.7191, 0.7826, 0.8441, 0.9004,
+        0.9544, 0.9942, 0.9815, 0.9142, 0.84514, 0.7739, 0.7101, 0.64533, 0.5823, 0.5212, 0.4601, 0.4026, 0.3435,
+        0.2833, 0.2254, 0.1607, 0.0964, 0.0345, 0.0053, 0};
     //Add optical properties
     pvtMPT = new G4MaterialPropertiesTable();
     pvtMPT->AddProperty("RINDEX", pvtEnergy, pvtRefractiveIndex, 5);
