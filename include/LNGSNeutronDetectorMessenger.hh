@@ -58,6 +58,7 @@ class LNGSNeutronDetectorMessenger: public G4UImessenger
 
         G4UIcmdWithADoubleAndUnit *detectorScintAbsLengthCmd;	
         G4UIcmdWithADouble *detectorAlMylarReflectivityCmd;	
+        G4UIcmdWithADouble *detectorAlMylarSigmaAlphaCmd;	
 
 };
 

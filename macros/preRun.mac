@@ -53,5 +53,9 @@
 /LNGS/physics/setCerenkov false
 
 ### Set optical properties for the scintillator and the reflector
+### Sigma Alpha value is in radians. A few candidates for its values are:
+### 0.0052 rad (0.3 deg) and 0.0227 rad (1.3 deg) for polished surface
+### 0.087 rad (5 deg) and 0.21 rad (12 deg) for ground surfaces
 #/LNGS/detector/setScintAbsLength 380 cm
 #/LNGS/detector/setAlMylarReflectivity 0.95
+#/LNGS/detector/setAlMylarSigmaAlpha 0.0

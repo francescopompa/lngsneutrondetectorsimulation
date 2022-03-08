@@ -6,6 +6,7 @@
 /run/verbose 0
 /tracking/verbose 1
 /event/verbose 0
+/process/optical/boundary/verbose 0
 
 #
 # Change the default number of threads (in multi-threaded mode)

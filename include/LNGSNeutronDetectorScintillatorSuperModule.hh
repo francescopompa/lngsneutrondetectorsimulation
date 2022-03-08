@@ -14,11 +14,11 @@ class LNGSNeutronDetectorScintillatorSuperModule
 {
 
 public:
-    LNGSNeutronDetectorScintillatorSuperModule(G4double, G4double, G4double, G4double, G4double, G4int, G4int);
+    LNGSNeutronDetectorScintillatorSuperModule(G4double, G4double, G4double, G4double, G4double, G4double, G4int, G4int);
     ~LNGSNeutronDetectorScintillatorSuperModule();
 
     G4LogicalVolume* GetMainLogicalVolume();
-     
+
     G4double GetSuperModuleLengthX(){return superModuleLengthX;}
     G4double GetSuperModuleLengthY(){return superModuleLengthY;}
     G4double GetSuperModuleLengthZ(){return superModuleLengthZ;}
@@ -40,7 +40,6 @@ private:
     G4double superModuleLengthZ;
 
     G4OpticalSurface* mylarOpticalSurface;
-
 };
 
 #endif

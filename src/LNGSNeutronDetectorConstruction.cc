@@ -91,7 +91,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4int counter =0;
 
     // Scintillator Module Instance
-    scintSuperModule = new LNGSNeutronDetectorScintillatorSuperModule(scintBarX, scintBarY, scintBarZ, thicknessGd, thicknessReflector, nModulesY, nModulesZ);
+    scintSuperModule = new LNGSNeutronDetectorScintillatorSuperModule(scintBarX, scintBarY, scintBarZ, thicknessGd, thicknessReflector, sigmaAlpha, nModulesY, nModulesZ);
     // Get the dimensions of each supermodule
     Lx = scintSuperModule->GetSuperModuleLengthX();
     Ly = scintSuperModule->GetSuperModuleLengthY();
@@ -372,4 +372,14 @@ void LNGSNeutronDetectorConstruction::SetScintillatorAbsLength(G4double val)
 void LNGSNeutronDetectorConstruction::SetAlMylarReflectivity(G4double val)
 {
     ptrMaterials->SetAlMylarReflectivity(val);	
-}	
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetAlMylarSigmaAlpha()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the roughness of the specular reflector (in other words, angular resolution of lobe reflection)
+void LNGSNeutronDetectorConstruction::SetAlMylarSigmaAlpha(G4double val)
+{
+    // val is in radians and should be between 0 and pi/2.	
+    sigmaAlpha = val;
+}

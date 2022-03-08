@@ -9,7 +9,10 @@ front and back ends.
 Change log
     Nov-29-2021 - Initial submission
     Jan-16-2022 - Optical surface for the reflector added
-    Jan-17-2022 - Tiny air gap added to the skin of the plastic scintillator   
+    Jan-17-2022 - Tiny air gap added to the skin of the plastic scintillator
+    Mar-8-2022  - Optical surface model switched from glisur to unified
+                  Reflector surface's sigma alpha is now a new input argument
+		  in the constructor
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -47,7 +50,7 @@ Change log
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuperModule ( G4double scintX,
 		G4double scintY, G4double scintZ,
-		G4double thicknessGd, G4double thicknessReflector, G4int nModuleY, G4int nModuleZ )
+		G4double thicknessGd, G4double thicknessReflector, G4double sigmaAlpha,  G4int nModuleY, G4int nModuleZ )
 {
 
     // Get material pointer
@@ -116,8 +119,9 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
         reflectorLogicalVolume, "ReflectorLayer", plasticLogicalVolume, false, 0, true);
 
     // Make the reflector optically sensitive
-    mylarOpticalSurface = new G4OpticalSurface("AlMylarOpticalSurface", glisur,
+    mylarOpticalSurface = new G4OpticalSurface("AlMylarOpticalSurface", unified,
         ground, dielectric_metal);
+    mylarOpticalSurface->SetSigmaAlpha(sigmaAlpha); // in radians (0=specular spike reflection)
     mylarOpticalSurface->SetMaterialPropertiesTable(ptrMaterials->AluminizedMylarTable());
 
     new G4LogicalSkinSurface("AlMylarOpticalSkinSurface", reflectorLogicalVolume, mylarOpticalSurface);

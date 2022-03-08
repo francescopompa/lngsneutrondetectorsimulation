@@ -9,6 +9,8 @@ Change log
     		 can now be set with macro commands.
     Jan-7-2022 - PMT array can be switched on/off
     Jan-16-2022 - Reflectivity and absorption length commands in place    
+    Mar-8-2022 - Sigma alpha of the reflector surface can now be adjusted
+                 via a macro command    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -99,6 +101,10 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorAlMylarReflectivityCmd = new G4UIcmdWithADouble("/LNGS/detector/setAlMylarReflectivity", this);
     detectorAlMylarReflectivityCmd->SetGuidance("Setting the reflectivity of the aluminized mylar reflector");
     detectorAlMylarReflectivityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorAlMylarSigmaAlphaCmd = new G4UIcmdWithADouble("/LNGS/detector/setAlMylarSigmaAlpha", this);
+    detectorAlMylarSigmaAlphaCmd->SetGuidance("Setting the sigma alpha (in radians) of the reflector optical surface");
+    detectorAlMylarSigmaAlphaCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -125,6 +131,7 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorConfigurationCmd;
     delete detectorScintAbsLengthCmd;
     delete detectorAlMylarReflectivityCmd;
+    delete detectorAlMylarSigmaAlphaCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -181,4 +188,7 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorAlMylarReflectivityCmd)
         detectorConstruction->SetAlMylarReflectivity(detectorAlMylarReflectivityCmd->GetNewDoubleValue(newValue));	    
+
+    if (command==detectorAlMylarSigmaAlphaCmd)
+        detectorConstruction->SetAlMylarSigmaAlpha(detectorAlMylarSigmaAlphaCmd->GetNewDoubleValue(newValue));	    
 }
