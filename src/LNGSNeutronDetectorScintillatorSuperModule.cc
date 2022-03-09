@@ -9,7 +9,11 @@ front and back ends.
 Change log
     Nov-29-2021 - Initial submission
     Jan-16-2022 - Optical surface for the reflector added
-    Jan-17-2022 - Tiny air gap added to the skin of the plastic scintillator   
+    Jan-17-2022 - Tiny air gap added to the skin of the plastic scintillator
+    Mar-8-2022  - Optical surface model switched from glisur to unified
+                  Reflector surface's sigma alpha is now a new input argument
+		  in the constructor
+    Mar-9-2022  - Aluminized Mylar replaced by ESR		  
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -47,7 +51,7 @@ Change log
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuperModule ( G4double scintX,
 		G4double scintY, G4double scintZ,
-		G4double thicknessGd, G4double thicknessReflector, G4int nModuleY, G4int nModuleZ )
+		G4double thicknessGd, G4double thicknessReflector, G4double sigmaAlpha,  G4int nModuleY, G4int nModuleZ )
 {
 
     // Get material pointer
@@ -107,7 +111,7 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
     G4SubtractionSolid *reflector_box = new G4SubtractionSolid("reflector_box",
         gd_cutOut, reflector_cutOut, 0, G4ThreeVector(thicknessReflector, 0.,0.));
 
-    reflectorLogicalVolume = new G4LogicalVolume(reflector_box, ptrMaterials->GetMaterial("AluminizedMylar"),
+    reflectorLogicalVolume = new G4LogicalVolume(reflector_box, ptrMaterials->GetMaterial("ESR"),
         "ReflectorLogical");
 
     reflectorLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
@@ -116,11 +120,12 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
         reflectorLogicalVolume, "ReflectorLayer", plasticLogicalVolume, false, 0, true);
 
     // Make the reflector optically sensitive
-    mylarOpticalSurface = new G4OpticalSurface("AlMylarOpticalSurface", glisur,
+    esrOpticalSurface = new G4OpticalSurface("ESROpticalSurface", unified,
         ground, dielectric_metal);
-    mylarOpticalSurface->SetMaterialPropertiesTable(ptrMaterials->AluminizedMylarTable());
+    esrOpticalSurface->SetSigmaAlpha(sigmaAlpha); // in radians (0=specular spike reflection)
+    esrOpticalSurface->SetMaterialPropertiesTable(ptrMaterials->ESRTable());
 
-    new G4LogicalSkinSurface("AlMylarOpticalSkinSurface", reflectorLogicalVolume, mylarOpticalSurface);
+    new G4LogicalSkinSurface("ESROpticalSkinSurface", reflectorLogicalVolume, esrOpticalSurface);
 
     // Place a thin air gap on the skin of the plastic scintillator
     G4Box *airGap_solid1 = new G4Box("airGap_solid1",

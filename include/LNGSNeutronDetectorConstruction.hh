@@ -44,7 +44,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 
         G4double labX, labY, labZ;
         G4double scintBarX, scintBarY, scintBarZ;
-        G4double thicknessGd, thicknessReflector;
+        G4double thicknessGd, thicknessReflector, sigmaAlpha;
 	G4double Lx, Ly, Lz;
 	G4double diaPMT, LxPMT;
         G4int nModulesY, nModulesZ;
@@ -87,7 +87,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetPMTAssembly(G4bool val){assemblePMTArray=val;}
         void SetDetectorConfiguration (G4String);
         void SetScintillatorAbsLength (G4double);	
-        void SetAlMylarReflectivity (G4double);	
+        void SetESRReflectivity (G4double);
+        void SetESRSigmaAlpha (G4double);	
 
 };
 

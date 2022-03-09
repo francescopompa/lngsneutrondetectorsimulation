@@ -12,6 +12,8 @@ Change Log
     Aug-31-2021 - Initial submission
     Jan-15-2022 - Optical properties added
     Jan-25-2022 - True EJ-200 spectrum implemented
+    Mar-8-2022 - Reflector made purely specular
+    Mar-9-2022 - The name "Aluminized Mylar" replaced by "ESR"
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -128,20 +130,35 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Tyvek->AddElement(Carbon, 2);
     Tyvek->AddElement(Hydrogen, 4);
 
-    // Aluminized mylar reflector that will be provided by Scionix along with the plastic scintillator assembly
+    // Alumunized mylar reflector is usually provided by Scionix along with the plastic scintillator assembly
     // G4 description taken from: https://gemc.jlab.org/work/doxy/1.8/cpp__materials_8cc_source.html
-    AluminizedMylar = new G4Material("AluminizedMylar", 1.40* g / cm3, 4, kStateSolid);
-    AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_H"),  0.03);
-    AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_C"),  0.63);
-    AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_O"),  0.32);
-    AluminizedMylar->AddMaterial(pNistManager->FindOrBuildMaterial("G4_Al"),  0.02);
+    // Alumunized mylar is a diffuse reflector. The initial sims indicate that specular reflectors
+    // lead to superior light collection uniformity. ESR is our current choice.
+    // The ingredients of ESR films are, however, unknown at the moment.
+    // Thus, we will use the alumunized mylar material definition as a placeholder,
+    // while setting the optical properties as a specular reflector. 
+    ESR = new G4Material("ESR", 1.40* g / cm3, 4, kStateSolid);
+    ESR->AddMaterial(pNistManager->FindOrBuildMaterial("G4_H"),  0.03);
+    ESR->AddMaterial(pNistManager->FindOrBuildMaterial("G4_C"),  0.63);
+    ESR->AddMaterial(pNistManager->FindOrBuildMaterial("G4_O"),  0.32);
+    ESR->AddMaterial(pNistManager->FindOrBuildMaterial("G4_Al"),  0.02);
     // Add optical properties
-    G4double alMylarReflectivity[5] = {0.95, 0.95, 0.95, 0.95, 0.95};	    
-    G4double alMylarEfficiency[5] = {0., 0., 0., 0., 0.}; // Not sure if this is useful, but let's keep it	    
-    alMylarMPT = new G4MaterialPropertiesTable();
-    alMylarMPT->AddProperty("REFLECTIVITY", pvtEnergy, alMylarReflectivity, 5);
-    alMylarMPT->AddProperty("EFFICIENCY", pvtEnergy, alMylarEfficiency, 5);
-    AluminizedMylar->SetMaterialPropertiesTable(alMylarMPT);
+    G4double esrRefIndex[5] = {1.64, 1.64, 1.64, 1.64, 1.64}; // This is a placeholder, but in general we don't need it
+    G4double esrReflectivity[5] = {0.95, 0.95, 0.95, 0.95, 0.95};	    
+    G4double esrEfficiency[5] = {1., 1., 1., 1., 1.}; // If the photon is neither transmitted nor reflected, it is absorbed (eff=1) 	    
+    G4double esrSpecLobe[5] = {1., 1., 1., 1., 1.};  // To make the reflector purely specular lobe
+    G4double esrSpecSpike[5] = {0., 0., 0., 0., 0.}; // This is subset of lobe reflection (when sigma alpha set to 0)
+    G4double esrBackScat[5] = {0., 0., 0., 0., 0.}; // If all three add up to 1, Lambertian (diffuse) reflection is suppressed
+    G4double esrTransmittance[5] = {0., 0., 0., 0., 0.}; // Allow no transmission of optical photons beyond the reflector
+    esrMPT = new G4MaterialPropertiesTable();
+    esrMPT->AddProperty("RINDEX", pvtEnergy, esrRefIndex, 5);
+    esrMPT->AddProperty("REFLECTIVITY", pvtEnergy, esrReflectivity, 5);
+    esrMPT->AddProperty("EFFICIENCY", pvtEnergy, esrEfficiency, 5);
+    esrMPT->AddProperty("SPECULARLOBECONSTANT", pvtEnergy, esrSpecLobe, 5);
+    esrMPT->AddProperty("SPECULARSPIKECONSTANT", pvtEnergy, esrSpecSpike, 5);
+    esrMPT->AddProperty("BACKSCATTERCONSTANT", pvtEnergy, esrBackScat, 5);
+    esrMPT->AddProperty("TRANSMITTANCE", pvtEnergy, esrTransmittance, 5);
+    ESR->SetMaterialPropertiesTable(esrMPT);
 
     // PMT Borosilicate glass, constituting the PMT window
     BorosilicateGlass = new G4Material("BorosilicateGlass", 2.23* g / cm3, 6, kStateSolid);
@@ -292,7 +309,7 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "Polyethylene")    material = Polyethylene;
     else if (name == "PVT")	material = PVT;
     else if (name == "Tyvek") material = Tyvek;
-    else if (name == "AluminizedMylar") material = AluminizedMylar;
+    else if (name == "ESR") material = ESR;
     else if (name == "PVTGdDoped") material = PVTGdDoped;
     else if (name == "BorosilicateGlass") material = BorosilicateGlass;
     else if (name == "Bialkali") material = Bialkali;
@@ -333,16 +350,16 @@ G4VisAttributes * LNGSNeutronDetectorMaterials::GetVisAttributes(G4String name)
 
 }
 
-void LNGSNeutronDetectorMaterials::SetAlMylarReflectivity(G4double refl)
+void LNGSNeutronDetectorMaterials::SetESRReflectivity(G4double refl)
 {
     if (refl < 0. || refl > 1.0) G4cout << "LNGSNeutronDetectorMaterials::Abnormal reflectivity. This will cause problems!!!" << G4endl;	
     G4double energy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
     G4double newReflectivity[5] = {refl, refl, refl, refl, refl};
 
-    alMylarMPT->RemoveProperty("REFLECTIVITY");
-    alMylarMPT->AddProperty("REFLECTIVITY", energy, newReflectivity, 5);
+    esrMPT->RemoveProperty("REFLECTIVITY");
+    esrMPT->AddProperty("REFLECTIVITY", energy, newReflectivity, 5);
 
-    G4cout <<"LNGSNeutronDetectorMaterials::Setting the mylar reflectivity to " << refl << G4endl;    
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the ESR reflectivity to " << refl << G4endl;    
 }	
 
 void LNGSNeutronDetectorMaterials::SetPVTAbsorptionLength(G4double abs)

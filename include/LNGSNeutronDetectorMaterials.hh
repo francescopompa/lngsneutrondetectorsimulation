@@ -21,9 +21,9 @@ class LNGSNeutronDetectorMaterials
         static LNGSNeutronDetectorMaterials * GetInstance();
 	G4Material * GetMaterial(G4String);
 	G4VisAttributes * GetVisAttributes(G4String);
-	G4MaterialPropertiesTable * AluminizedMylarTable(){return alMylarMPT;}
+	G4MaterialPropertiesTable * ESRTable(){return esrMPT;}
 	G4MaterialPropertiesTable * PVTTable(){return pvtMPT;}
-	void SetAlMylarReflectivity(G4double);
+	void SetESRReflectivity(G4double);
 	void SetPVTAbsorptionLength(G4double);
 	void PrintMaterials();
 
@@ -31,13 +31,13 @@ class LNGSNeutronDetectorMaterials
         
         G4Element *Hydrogen, *Carbon, *Oxygen;
 	G4Material *Air, *Lead, *Gadolinium, *PVT, *Vacuum;
-	G4Material *PVTGdDoped, *AluminizedMylar, *Tyvek;
+	G4Material *PVTGdDoped, *ESR, *Tyvek;
 	G4Material *BorosilicateGlass, *Bialkali, *Kovar, *Ceramic;
 	G4Material *Steel, *NiFeAlloy, *Polyethylene;
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
 	G4VisAttributes *LGreen, *Brown;
-        G4MaterialPropertiesTable *alMylarMPT, *pvtMPT;	
+        G4MaterialPropertiesTable *esrMPT, *pvtMPT;	
 
 };
 #endif
