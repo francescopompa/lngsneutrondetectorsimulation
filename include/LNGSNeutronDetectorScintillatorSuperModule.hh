@@ -39,7 +39,7 @@ private:
     G4double superModuleLengthY;
     G4double superModuleLengthZ;
 
-    G4OpticalSurface* mylarOpticalSurface;
+    G4OpticalSurface* esrOpticalSurface;
 };
 
 #endif

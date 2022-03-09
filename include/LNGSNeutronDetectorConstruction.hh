@@ -87,8 +87,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetPMTAssembly(G4bool val){assemblePMTArray=val;}
         void SetDetectorConfiguration (G4String);
         void SetScintillatorAbsLength (G4double);	
-        void SetAlMylarReflectivity (G4double);
-        void SetAlMylarSigmaAlpha (G4double);	
+        void SetESRReflectivity (G4double);
+        void SetESRSigmaAlpha (G4double);	
 
 };
 

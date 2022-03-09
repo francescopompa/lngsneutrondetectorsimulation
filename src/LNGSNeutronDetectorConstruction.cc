@@ -366,20 +366,21 @@ void LNGSNeutronDetectorConstruction::SetScintillatorAbsLength(G4double val)
 }	
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
-//                          SetAlMylarReflectivity()
+//                          SetESRReflectivity()
 //------++++++------++++++------++++++------++++++------++++++------++++++------
-// Setting the reflectivity for the aluminized mylar reflectivity
-void LNGSNeutronDetectorConstruction::SetAlMylarReflectivity(G4double val)
+// Setting the reflectivity for the ESR reflectivity
+void LNGSNeutronDetectorConstruction::SetESRReflectivity(G4double val)
 {
-    ptrMaterials->SetAlMylarReflectivity(val);	
+    ptrMaterials->SetESRReflectivity(val);	
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
-//                          SetAlMylarSigmaAlpha()
+//                          SetESRSigmaAlpha()
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 // Setting the roughness of the specular reflector (in other words, angular resolution of lobe reflection)
-void LNGSNeutronDetectorConstruction::SetAlMylarSigmaAlpha(G4double val)
+void LNGSNeutronDetectorConstruction::SetESRSigmaAlpha(G4double val)
 {
     // val is in radians and should be between 0 and pi/2.	
     sigmaAlpha = val;
+    G4cout << "LNGSNeutronDetectorMaterials::Setting the ESR sigma alpha to " << val << " rad" << G4endl;
 }

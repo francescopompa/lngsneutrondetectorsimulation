@@ -10,7 +10,8 @@ Change log
     Jan-7-2022 - PMT array can be switched on/off
     Jan-16-2022 - Reflectivity and absorption length commands in place    
     Mar-8-2022 - Sigma alpha of the reflector surface can now be adjusted
-                 via a macro command    
+                 via a macro command
+    Mar-9-2022 - Aluminized Mylar replaced by ESR	     	 
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -98,13 +99,13 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorScintAbsLengthCmd->SetGuidance("Setting the absorption length for the plastic scintillator");
     detectorScintAbsLengthCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-    detectorAlMylarReflectivityCmd = new G4UIcmdWithADouble("/LNGS/detector/setAlMylarReflectivity", this);
-    detectorAlMylarReflectivityCmd->SetGuidance("Setting the reflectivity of the aluminized mylar reflector");
-    detectorAlMylarReflectivityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+    detectorESRReflectivityCmd = new G4UIcmdWithADouble("/LNGS/detector/setESRReflectivity", this);
+    detectorESRReflectivityCmd->SetGuidance("Setting the reflectivity of the ESR reflector");
+    detectorESRReflectivityCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-    detectorAlMylarSigmaAlphaCmd = new G4UIcmdWithADouble("/LNGS/detector/setAlMylarSigmaAlpha", this);
-    detectorAlMylarSigmaAlphaCmd->SetGuidance("Setting the sigma alpha (in radians) of the reflector optical surface");
-    detectorAlMylarSigmaAlphaCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+    detectorESRSigmaAlphaCmd = new G4UIcmdWithADouble("/LNGS/detector/setESRSigmaAlpha", this);
+    detectorESRSigmaAlphaCmd->SetGuidance("Setting the sigma alpha (in radians) of the reflector optical surface");
+    detectorESRSigmaAlphaCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -130,8 +131,8 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorPMTAssemblyCmd;
     delete detectorConfigurationCmd;
     delete detectorScintAbsLengthCmd;
-    delete detectorAlMylarReflectivityCmd;
-    delete detectorAlMylarSigmaAlphaCmd;
+    delete detectorESRReflectivityCmd;
+    delete detectorESRSigmaAlphaCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -186,9 +187,9 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
     if (command==detectorScintAbsLengthCmd)
         detectorConstruction->SetScintillatorAbsLength(detectorScintAbsLengthCmd->GetNewDoubleValue(newValue));
 
-    if (command==detectorAlMylarReflectivityCmd)
-        detectorConstruction->SetAlMylarReflectivity(detectorAlMylarReflectivityCmd->GetNewDoubleValue(newValue));	    
+    if (command==detectorESRReflectivityCmd)
+        detectorConstruction->SetESRReflectivity(detectorESRReflectivityCmd->GetNewDoubleValue(newValue));	    
 
-    if (command==detectorAlMylarSigmaAlphaCmd)
-        detectorConstruction->SetAlMylarSigmaAlpha(detectorAlMylarSigmaAlphaCmd->GetNewDoubleValue(newValue));	    
+    if (command==detectorESRSigmaAlphaCmd)
+        detectorConstruction->SetESRSigmaAlpha(detectorESRSigmaAlphaCmd->GetNewDoubleValue(newValue));	    
 }
