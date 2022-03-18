@@ -22,6 +22,7 @@ class LNGSNeutronDetectorPmtSD: public G4VSensitiveDetector
         //optional functions
         void Initialize(G4HCofThisEvent *pHitsCollectionOfThisEvent);
         void EndOfEvent(G4HCofThisEvent *pHitsCollectionOfThisEvent);
+	G4bool IsPheGenerated(G4double wavelength);
 
     private:
         LNGSNeutronDetectorPmtHitsCollection *pLNGSNeutronDetectorPmtHitsCollection;

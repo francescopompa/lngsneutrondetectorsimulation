@@ -3,6 +3,8 @@
 
 #include "globals.hh"
 #include "LNGSNeutronDetectorMaterials.hh"
+#include "G4OpticalSurface.hh"
+#include "G4LogicalSkinSurface.hh"
 
 class G4LogicalVolume;
 class G4VPhysicalVolume;
@@ -52,6 +54,8 @@ private:
     G4VPhysicalVolume* SocketBody;
     G4VPhysicalVolume* SocketPoly;
     G4VPhysicalVolume* SocketHousing;
+
+//    G4OpticalSurface* pmtOpticalSurface;
 };
 
 #endif

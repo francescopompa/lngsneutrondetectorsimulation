@@ -25,15 +25,21 @@ class LNGSNeutronDetectorPmtHit: public G4VHit
         void SetTime(G4double iTime){time=iTime;}
         void SetPmtNumber(G4int iPMTNumber){pmtNumber=iPMTNumber;}
         void SetEnergy(G4double iEnergy){energy=iEnergy;}
+	void SetWavelength(G4double iWavelength){wavelength=iWavelength;}
+	void SetPheCount(G4int iPheCount){pheCount=iPheCount;}
 
         G4double GetTime(){return time;}
         G4int GetPmtNumber(){return pmtNumber;}
         G4double GetEnergy(){return energy;}
+        G4double GetWavelength(){return wavelength;}
+        G4int GetPheCount(){return pheCount;}
 
     private:
         G4double time;
         G4int pmtNumber;
-        G4double energy; // Perhaps convert it to wavelength later	
+        G4double energy; // Perhaps convert it to wavelength later
+        G4double wavelength;
+        G4int pheCount; // If detected, # of photoelectrons is 1. If absorbed, it is 0.	
 
 };
 

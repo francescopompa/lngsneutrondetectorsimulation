@@ -9,7 +9,8 @@ Change log
                  used in LZ and Darwin simulations
     Jan-5-2022 - Adding socket and magnetic shield case, and making
                  the PMT cap entirely out of PMT window
-    Jan-17-2022 - Making the photocathode a sensitive volume		 
+    Jan-17-2022 - Making the photocathode a sensitive volume
+    Mar-18-2022 - Currently putting a hold on the photocathode optical border    
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -263,6 +264,13 @@ LNGSNeutronDetectorPMTR6091::LNGSNeutronDetectorPMTR6091()
     
     PMTPhotoCathode = new G4PVPlacement(0, G4ThreeVector(0., 0., zOffset),
          pmtPhotoCathode_log, "PMTPhotoCathode", pmtWindow_log, false, 0, true);
+
+    // Do not make the PMT optically sensitive at the moment
+//    pmtOpticalSurface = new G4OpticalSurface("PMTOpticalSurface", glisur,
+//        polished, dielectric_metal);
+//    pmtOpticalSurface->SetMaterialPropertiesTable(ptrMaterials->BialkaliTable());
+
+//    new G4LogicalSkinSurface("PMTOpticalSkinSurface", pmtPhotoCathode_log, pmtOpticalSurface);
 
     // Ceramic at the bottom of the vacuum
     G4Tubs* pmtCeramic_solid = new G4Tubs("pmtCeramic_solid",

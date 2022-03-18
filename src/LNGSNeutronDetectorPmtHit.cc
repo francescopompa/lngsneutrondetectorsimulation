@@ -14,6 +14,8 @@ LNGSNeutronDetectorPmtHit::LNGSNeutronDetectorPmtHit(const LNGSNeutronDetectorPm
     pmtNumber=pLNGSNeutronDetectorPmtHit.pmtNumber;
     energy=pLNGSNeutronDetectorPmtHit.energy;
     time=pLNGSNeutronDetectorPmtHit.time;
+    wavelength=pLNGSNeutronDetectorPmtHit.wavelength;
+    pheCount=pLNGSNeutronDetectorPmtHit.pheCount;
 }
 
 const LNGSNeutronDetectorPmtHit & LNGSNeutronDetectorPmtHit::operator=(const LNGSNeutronDetectorPmtHit &pLNGSNeutronDetectorPmtHit)
@@ -21,6 +23,8 @@ const LNGSNeutronDetectorPmtHit & LNGSNeutronDetectorPmtHit::operator=(const LNG
     pmtNumber=pLNGSNeutronDetectorPmtHit.pmtNumber;
     energy=pLNGSNeutronDetectorPmtHit.energy;
     time=pLNGSNeutronDetectorPmtHit.time;
+    wavelength=pLNGSNeutronDetectorPmtHit.wavelength;
+    pheCount=pLNGSNeutronDetectorPmtHit.pheCount;
 
     return *this;
 }
@@ -39,6 +43,8 @@ void LNGSNeutronDetectorPmtHit::Print()
     G4cout << "--------------------Pmt Hit--------------------" << G4endl
         << "PMT Number: " << pmtNumber << G4endl
         << "Energy: " << energy/keV << " keV" << G4endl
-        << "Time: " << time/ns << " ns" << G4endl;
+        << "Time: " << time/ns << " ns" << G4endl
+        << "Wavelength: " << wavelength/nm << " nm" << G4endl
+        << "Photoelectron Count: " << pheCount << G4endl;
 
 }
