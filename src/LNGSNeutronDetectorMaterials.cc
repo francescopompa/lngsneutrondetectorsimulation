@@ -14,6 +14,8 @@ Change Log
     Jan-25-2022 - True EJ-200 spectrum implemented
     Mar-8-2022 - Reflector made purely specular
     Mar-9-2022 - The name "Aluminized Mylar" replaced by "ESR"
+    Mar-16-2022 - EJ-200 spectrum smoothened with a few artificial data points
+    Mar-17-2022 - Scintillation yield is now defined by particle
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -94,13 +96,13 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     // EJ-200 scintillation spectrum
     // https://eljentechnology.com/products/plastic-scintillators/ej-200-ej-204-ej-208-ej-212
     // First and last data points are added by hand and set to zero to avoid any cut-off in the spectrum
-    const G4int nEntries2= 42;
-    G4double pvtEnergy2[nEntries2]= {2.384*eV, 2.482*eV, 2.498*eV, 2.516*eV, 2.534*eV, 2.552*eV, 2.570*eV, 2.589*eV,
+    const G4int nEntries2= 46;
+    G4double pvtEnergy2[nEntries2]= {2.431*eV, 2.440*eV, 2.450*eV, 2.460*eV, 2.479*eV, 2.482*eV, 2.498*eV, 2.516*eV, 2.534*eV, 2.552*eV, 2.570*eV, 2.589*eV,
         2.608*eV, 2.627*eV, 2.646*eV, 2.666*eV, 2.686*eV, 2.707*eV, 2.727*eV, 2.748*eV, 2.770*eV, 2.789*eV, 2.807*eV,
         2.824*eV, 2.841*eV, 2.859*eV, 2.881*eV, 2.905*eV, 2.928*eV, 2.945*eV, 2.954*eV, 2.962*eV, 2.968*eV, 2.975*eV,
         2.982*eV, 2.989*eV, 2.995*eV, 3.002*eV, 3.010*eV, 3.020*eV, 3.030*eV, 3.043*eV, 3.057*eV, 3.076*eV, 3.102*eV,	
         3.131*eV};
-    G4double pvtScintillation[nEntries2] = {0, 0.0611, 0.0745, 0.0911, 0.1082, 0.1312, 0.1582, 0.1920, 0.2312,
+    G4double pvtScintillation[nEntries2] = {0, 0.012, 0.024, 0.036, 0.048, 0.0611, 0.0745, 0.0911, 0.1082, 0.1312, 0.1582, 0.1920, 0.2312,
         0.2811, 0.3410, 0.3902, 0.4222, 0.4539, 0.4922, 0.5379, 0.5940, 0.6566, 0.7191, 0.7826, 0.8441, 0.9004,
         0.9544, 0.9942, 0.9815, 0.9142, 0.84514, 0.7739, 0.7101, 0.64533, 0.5823, 0.5212, 0.4601, 0.4026, 0.3435,
         0.2833, 0.2254, 0.1607, 0.0964, 0.0345, 0.0053, 0};
@@ -115,6 +117,61 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     pvtMPT->AddConstProperty("RISETIMECONSTANT", 0.9*ns);
     pvtMPT->AddConstProperty("FASTTIMECONSTANT", 2.1*ns);
     pvtMPT->AddConstProperty("YIELDRATIO", 1); // the strength of the fast component as a function of total scintillation yield
+
+    // This part has been taken from NEXT simulation code.
+    // The scintillation yields are divided into three parts (electron, proton and ion)
+    // Proton and ion yields need to be cross-checked later and edited if necessary
+    G4double pEF = 1; // Dummy scale number, which may be useful in the future
+    G4double protonScalingFact = 1.35; // needs to be checked!!!
+
+    //light yield - data taken form V.V. Verbinski et al, Nucl. Instrum. & Meth. 65 (1968) 8-25
+    // Electron yield should be fine, but check the proton/ion yields
+    // You may refer to the FaNS paper/thesis to find a recent measurement
+    int energyPoints = 26;
+    G4double particleEnergy[] = { 0.001*MeV, 0.1*MeV, 0.13*MeV, 0.17*MeV, 0.2*MeV,
+                                  0.24*MeV, 0.3*MeV, 0.34*MeV, 0.4*MeV,
+                                  0.48*MeV, 0.6*MeV, 0.72*MeV, 0.84*MeV,
+                                  1.*MeV, 1.3*MeV, 1.7*MeV, 2.*MeV, 2.4*MeV,
+                                  3.*MeV, 3.4*MeV, 4.*MeV, 4.8*MeV, 6.*MeV,
+                                  7.2*MeV, 8.4*MeV, 10.*MeV };
+
+    G4double electronYield[] = {0*pEF, 1000*pEF, 1300*pEF, 1700*pEF,
+                                2000*pEF, 2400*pEF, 3000*pEF, 3400*pEF,
+                                4000*pEF, 4800*pEF, 6000*pEF, 7200*pEF,
+                                8400*pEF,10000*pEF, 13000*pEF, 17000*pEF,
+                                20000*pEF, 24000*pEF, 30000*pEF, 34000*pEF,
+                                40000*pEF, 48000*pEF, 60000*pEF, 72000*pEF,
+                                84000*pEF, 100000*pEF };
+
+    pvtMPT->AddProperty("ELECTRONSCINTILLATIONYIELD",
+                                      particleEnergy, electronYield,
+                                      energyPoints)->SetSpline(true);
+
+    G4double psF = protonScalingFact;
+    G4double protonYield[] = { 0.6*pEF*psF, 67.1*pEF*psF, 88.6*pEF*psF,
+                               120.7*pEF*psF,
+                               146.5*pEF*psF, 183.8*pEF*psF, 246*pEF*psF, 290*pEF*psF,
+                               365*pEF*psF, 483*pEF*psF, 678*pEF*psF, 910*pEF*psF,
+                               1175*pEF*psF, 1562*pEF*psF, 2385*pEF*psF, 3660*pEF*psF,
+                               4725*pEF*psF,6250*pEF*psF, 8660*pEF*psF, 10420*pEF*psF,
+                               13270*pEF*psF,17180*pEF*psF, 23100*pEF*psF,
+                               29500*pEF*psF, 36200*pEF*psF, 45500*pEF*psF};
+
+    pvtMPT->AddProperty("PROTONSCINTILLATIONYIELD",
+                                      particleEnergy, protonYield,
+                                      energyPoints)->SetSpline(true);
+
+    G4double ionYield[] = { 0.2*pEF, 10.4*pEF, 12.7*pEF, 15.7*pEF,
+                            17.9*pEF, 20.8*pEF, 25.1*pEF, 27.9*pEF,
+                            31.9*pEF, 36.8*pEF, 43.6*pEF, 50.2*pEF,
+                            56.9*pEF, 65.7*pEF, 81.3*pEF, 101.6*pEF,
+                            116.5*pEF, 136.3*pEF, 166.15*pEF, 187.1*pEF,
+                            218.6*pEF, 260.54*pEF, 323.5*pEF, 387.5*pEF,
+                            451.54*pEF, 539.9*pEF };
+
+    pvtMPT->AddProperty("IONSCINTILLATIONYIELD",
+                                      particleEnergy, ionYield,
+                                      energyPoints)->SetSpline(true);
 
     PVT->SetMaterialPropertiesTable(pvtMPT);
 
@@ -184,11 +241,19 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Bialkali->AddElement(pNistManager->FindOrBuildElement("Rb"), 1);
     Bialkali->AddElement(pNistManager->FindOrBuildElement("Cs"), 1);
     // Add optical properties
-    G4MaterialPropertiesTable* bialkaliMPT = new G4MaterialPropertiesTable();
-    G4double bialkaliAbsorption[5] = {0.1*nm, 0.1*nm, 0.1*nm, 0.1*nm, 0.1*nm};
+    // At the moment, we don't define an optical surface for the photocathode
+    // We can reactivate some of the commented-out lines below
+    bialkaliMPT = new G4MaterialPropertiesTable();
+//    G4double bialkaliAbsorption[5] = {0.1*nm, 0.1*nm, 0.1*nm, 0.1*nm, 0.1*nm};
+    G4double bialkaliAbsorption[5] = {3000.*m, 3000.*m, 3000.*m, 3000.*m, 3000.*m};
+//    G4double bialkaliReflectivity[5] = {0., 0., 0., 0., 0.};
+//    G4double bialkaliTransmittance[5] = {1., 1., 1., 1., 1.};
+//    G4double bialkaliEfficiency[5] = {.0, .0, .0, .0, .0};
     bialkaliMPT->AddProperty("RINDEX", pvtEnergy, boroSiGlassRefractiveIndex, 5); // Same as borosilicate
-    bialkaliMPT->AddProperty("ABSLENGTH", pvtEnergy, bialkaliAbsorption, 5); // kill all the photons
-
+    bialkaliMPT->AddProperty("ABSLENGTH", pvtEnergy, bialkaliAbsorption, 5); // Same as borosilicate
+//    bialkaliMPT->AddProperty("REFLECTIVITY", pvtEnergy, bialkaliReflectivity, 5);
+//    bialkaliMPT->AddProperty("EFFICIENCY", pvtEnergy, bialkaliEfficiency, 5);
+//    bialkaliMPT->AddProperty("TRANSMITTANCE", pvtEnergy, bialkaliTransmittance, 5);
     Bialkali->SetMaterialPropertiesTable(bialkaliMPT);
 
     // Kovar

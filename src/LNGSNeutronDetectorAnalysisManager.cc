@@ -11,6 +11,7 @@ Change Log
     Oct-29-2021 - The run macros are stored in the output ROOT file.
     Jan-17-2022 - The PMT hit branches added
     Jan-28-2022 - The seed number appended to the output file name
+    Mar-14-2022 - Wavelength and quantum efficiency info added to the PMT hit
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -133,6 +134,8 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("pmtHitTime_ns", "vector<float>", &eventDataStructure->hitPmtTime_ns);
     outputEventTree->Branch("pmtHitEnergy_eV", "vector<float>", &eventDataStructure->hitPmtEnergy_eV);
     outputEventTree->Branch("pmtNumber", "vector<int>", &eventDataStructure->hitPmtNumber);
+    outputEventTree->Branch("pmtHitWavelength_nm", "vector<float>", &eventDataStructure->hitPmtWavelength_nm);
+    outputEventTree->Branch("pmtHitPhe", "vector<int>", &eventDataStructure->hitPmtPhe);
 
     // Primary particle information
     outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");
@@ -242,6 +245,8 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             eventDataStructure->hitPmtTime_ns->push_back(pHit->GetTime()/ns);
             eventDataStructure->hitPmtEnergy_eV->push_back(pHit->GetEnergy()/eV);
             eventDataStructure->hitPmtNumber->push_back(pHit->GetPmtNumber());
+            eventDataStructure->hitPmtWavelength_nm->push_back(pHit->GetWavelength()/nm);
+            eventDataStructure->hitPmtPhe->push_back(pHit->GetPheCount());
 	}	
 
     }

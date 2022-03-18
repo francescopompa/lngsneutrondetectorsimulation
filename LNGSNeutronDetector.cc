@@ -18,6 +18,7 @@
 #include "G4VisExecutive.hh"
 #include "G4UIExecutive.hh"
 #include "G4ios.hh"
+#include "G4Types.hh"
 #include "Randomize.hh"
 
 //
@@ -100,7 +101,6 @@ int main(int argc, char** argv)//
     // Choose the Random engine
     G4Random::setTheEngine(new CLHEP::MTwistEngine); // Ranecu was chosen by Darwin
 
-    // Run manager
     G4RunManager* runManager = new G4RunManager;
     
     // UserInitialization classes - mandatory

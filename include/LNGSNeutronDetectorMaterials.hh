@@ -23,6 +23,7 @@ class LNGSNeutronDetectorMaterials
 	G4VisAttributes * GetVisAttributes(G4String);
 	G4MaterialPropertiesTable * ESRTable(){return esrMPT;}
 	G4MaterialPropertiesTable * PVTTable(){return pvtMPT;}
+	G4MaterialPropertiesTable * BialkaliTable(){return bialkaliMPT;}
 	void SetESRReflectivity(G4double);
 	void SetPVTAbsorptionLength(G4double);
 	void PrintMaterials();
@@ -37,7 +38,7 @@ class LNGSNeutronDetectorMaterials
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
 	G4VisAttributes *LGreen, *Brown;
-        G4MaterialPropertiesTable *esrMPT, *pvtMPT;	
+        G4MaterialPropertiesTable *esrMPT, *pvtMPT, *bialkaliMPT;	
 
 };
 #endif
