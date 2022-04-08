@@ -12,6 +12,7 @@ Change Log
     Jan-17-2022 - The PMT hit branches added
     Jan-28-2022 - The seed number appended to the output file name
     Mar-14-2022 - Wavelength and quantum efficiency info added to the PMT hit
+    Apr-8-2022 - Process name for scintillator and parent ID for PMT added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -119,6 +120,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     // Scintillator hit information
     outputEventTree->Branch("numberOfScintSteps", &eventDataStructure->numberOfScintSteps, "numberOfScintSteps/I");
     outputEventTree->Branch("stepParticleName", "vector<string>",  &eventDataStructure->hitParticleName);
+    outputEventTree->Branch("stepProcessName", "vector<string>",  &eventDataStructure->hitProcessName);
     outputEventTree->Branch("stepCreatorProcessName", "vector<string>",  &eventDataStructure->hitCreatorProcessName);
     outputEventTree->Branch("stepVolumeName", "vector<string>",  &eventDataStructure->hitVolumeName);
     outputEventTree->Branch("stepTime_ns", "vector<float>",  &eventDataStructure->hitTime_ns);
@@ -136,6 +138,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("pmtNumber", "vector<int>", &eventDataStructure->hitPmtNumber);
     outputEventTree->Branch("pmtHitWavelength_nm", "vector<float>", &eventDataStructure->hitPmtWavelength_nm);
     outputEventTree->Branch("pmtHitPhe", "vector<int>", &eventDataStructure->hitPmtPhe);
+    outputEventTree->Branch("pmtHitParentID", "vector<int>", &eventDataStructure->hitPmtParentID);
 
     // Primary particle information
     outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");
@@ -227,6 +230,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 	    energyDep = pHit->GetEnergyDeposit()/keV; // energy deposit in this hit
             if ( saveNonZeroEnergyDepositsOnly && !energyDep ) continue; // ignore zero energy deposits
             eventDataStructure->hitParticleName->push_back(pHit->GetParticleName());
+            eventDataStructure->hitProcessName->push_back(pHit->GetProcessName());
             eventDataStructure->hitCreatorProcessName->push_back(pHit->GetCreatorProcessName());
             eventDataStructure->hitVolumeName->push_back(pHit->GetVolumeName());
             eventDataStructure->hitEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
@@ -247,6 +251,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             eventDataStructure->hitPmtNumber->push_back(pHit->GetPmtNumber());
             eventDataStructure->hitPmtWavelength_nm->push_back(pHit->GetWavelength()/nm);
             eventDataStructure->hitPmtPhe->push_back(pHit->GetPheCount());
+            eventDataStructure->hitPmtParentID->push_back(pHit->GetParentID());
 	}	
 
     }

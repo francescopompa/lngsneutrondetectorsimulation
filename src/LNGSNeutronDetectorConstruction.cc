@@ -79,7 +79,10 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4Box *labWorld_box = new G4Box("labWorld_box",
         labX/2., labY/2., labZ/2.);
 
-    labWorld_log = new G4LogicalVolume(labWorld_box, ptrMaterials->GetMaterial("Air"), "labWorld_log");
+//    labWorld_log = new G4LogicalVolume(labWorld_box, ptrMaterials->GetMaterial("Air"), "labWorld_log");
+    // Set the lab world material to be vacuum now. Air can change the incoming neutron energies
+    // This may be reverted back to air later    
+    labWorld_log = new G4LogicalVolume(labWorld_box, ptrMaterials->GetMaterial("Vacuum"), "labWorld_log");
     labWorld_log->SetVisAttributes(G4VisAttributes::GetInvisible());
 
     labWorld_phys = new G4PVPlacement(0, G4ThreeVector(0.,0.,0.),

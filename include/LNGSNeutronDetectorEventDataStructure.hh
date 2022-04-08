@@ -44,6 +44,7 @@ class LNGSNeutronDetectorEventDataStructure
 	vector<int> *hitPmtNumber;
 	vector<float> *hitPmtWavelength_nm;
 	vector<int> *hitPmtPhe;
+	vector<int> *hitPmtParentID;
 
         // Primary particle information
 	int numberOfPrimaries;

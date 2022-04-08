@@ -14,6 +14,7 @@ Change Log
     Dec-3-2021  - Supermodule number added
     Jan-17-2022 - Basic PMT hit information added
     Mar-14-2022 - Wavelength and quantum efficiency info added to the PMT hit
+    Apr-8-2022 - Parent ID information added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -50,6 +51,7 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitPmtNumber = new vector<int>;
     hitPmtWavelength_nm = new vector<float>;
     hitPmtPhe = new vector<int>;
+    hitPmtParentID = new vector<int>;
 
     //Primary information
     numberOfPrimaries=0;
@@ -91,6 +93,7 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitPmtNumber;
     delete hitPmtWavelength_nm;
     delete hitPmtPhe;
+    delete hitPmtParentID;
 
     delete primaryParticleName;
     delete primaryVolumeName;
@@ -134,6 +137,7 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitPmtNumber->clear();
     hitPmtWavelength_nm->clear();
     hitPmtPhe->clear();
+    hitPmtParentID->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();

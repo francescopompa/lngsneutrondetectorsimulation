@@ -56,6 +56,7 @@ G4bool LNGSNeutronDetectorPmtSD::ProcessHits(G4Step* pStep, G4TouchableHistory *
         pHit->SetTime(pStep->GetPreStepPoint()->GetGlobalTime()); // time when photon hits the surface of the sensitive volume
         pHit->SetEnergy(dEnergyKinetic); // Store the kinetic energy and convert to a wavelength later
 	pHit->SetWavelength(wavelength);
+	pHit->SetParentID(pTrack->GetParentID());
 	if (IsPheGenerated(wavelength_nm)) pHit->SetPheCount(1);
 	else pHit->SetPheCount(0);
         pLNGSNeutronDetectorPmtHitsCollection->insert(pHit);

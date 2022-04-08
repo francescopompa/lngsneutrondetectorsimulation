@@ -1,15 +1,15 @@
 #### Plastic Scintillator Dimensions
-/LNGS/detector/setScintBarLengthX 20. cm
-/LNGS/detector/setScintBarLengthY 2.5 cm
-/LNGS/detector/setScintBarLengthZ 2.5 cm
+/LNGS/detector/setScintBarLengthX 25. cm
+/LNGS/detector/setScintBarLengthY 5 cm
+/LNGS/detector/setScintBarLengthZ 5 cm
 
 #### Gdolinium and reflector thicknesses
-/LNGS/detector/setGdThickness 0.020 mm
-/LNGS/detector/setReflectorThickness 0.15 mm
+/LNGS/detector/setGdThickness 0.100 mm
+/LNGS/detector/setReflectorThickness 0.050 mm
 
 ### Supermodule Pixelization
-/LNGS/detector/setNumberOfModulesY 2
-/LNGS/detector/setNumberOfModulesZ 2
+/LNGS/detector/setNumberOfModulesY 1
+/LNGS/detector/setNumberOfModulesZ 1
 
 ### Scintillator Supermodule Array Dimensions
 /LNGS/detector/setNumberOfSuperModulesY 6

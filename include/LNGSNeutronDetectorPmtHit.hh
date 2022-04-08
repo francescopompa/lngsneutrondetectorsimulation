@@ -27,12 +27,14 @@ class LNGSNeutronDetectorPmtHit: public G4VHit
         void SetEnergy(G4double iEnergy){energy=iEnergy;}
 	void SetWavelength(G4double iWavelength){wavelength=iWavelength;}
 	void SetPheCount(G4int iPheCount){pheCount=iPheCount;}
+        void SetParentID(G4int iParentID) { parentID = iParentID; }
 
         G4double GetTime(){return time;}
         G4int GetPmtNumber(){return pmtNumber;}
         G4double GetEnergy(){return energy;}
         G4double GetWavelength(){return wavelength;}
         G4int GetPheCount(){return pheCount;}
+	G4int GetParentID() {return parentID;}
 
     private:
         G4double time;
@@ -40,7 +42,7 @@ class LNGSNeutronDetectorPmtHit: public G4VHit
         G4double energy; // Perhaps convert it to wavelength later
         G4double wavelength;
         G4int pheCount; // If detected, # of photoelectrons is 1. If absorbed, it is 0.	
-
+        G4int parentID;
 };
 
 typedef G4THitsCollection<LNGSNeutronDetectorPmtHit> LNGSNeutronDetectorPmtHitsCollection;
