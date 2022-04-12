@@ -36,7 +36,8 @@ Change Log
 
 #include <G4HadronicProcessStore.hh>
 #include <G4ios.hh>
-#include "G4HadronElasticPhysicsHP.hh"
+//#include "G4HadronElasticPhysicsHP.hh"
+#include "G4HadronElasticPhysicsHP_TS.hh" // Thermal scattering included
 //#include "G4HadronPhysicsFTFP_BERT_HP.hh"
 #include "G4HadronPhysicsQGSP_BIC_HP_Gd.hh" // new Gd model
 //#include "G4HadronPhysicsQGSP_BIC_HP.hh" // default inelastic physics list
@@ -123,7 +124,8 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     RegisterPhysics( new G4RadioactiveDecayPhysics(VerboseLevel) );
 
     // Hadron Elastic scattering
-    RegisterPhysics( new G4HadronElasticPhysicsHP(VerboseLevel) );
+//    RegisterPhysics( new G4HadronElasticPhysicsHP(VerboseLevel) );
+    RegisterPhysics( new G4HadronElasticPhysicsHP_TS(VerboseLevel) );
 
     // Hadron Inelastic Physics
     RegisterPhysics(  new G4HadronPhysicsQGSP_BIC_HP_Gd(VerboseLevel)); // with new Gd model

@@ -34,7 +34,7 @@ G4NeutronPHPBuilder_Gd()
 {
   theHPElastic = 0;
   theHPElasticData = 0;
-  
+
   theHPFission = 0;
   theHPFissionData = 0;
   

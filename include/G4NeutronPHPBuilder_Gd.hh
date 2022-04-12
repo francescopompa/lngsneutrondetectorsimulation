@@ -43,6 +43,10 @@
 #include "G4ParticleHPCapture_Gd.hh"
 #include "G4ParticleHPCaptureData.hh"
 
+//Thermal neutron scattering
+#include "G4ParticleHPThermalScattering.hh"
+#include "G4ParticleHPThermalScatteringData.hh"
+
 class G4NeutronPHPBuilder_Gd : public G4VNeutronBuilder
 {
   public: 
@@ -91,7 +95,6 @@ class G4NeutronPHPBuilder_Gd : public G4VNeutronBuilder
     G4ParticleHPFissionData * theHPFissionData;
     G4ParticleHPCapture_Gd * theHPCapture;
     G4ParticleHPCaptureData * theHPCaptureData;
-
 };
 
 #endif
