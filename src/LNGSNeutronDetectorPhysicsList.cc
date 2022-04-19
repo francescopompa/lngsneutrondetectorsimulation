@@ -8,6 +8,7 @@ Change Log
     Aug-23-2021 - Initial submission
     Jan-13-2022 - Both physics list manager and messenger are now attached
     Jan-14-2022 - Functions to turn on/off scintillation/Cerenkov light added
+    Apr-19-2022 - Option to switch on/off the thermal neutron scattering data
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -37,6 +38,7 @@ Change Log
 #include <G4HadronicProcessStore.hh>
 #include <G4ios.hh>
 #include "G4HadronElasticPhysicsHP.hh"
+#include "G4HadronElasticPhysicsHP_TS.hh" // Thermal scattering included
 //#include "G4HadronPhysicsFTFP_BERT_HP.hh"
 #include "G4HadronPhysicsQGSP_BIC_HP_Gd.hh" // new Gd model
 //#include "G4HadronPhysicsQGSP_BIC_HP.hh" // default inelastic physics list
@@ -123,7 +125,7 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     RegisterPhysics( new G4RadioactiveDecayPhysics(VerboseLevel) );
 
     // Hadron Elastic scattering
-    RegisterPhysics( new G4HadronElasticPhysicsHP(VerboseLevel) );
+    RegisterPhysics( new G4HadronElasticPhysicsHP(VerboseLevel) ); // The default elastic model with no special thermal neutron treatment
 
     // Hadron Inelastic Physics
     RegisterPhysics(  new G4HadronPhysicsQGSP_BIC_HP_Gd(VerboseLevel)); // with new Gd model
@@ -179,4 +181,13 @@ void LNGSNeutronDetectorPhysicsList::SetCerenkov(G4bool val)
 {
     ((G4OpticalPhysics *)OpticalPhysicsModel)->Configure(kCerenkov, val);
     G4cout << "LNGSNeutronDetectorPhysicsList::SetCerenkov(): " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                  UseThermalPhysics()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorPhysicsList::UseThermalPhysics()
+{
+    ReplacePhysics( new G4HadronElasticPhysicsHP_TS(VerboseLevel) ); // turn on the thermal neutron scattering data
+    G4cout << "LNGSNeutronDetectorPhysicsList::UseThermalPhysics(): true" << G4endl;
 }

@@ -62,3 +62,13 @@
 
 ### Turn on/off scintillation yield by particle
 #/process/optical/scintillation/setByParticleType false
+
+### Turn on the thermal neutron physics below 4*eV
+### where neutron diffusion data for polyethylene is employed
+### as opposed to the standard elastic neutron HP model. 
+### The macro comand does not take any input argument.
+### In order to turn on the thermal scattering data,
+### the command below needs to be uncommented.
+### The command must be commented out to turn off the thermal scattering data.
+### The thermal neutron scattering model is off by default.
+#/LNGS/physics/useThermalNeutronScatteringData

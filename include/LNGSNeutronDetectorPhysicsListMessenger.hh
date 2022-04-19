@@ -12,6 +12,7 @@
 class G4UIcommand;
 class G4UIdirectory;
 class G4UIcmdWithABool;
+class G4UIcmdWithoutParameter;
 
 //
 // Project Class Forwarding
@@ -33,6 +34,8 @@ class LNGSNeutronDetectorPhysicsListMessenger: public G4UImessenger
         G4UIcmdWithABool* setPhotonEvaporationCmd;
         G4UIcmdWithABool* setScintillationCmd;
         G4UIcmdWithABool* setCerenkovCmd;
+	G4UIcmdWithoutParameter* useThermalPhysicsCmd;
+
 
 };
 
