@@ -33,6 +33,7 @@ class LNGSNeutronDetectorPhysicsList: public G4VModularPhysicsList
         void SetPhotonEvaporation(G4bool);
 	void SetScintillation(G4bool);
 	void SetCerenkov(G4bool);
+	void UseThermalPhysics();
 
     private:
 

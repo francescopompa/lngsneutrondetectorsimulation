@@ -67,6 +67,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Steel = pNistManager->FindOrBuildMaterial("G4_STAINLESS-STEEL");
 
     Hydrogen = new G4Element("TS_H_of_Polyethylene", "H", 1., 1.0079 * g / mole); // Need a trick to incorporate the thermal scattering effect. Note the nomenclature (TS)
+//    Hydrogen = new G4Element("TS_H_of_Water", "H", 1., 1.0079 * g / mole); // Need a trick to incorporate the thermal scattering effect. Note the nomenclature (TS)
 
     Carbon = pNistManager->FindOrBuildElement("C");
     Oxygen = pNistManager->FindOrBuildElement("O");
