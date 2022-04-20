@@ -54,8 +54,6 @@ class LNGSNeutronDetectorMessenger: public G4UImessenger
 	G4UIcmdWithABool* detectorOverlapCheckCmd;	
 	G4UIcmdWithABool* detectorPMTAssemblyCmd;
 
-        G4UIcmdWithAString* detectorConfigurationCmd;
-
         G4UIcmdWithADoubleAndUnit *detectorScintAbsLengthCmd;	
         G4UIcmdWithADouble *detectorESRReflectivityCmd;	
         G4UIcmdWithADouble *detectorESRSigmaAlphaCmd;	

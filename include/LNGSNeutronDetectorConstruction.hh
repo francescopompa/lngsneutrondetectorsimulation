@@ -52,7 +52,6 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 	G4bool checkOverlap;
         G4double airGapBetweenSuperModulesY, airGapBetweenSuperModulesZ;
         G4bool assemblePMTArray;
-	G4String detectorConfig; // "Diamond" or "Checkers"
 
         G4LogicalVolume* labWorld_log;
         G4VPhysicalVolume* labWorld_phys;
@@ -85,7 +84,6 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
      
         void SetOverlapCheck(G4bool val){checkOverlap=val;}
         void SetPMTAssembly(G4bool val){assemblePMTArray=val;}
-        void SetDetectorConfiguration (G4String);
         void SetScintillatorAbsLength (G4double);	
         void SetESRReflectivity (G4double);
         void SetESRSigmaAlpha (G4double);	

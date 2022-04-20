@@ -31,9 +31,6 @@
 ### Add the PMT array to the detector geometry
 /LNGS/detector/assemblePMTArray false
 
-### Set the detector configuration (Diamond or Checkers)
-/LNGS/detector/setDetectorConfiguration Checkers
-
 ### Show the time elapsed once in every N events
 /LNGS/event/setEventProgressFrequency 10000
 

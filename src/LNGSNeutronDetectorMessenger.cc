@@ -11,7 +11,8 @@ Change log
     Jan-16-2022 - Reflectivity and absorption length commands in place    
     Mar-8-2022 - Sigma alpha of the reflector surface can now be adjusted
                  via a macro command
-    Mar-9-2022 - Aluminized Mylar replaced by ESR	     	 
+    Mar-9-2022 - Aluminized Mylar replaced by ESR
+    Apr-20-2022 - Detector configuration command removed    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -91,10 +92,6 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorPMTAssemblyCmd->SetGuidance("Add PMT array to the detector geometry");
     detectorPMTAssemblyCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-    detectorConfigurationCmd = new G4UIcmdWithAString("/LNGS/detector/setDetectorConfiguration", this);
-    detectorConfigurationCmd->SetGuidance("Switch between Diamond (PMTs on one side) and Checkers (PMTs on both sides) geometry configurations");
-    detectorConfigurationCmd->AvailableForStates(G4State_PreInit, G4State_Idle); 
-
     detectorScintAbsLengthCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setScintAbsLength", this);
     detectorScintAbsLengthCmd->SetGuidance("Setting the absorption length for the plastic scintillator");
     detectorScintAbsLengthCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -129,7 +126,6 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorAirGapBetweenSuperModulesZCmd;
     delete detectorOverlapCheckCmd;
     delete detectorPMTAssemblyCmd;
-    delete detectorConfigurationCmd;
     delete detectorScintAbsLengthCmd;
     delete detectorESRReflectivityCmd;
     delete detectorESRSigmaAlphaCmd;
@@ -180,9 +176,6 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorPMTAssemblyCmd)
         detectorConstruction->SetPMTAssembly(detectorPMTAssemblyCmd->GetNewBoolValue(newValue));
-
-    if (command==detectorConfigurationCmd)
-        detectorConstruction->SetDetectorConfiguration(newValue);
 
     if (command==detectorScintAbsLengthCmd)
         detectorConstruction->SetScintillatorAbsLength(detectorScintAbsLengthCmd->GetNewDoubleValue(newValue));

@@ -12,7 +12,8 @@ Change Log
     Oct-29-2021 - Detector deep overlap check can be turned on via
                  a macro command.
     Nov-29-2021 - Scintillator super modules are implemented.	 
-    Jan-4-2022 - PMTs are added.	 
+    Jan-4-2022 - PMTs are added.
+    Apr-20-2022 - The detector configuration is now fixed to the Checkers design.    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -41,7 +42,6 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     #include "LNGSNeutronDetectorParameters.input"
     checkOverlap=false; // By default, don't check the overlaps	
     assemblePMTArray=true;
-    detectorConfig="Checkers"; // Other option is "Diamond"
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -102,8 +102,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 
     // Now define the rotation of the scintillator modules
     G4RotationMatrix *rotScint = new G4RotationMatrix();
-    if (detectorConfig == "Diamond") rotScint->rotateX(45. * deg);
-    else rotScint->rotateZ(180. * deg); // Checkers case
+    rotScint->rotateZ(180. * deg); // To reverse the scintillator direction
 
     //PMT Instance
     pmt6091 = new LNGSNeutronDetectorPMTR6091();
@@ -124,97 +123,63 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	// positive z-axis. The module number increases 
 	// from left to right and from top to bottom.
         // The whole array is symmetric around x-axis.
-        for (G4int j=1; j<=nSuperModulesY; j++){
-	
-            if (detectorConfig=="Diamond"){
-	    	// The PMT diameter sets y-z offsets.
-	    	// The x-offsets are determined separately by the scintillator bar/PMT lengths.
-	    
-		//Place the scintillator bars first	
-    	    	zOffset = static_cast<double>(nSuperModulesZ-2*i+1)*(diaPMT+airGapBetweenSuperModulesZ)*0.5;
-	    	yOffset = static_cast<double>(-nSuperModulesY+2*j-1)*(diaPMT+airGapBetweenSuperModulesY)*0.5;
-                // For this configuration, x=0 at the middle of the scintillator if there are no PMTs
-		// If the PMT array is in place, x=0 is where PMT and scintillator faces meet.
-		if (assemblePMTArray) xOffset = -Lx/2.;
-	    	else xOffset = 0.;
-	    	name.str("");
-            	name << "ScintillatorSuperModule_" << counter;
-	    	// Now place the physical volume of the individual module
-	    	new G4PVPlacement(rotScint, G4ThreeVector(xOffset, yOffset, zOffset),
-	            scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
-	            false, counter, true); // Turn off the on-the-fly overlap check
-         
-	    	if (assemblePMTArray){
-	       	    //Then place the PMT
-	    	    xOffset = LxPMT/2.; // y-z offsets are same
-	    	    name.str("");
-            	    name << "PMTR6091_" << counter;
-	    	    // Now place the physical volume of the individual module
-            	    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+        for (G4int j=1; j<=nSuperModulesY; j++){	
+	    //The y-z offsets are determined by the bar size and air gap dimensions
+	    // The z-air gap must be set to at least 1.6 cm in the macro to avoid overlap
+                
+            // Set the y-z offsets for this module
+            zOffset = static_cast<double>(nSuperModulesZ-2*i+1)*(Lz+airGapBetweenSuperModulesZ)*0.5;
+            yOffset = static_cast<double>(-nSuperModulesY+2*j-1)*(Ly+airGapBetweenSuperModulesY)*0.5;
+            // Now place the physical volume of the individual module
+            // We need to rotate the modules such that any two adjacent modules
+	    // do not face in the same direction
+	    if ((i%2 == 1 && j%2==1) || (i%2 == 0 && j%2==0)){
+	       	// if both row and column are even or odd,
+		// the scintillator faces +x and PMT faces -x direction
+                // Now place the physical volume of the individual module
+		// Don't rotate the scintillator modules
+		// For this configuration, x=0 is always the middle of the scintillator modules.
+                xOffset = 0.;
+		name.str("");
+                name << "ScintillatorSuperModule_" << counter;
+                new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
+                   scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
+                   false, counter, true); // Turn off the on-the-fly overlap check
+	        if (assemblePMTArray){
+	            //Then place the PMT
+                    xOffset = LxPMT/2. + Lx/2.; // y-z offsets are same
+		    name.str("");
+                    name << "PMTR6091_" << counter;	
+		    // Now place the physical volume of the PMT
+                    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+                        pmt6091->GetMainLogicalVolume(), name.str(), labWorld_log,
+                        false, counter, true); // Turn off the on-the-fly overlap check	    
+		}
+	    }
+	    else {
+                // In this case, the scintillator faces -x and PMT faces +x direction
+                // Now place the physical volume of the individual module
+                // ROTATE the scintillator modules
+                xOffset = 0.;
+                name.str("");
+                name << "ScintillatorSuperModule_" << counter;	
+		// Rotate the scintillator
+                // Now place the physical volume of the individual module
+                new G4PVPlacement(rotScint, G4ThreeVector(xOffset, yOffset, zOffset),
+                    scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
+                    false, counter, true); // Turn off the on-the-fly overlap check
+		if (assemblePMTArray){
+                    //Then place the PMT
+                    xOffset = -LxPMT/2. - Lx/2.; // y-z offsets are same
+                    name.str("");
+                    name << "PMTR6091_" << counter;
+                    // Now place the physical volume of the PMT
+		    // We have a different rotation for PMTs
+                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
                         pmt6091->GetMainLogicalVolume(), name.str(), labWorld_log,
                         false, counter, true); // Turn off the on-the-fly overlap check
-            	}
+                }
 	    }
-	    else { // Checkers configuration
-	        //The y-z offsets are determined by the bar size and air gap dimensions
-		// The z-air gap must be set to 1 cm in the macro
-                
-		// Set the y-z offsets for this module
-            	zOffset = static_cast<double>(nSuperModulesZ-2*i+1)*(Lz+airGapBetweenSuperModulesZ)*0.5;
-            	yOffset = static_cast<double>(-nSuperModulesY+2*j-1)*(Ly+airGapBetweenSuperModulesY)*0.5;
-                // Now place the physical volume of the individual module
-		// We need to rotate the modules such that any two adjacent modules
-		// do not face in the same direction
-		if ((i%2 == 1 && j%2==1) || (i%2 == 0 && j%2==0)){
-		    // if both row and column are even or odd,
-		    // the scintillator faces +x and PMT faces -x direction
-                    // Now place the physical volume of the individual module
-		    // Don't rotate the scintillator modules
-		    // For this configuration, x=0 is always the middle of the scintillator modules.
-                    xOffset = 0.;
-		    name.str("");
-                    name << "ScintillatorSuperModule_" << counter;
-                    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
-                       scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
-                       false, counter, true); // Turn off the on-the-fly overlap check
-	            if (assemblePMTArray){
-			//Then place the PMT
-                        xOffset = LxPMT/2. + Lx/2.; // y-z offsets are same
-		        name.str("");
-                        name << "PMTR6091_" << counter;	
-		        // Now place the physical volume of the PMT
-                        new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
-                            pmt6091->GetMainLogicalVolume(), name.str(), labWorld_log,
-                            false, counter, true); // Turn off the on-the-fly overlap check	    
-		    }
-		}
-		else {
-                    // In this case, the scintillator faces -x and PMT faces +x direction
-                    // Now place the physical volume of the individual module
-                    // ROTATE the scintillator modules
-                    xOffset = 0.;
-                    name.str("");
-                    name << "ScintillatorSuperModule_" << counter;	
-		    // Rotate the scintillator
-                    // Now place the physical volume of the individual module
-                    new G4PVPlacement(rotScint, G4ThreeVector(xOffset, yOffset, zOffset),
-                        scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
-                        false, counter, true); // Turn off the on-the-fly overlap check
-		    if (assemblePMTArray){
-                        //Then place the PMT
-                        xOffset = -LxPMT/2. - Lx/2.; // y-z offsets are same
-                        name.str("");
-                        name << "PMTR6091_" << counter;
-                        // Now place the physical volume of the PMT
-			// We have a different rotation for PMTs
-                        new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
-                            pmt6091->GetMainLogicalVolume(), name.str(), labWorld_log,
-                            false, counter, true); // Turn off the on-the-fly overlap check
-                    }
-		}
-
-	    }
-
 	    // Don't forget the counter
 	    counter++;
         }
@@ -343,20 +308,6 @@ void LNGSNeutronDetectorConstruction::SetAirGapBetweenSuperModulesY(G4double val
 void LNGSNeutronDetectorConstruction::SetAirGapBetweenSuperModulesZ(G4double val)
 {
     airGapBetweenSuperModulesZ = val;
-}
-
-//------++++++------++++++------++++++------++++++------++++++------++++++------
-//                        SetDetectorConfiguration()
-//------++++++------++++++------++++++------++++++------++++++------++++++------
-// Switching between "Diamond" and "Checkers" type detector geometry
-void LNGSNeutronDetectorConstruction::SetDetectorConfiguration(G4String val)
-{
-    G4cout <<"Detector type entered = " << val << G4endl;	
-    if (!(val == "Diamond" || val == "Checkers")){
-        G4String msg = "Unknown configuration type : " + val + " Choose between Diamond and Checkers." ;
-        G4Exception("LNGSNeutronDetectorConstruction::SetDetectorConfiguration()","DetectorConfiguration",FatalException,msg);	    
-    }
-    else detectorConfig = val;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
