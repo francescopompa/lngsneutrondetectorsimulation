@@ -46,6 +46,18 @@ class LNGSNeutronDetectorEventDataStructure
 	vector<int> *hitPmtPhe;
 	vector<int> *hitPmtParentID;
 
+        // Shielding
+        int numberOfShieldingSteps;
+        vector<string> *hitShieldingParticleName;
+        vector<string> *hitShieldingProcessName;
+        vector<string> *hitShieldingCreatorProcessName;
+//        vector<string> *hitShieldingVolumeName;
+        vector<float> *hitShieldingTime_ns;
+        vector<float> *hitShieldingEnergyDeposit_keV;
+        vector<float> *hitShieldingEnergyKinetic_keV;
+        vector<int> *hitShieldingTrackID;
+        vector<int> *hitShieldingParentID;	
+
         // Primary particle information
 	int numberOfPrimaries;
         vector<string> *primaryParticleName;

@@ -320,7 +320,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Yellow->SetVisibility(true);
 
     Orange = new G4VisAttributes();
-    Orange->SetColor(.75, .55, 0.0, 0.);
+    Orange->SetColor(.75, .55, 0.0, 0.5);
     Orange->SetVisibility(true);
 
     LBlue = new G4VisAttributes();

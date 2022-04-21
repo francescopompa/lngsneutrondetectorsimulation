@@ -13,7 +13,8 @@ Change Log
                  a macro command.
     Nov-29-2021 - Scintillator super modules are implemented.	 
     Jan-4-2022 - PMTs are added.
-    Apr-20-2022 - The detector configuration is now fixed to the Checkers design.    
+    Apr-20-2022 - The detector configuration is now fixed to the Checkers design.
+                  Shielding is also added.    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -42,6 +43,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     #include "LNGSNeutronDetectorParameters.input"
     checkOverlap=false; // By default, don't check the overlaps	
     assemblePMTArray=true;
+    shieldingOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -108,6 +110,13 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     pmt6091 = new LNGSNeutronDetectorPMTR6091();
     diaPMT = pmt6091->GetPMTOuterDiameter();
     LxPMT = pmt6091->GetPMTHeight();
+
+    // Shielding inner dimensions (5.*cm margin at the moment)
+    G4double innerX = Lx+2*LxPMT+5.*cm;
+    G4double innerY = nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+5.*cm;
+    G4double innerZ = nSuperModulesZ*Lz+(nSuperModulesZ-1)*airGapBetweenSuperModulesZ+5.*cm;
+    //Shielding Instance
+    shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial);
 
     // Now define the rotation of the PMTs
     G4RotationMatrix *rotPMT = new G4RotationMatrix();
@@ -186,7 +195,12 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     }
 
     G4cout <<"Total number of scintillator supermodule+PMT pairs is " << counter << G4endl;
-    
+
+    if(shieldingOn)
+        new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
+                   shielding->GetMainLogicalVolume(), "Shielding", labWorld_log,
+                   false, 0, true); // Turn off the on-the-fly overlap check
+
     if (checkOverlap) ThoroughOverlapCheck(); // Perform thorough overlap checks here
     return labWorld_phys;
 
@@ -337,4 +351,34 @@ void LNGSNeutronDetectorConstruction::SetESRSigmaAlpha(G4double val)
     // val is in radians and should be between 0 and pi/2.	
     sigmaAlpha = val;
     G4cout << "LNGSNeutronDetectorMaterials::Setting the ESR sigma alpha to " << val << " rad" << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetShielding()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Deciding whether the shielding is on/off
+void LNGSNeutronDetectorConstruction::SetShielding(G4bool val)
+{
+    shieldingOn = val;
+    G4cout << "LNGSNeutronDetectorMaterials::Shielding option is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetShieldingThickness()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the thickness of the shielding
+void LNGSNeutronDetectorConstruction::SetShieldingThickness(G4double val)
+{
+    shieldingThickness = val;
+    G4cout << "LNGSNeutronDetectorMaterials::Shielding thickness is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetShieldingMaterial()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the material of the shielding
+void LNGSNeutronDetectorConstruction::SetShieldingMaterial(G4String val)
+{
+    shieldingMaterial = val;
+    G4cout << "LNGSNeutronDetectorMaterials::Shielding material is set to " << val << G4endl;
 }

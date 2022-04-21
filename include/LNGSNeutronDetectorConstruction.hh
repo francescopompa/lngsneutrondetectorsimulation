@@ -19,6 +19,7 @@ class G4VPhysicalVolume;
 //
 #include "LNGSNeutronDetectorScintillatorSuperModule.hh"
 #include "LNGSNeutronDetectorPMTR6091.hh"
+#include "LNGSNeutronDetectorShielding.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
 
 class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
@@ -31,14 +32,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
     public:
 
         G4VPhysicalVolume* Construct();
-      //  void ConstructSDandField();
 
         void ThoroughOverlapCheck();
-
-    //    void SetRoomEnergyCut(G4double);
-    //    void SetEnergyCut(G4double);
-    //    void SetTimeCut(G4double);
-    //    void SetRoomTimeCut(G4double);
 
     private:
 
@@ -49,6 +44,9 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 	G4double diaPMT, LxPMT;
         G4int nModulesY, nModulesZ;
 	G4int nSuperModulesY, nSuperModulesZ;
+	G4bool shieldingOn;
+	G4double shieldingThickness;
+	G4String shieldingMaterial;
 	G4bool checkOverlap;
         G4double airGapBetweenSuperModulesY, airGapBetweenSuperModulesZ;
         G4bool assemblePMTArray;
@@ -56,9 +54,9 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4LogicalVolume* labWorld_log;
         G4VPhysicalVolume* labWorld_phys;
 
-//        std::vector<LNGSNeutronDetectorScintillatorModule*> scintModule;
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;
         LNGSNeutronDetectorPMTR6091* pmt6091;
+        LNGSNeutronDetectorShielding* shielding;
         LNGSNeutronDetectorMaterials * ptrMaterials;
         LNGSNeutronDetectorMessenger* detectorMessenger;	
 
@@ -86,7 +84,13 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetPMTAssembly(G4bool val){assemblePMTArray=val;}
         void SetScintillatorAbsLength (G4double);	
         void SetESRReflectivity (G4double);
-        void SetESRSigmaAlpha (G4double);	
+        void SetESRSigmaAlpha (G4double);
+
+    public:
+  
+        void SetShielding (G4bool);
+        void SetShieldingThickness (G4double);	
+        void SetShieldingMaterial (G4String);	
 
 };
 

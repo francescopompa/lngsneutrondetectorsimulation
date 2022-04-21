@@ -18,8 +18,8 @@
 # Initialize kernel
 /run/initialize
 
-/LNGS/analysis/outputFileDir ./SimulationOutput
-/LNGS/analysis/outputFileName gamma_LNGSRockGamma_24x24_1p25cm
+/LNGS/analysis/outputFileDir .
+/LNGS/analysis/outputFileName gamma_LNGSRockGamma_
 
 # source
 /gps/particle gamma
@@ -28,7 +28,7 @@
 /gps/pos/type Surface
 /gps/pos/shape Sphere
 /gps/pos/centre 0 0 0 cm
-/gps/pos/radius 75 cm
+/gps/pos/radius 80 cm
 
 # angular distribution
 /gps/ang/type iso
