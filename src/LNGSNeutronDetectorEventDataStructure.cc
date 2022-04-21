@@ -15,6 +15,8 @@ Change Log
     Jan-17-2022 - Basic PMT hit information added
     Mar-14-2022 - Wavelength and quantum efficiency info added to the PMT hit
     Apr-8-2022 - Parent ID information added
+    Apr-21-2022 - Shielding hit information added
+    		  Volume name in the shielding hit removed, since it is redundant
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -52,6 +54,18 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitPmtWavelength_nm = new vector<float>;
     hitPmtPhe = new vector<int>;
     hitPmtParentID = new vector<int>;
+
+    // Shielding hit information
+    numberOfShieldingSteps=0;
+    hitShieldingParticleName = new vector<string>;
+//    hitShieldingVolumeName = new vector<string>;
+    hitShieldingProcessName = new vector<string>;
+    hitShieldingCreatorProcessName = new vector<string>;
+    hitShieldingTime_ns = new vector<float>;
+    hitShieldingEnergyDeposit_keV = new vector<float>;
+    hitShieldingEnergyKinetic_keV = new vector<float>;
+    hitShieldingTrackID = new vector<int>;
+    hitShieldingParentID = new vector<int>;    
 
     //Primary information
     numberOfPrimaries=0;
@@ -94,6 +108,16 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitPmtWavelength_nm;
     delete hitPmtPhe;
     delete hitPmtParentID;
+
+    delete hitShieldingParticleName;
+//    delete hitShieldingVolumeName;
+    delete hitShieldingProcessName;
+    delete hitShieldingCreatorProcessName;
+    delete hitShieldingTime_ns;
+    delete hitShieldingEnergyDeposit_keV;
+    delete hitShieldingEnergyKinetic_keV;
+    delete hitShieldingTrackID;
+    delete hitShieldingParentID;
 
     delete primaryParticleName;
     delete primaryVolumeName;
@@ -138,6 +162,17 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitPmtWavelength_nm->clear();
     hitPmtPhe->clear();
     hitPmtParentID->clear();
+
+    numberOfShieldingSteps=0;
+    hitShieldingParticleName->clear();
+//    hitShieldingVolumeName->clear();
+    hitShieldingProcessName->clear();
+    hitShieldingCreatorProcessName->clear();
+    hitShieldingTime_ns->clear();
+    hitShieldingEnergyDeposit_keV->clear();
+    hitShieldingEnergyKinetic_keV->clear();
+    hitShieldingTrackID->clear();
+    hitShieldingParentID->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();

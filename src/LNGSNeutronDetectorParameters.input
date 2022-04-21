@@ -29,3 +29,7 @@ airGapBetweenSuperModulesZ = 0.*cm;
 
 // Sigma alpha for the reflector surface
 sigmaAlpha = 0.0; // in radians
+
+// Shielding
+shieldingThickness = 1.*mm;
+shieldingMaterial = "Lead";

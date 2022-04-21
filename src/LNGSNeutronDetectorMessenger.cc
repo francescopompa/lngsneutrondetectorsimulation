@@ -12,7 +12,8 @@ Change log
     Mar-8-2022 - Sigma alpha of the reflector surface can now be adjusted
                  via a macro command
     Mar-9-2022 - Aluminized Mylar replaced by ESR
-    Apr-20-2022 - Detector configuration command removed    
+    Apr-20-2022 - Detector configuration command removed
+                 Few shielding commands are added    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -103,6 +104,18 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorESRSigmaAlphaCmd = new G4UIcmdWithADouble("/LNGS/detector/setESRSigmaAlpha", this);
     detectorESRSigmaAlphaCmd->SetGuidance("Setting the sigma alpha (in radians) of the reflector optical surface");
     detectorESRSigmaAlphaCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorShieldingOnCmd = new G4UIcmdWithABool("/LNGS/detector/shieldingOn", this);
+    detectorShieldingOnCmd->SetGuidance("Adding a shield around the detector in the shape of a thin-walled hollow rectangular box");
+    detectorShieldingOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorShieldingThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setShieldingThickness", this);
+    detectorShieldingThicknessCmd->SetGuidance("Setting the shielding thickness");
+    detectorShieldingThicknessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorShieldingMaterialCmd = new G4UIcmdWithAString("/LNGS/detector/setShieldingMaterial", this);
+    detectorShieldingMaterialCmd->SetGuidance("Setting the shielding material");
+    detectorShieldingMaterialCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -129,6 +142,9 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorScintAbsLengthCmd;
     delete detectorESRReflectivityCmd;
     delete detectorESRSigmaAlphaCmd;
+    delete detectorShieldingOnCmd;
+    delete detectorShieldingThicknessCmd;
+    delete detectorShieldingMaterialCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -184,5 +200,14 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
         detectorConstruction->SetESRReflectivity(detectorESRReflectivityCmd->GetNewDoubleValue(newValue));	    
 
     if (command==detectorESRSigmaAlphaCmd)
-        detectorConstruction->SetESRSigmaAlpha(detectorESRSigmaAlphaCmd->GetNewDoubleValue(newValue));	    
+        detectorConstruction->SetESRSigmaAlpha(detectorESRSigmaAlphaCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorShieldingOnCmd)
+        detectorConstruction->SetShielding(detectorShieldingOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorShieldingThicknessCmd)
+        detectorConstruction->SetShieldingThickness(detectorShieldingThicknessCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorShieldingMaterialCmd)
+	detectorConstruction->SetShieldingMaterial(newValue);    
 }
