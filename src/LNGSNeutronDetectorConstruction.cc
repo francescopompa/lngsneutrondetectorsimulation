@@ -14,7 +14,8 @@ Change Log
     Nov-29-2021 - Scintillator super modules are implemented.	 
     Jan-4-2022 - PMTs are added.
     Apr-20-2022 - The detector configuration is now fixed to the Checkers design.
-                  Shielding is also added.    
+                  Shielding is also added.
+    May-6-2022 - Optical pad geometry is coded		  
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -24,6 +25,7 @@ Change Log
 #include "LNGSNeutronDetectorConstruction.hh"
 
 #include "G4Box.hh"
+#include "G4Tubs.hh"
 #include "G4PVPlacement.hh"
 #include "G4GeometryManager.hh"
 #include "G4LogicalBorderSurface.hh"
@@ -118,6 +120,16 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     //Shielding Instance
     shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial);
 
+    // Define optical pad geometry
+    G4Tubs* opticalPad_tubs = new G4Tubs("opticalPad_tubs",
+        0. * mm,
+	diaPMT / 2.,
+	opticalPadThickness / 2.,
+	0. * deg, 360. * deg);
+
+    opticalPad_log = new G4LogicalVolume(opticalPad_tubs, ptrMaterials->GetMaterial("SiliconeRubber"), "opticalPad_log");
+    opticalPad_log->SetVisAttributes(ptrMaterials->GetVisAttributes("Cyan"));
+
     // Now define the rotation of the PMTs
     G4RotationMatrix *rotPMT = new G4RotationMatrix();
     rotPMT->rotateY(90. * deg);
@@ -155,8 +167,16 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
                    false, counter, true); // Turn off the on-the-fly overlap check
 	        if (assemblePMTArray){
+		    //Place the optical pad
+		    xOffset = Lx/2. + opticalPadThickness/2.; // y-z offsets are same
+	            name.str("");
+	            name <<"OpticalPad_" << counter;
+	            // Optical pad physical volume
+		    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+		        opticalPad_log, name.str(), labWorld_log,
+			false, counter, true); // Turn off the on-the-fly overlap check	    
 	            //Then place the PMT
-                    xOffset = LxPMT/2. + Lx/2.; // y-z offsets are same
+                    xOffset = LxPMT/2. + Lx/2. + opticalPadThickness; // y-z offsets are same
 		    name.str("");
                     name << "PMTR6091_" << counter;	
 		    // Now place the physical volume of the PMT
@@ -178,8 +198,16 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                     scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
                     false, counter, true); // Turn off the on-the-fly overlap check
 		if (assemblePMTArray){
+		    //Place the optical pad
+                    xOffset = -Lx/2. - opticalPadThickness/2.; // y-z offsets are same
+                    name.str("");
+                    name <<"OpticalPad_" << counter;
+                    // Optical pad physical volume
+                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+                        opticalPad_log, name.str(), labWorld_log,
+                        false, counter, true); // Turn off the on-the-fly overlap check
                     //Then place the PMT
-                    xOffset = -LxPMT/2. - Lx/2.; // y-z offsets are same
+                    xOffset = -LxPMT/2. - Lx/2. - opticalPadThickness; // y-z offsets are same
                     name.str("");
                     name << "PMTR6091_" << counter;
                     // Now place the physical volume of the PMT
@@ -381,4 +409,32 @@ void LNGSNeutronDetectorConstruction::SetShieldingMaterial(G4String val)
 {
     shieldingMaterial = val;
     G4cout << "LNGSNeutronDetectorMaterials::Shielding material is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetOpticalPadThickness()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the thickness of the optical pad
+void LNGSNeutronDetectorConstruction::SetOpticalPadThickness(G4double val)
+{
+    opticalPadThickness = val;
+    G4cout << "LNGSNeutronDetectorConstruction::Optical pad thickness is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetOpticalPadRefIndex()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the refractive index of the optical pad
+void LNGSNeutronDetectorConstruction::SetOpticalPadRefIndex(G4double val)
+{
+    ptrMaterials->SetSiliconeRubberRIndex(val);
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetOpticalPadAbsLength()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the absorption length of the optical pad
+void LNGSNeutronDetectorConstruction::SetOpticalPadAbsLength(G4double val)
+{
+    ptrMaterials->SetSiliconeRubberAbsorptionLength(val);
 }

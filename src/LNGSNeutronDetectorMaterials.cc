@@ -16,6 +16,8 @@ Change Log
     Mar-9-2022 - The name "Aluminized Mylar" replaced by "ESR"
     Mar-16-2022 - EJ-200 spectrum smoothened with a few artificial data points
     Mar-17-2022 - Scintillation yield is now defined by particle
+    May-5-2022 - Aluminum and silicone rubber added and some functions to edit the optical
+                 properties of the silicone rubber
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -65,6 +67,8 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Vacuum->SetMaterialPropertiesTable(vacMPT);
 
     Steel = pNistManager->FindOrBuildMaterial("G4_STAINLESS-STEEL");
+
+    Aluminum = pNistManager->FindOrBuildMaterial("G4_Al");
 
     Hydrogen = new G4Element("TS_H_of_Polyethylene", "H", 1., 1.0079 * g / mole); // Need a trick to incorporate the thermal scattering effect. Note the nomenclature (TS)
 //    Hydrogen = new G4Element("TS_H_of_Water", "H", 1., 1.0079 * g / mole); // Need a trick to incorporate the thermal scattering effect. Note the nomenclature (TS)
@@ -279,6 +283,24 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     NiFeAlloy->AddElement(pNistManager->FindOrBuildElement("Ni"), 0.78);
     NiFeAlloy->AddElement(pNistManager->FindOrBuildElement("Fe"), 0.22);
 
+    // The chemical composition is taken from Wikipedia page below
+    // https://en.wikipedia.org/wiki/Silicone
+    // The density, index of refraction and absorption length inferred from EJ website
+    // https://eljentechnology.com/products/accessories/ej-560
+    // Refractive index and absorption length can be varied via two functions, respectively.  
+
+    SiliconeRubber = new G4Material("SiliconeRubber", 1.03 * g / cm3, 4, kStateSolid);
+    SiliconeRubber->AddElement(pNistManager->FindOrBuildElement("Si"), 1);
+    SiliconeRubber->AddElement(pNistManager->FindOrBuildElement("O"), 1);
+    SiliconeRubber->AddElement(pNistManager->FindOrBuildElement("C"), 2);
+    SiliconeRubber->AddElement(pNistManager->FindOrBuildElement("H"), 2);
+
+    siliconeRubberMPT = new G4MaterialPropertiesTable();
+    G4double siliconeRubberRIndex[5] = {1.43, 1.43, 1.43, 1.43, 1.43};
+    G4double siliconeRubberAbsorption[5] = {3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm};
+    siliconeRubberMPT->AddProperty("RINDEX", pvtEnergy, siliconeRubberRIndex, 5);
+    siliconeRubberMPT->AddProperty("ABSLENGTH", pvtEnergy, siliconeRubberAbsorption, 5);
+
     //G4VisAttributes (It used to be G4Colour object, but that was problematic.)
 
     White = new G4VisAttributes();
@@ -383,6 +405,8 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "NiFeAlloy") material = NiFeAlloy;
     else if (name == "Ceramic") material = Ceramic;
     else if (name == "Steel") material = Steel;
+    else if (name == "Aluminum") material = Aluminum;
+    else if (name == "SiliconeRubber") material = SiliconeRubber;
     else {
 	G4cout <<"The requested material is not found. Air is used by default." << G4endl;
         material = Air;
@@ -437,7 +461,29 @@ void LNGSNeutronDetectorMaterials::SetPVTAbsorptionLength(G4double abs)
     pvtMPT->AddProperty("ABSLENGTH", energy, newAbsorption, 5);
 
     G4cout <<"LNGSNeutronDetectorMaterials::Setting the PVT absorption length to " << abs << G4endl;
+}
+
+void LNGSNeutronDetectorMaterials::SetSiliconeRubberRIndex(G4double rIndex)
+{
+    G4double energy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
+    G4double refIndex[5] = {rIndex, rIndex, rIndex, rIndex, rIndex};
+
+    siliconeRubberMPT->RemoveProperty("RINDEX");
+    siliconeRubberMPT->AddProperty("RINDEX", energy, refIndex, 5);
+
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the silicone rubber's refractive index to " << rIndex << G4endl;
 }	
+
+void LNGSNeutronDetectorMaterials::SetSiliconeRubberAbsorptionLength(G4double abs)
+{
+    G4double energy[5] = {1.5*eV, 2.5*eV, 3.5*eV, 4.5*eV, 6.*eV};
+    G4double newAbsorption[5] = {abs, abs, abs, abs, abs};
+
+    siliconeRubberMPT->RemoveProperty("ABSLENGTH");
+    siliconeRubberMPT->AddProperty("ABSLENGTH", energy, newAbsorption, 5);
+
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the silicone rubber's absorption length to " << abs << G4endl;
+}
 
 void LNGSNeutronDetectorMaterials::PrintMaterials()
 {

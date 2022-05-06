@@ -24,8 +24,11 @@ class LNGSNeutronDetectorMaterials
 	G4MaterialPropertiesTable * ESRTable(){return esrMPT;}
 	G4MaterialPropertiesTable * PVTTable(){return pvtMPT;}
 	G4MaterialPropertiesTable * BialkaliTable(){return bialkaliMPT;}
+	G4MaterialPropertiesTable * SiliconeRubberTable(){return siliconeRubberMPT;}
 	void SetESRReflectivity(G4double);
 	void SetPVTAbsorptionLength(G4double);
+	void SetSiliconeRubberRIndex(G4double);
+	void SetSiliconeRubberAbsorptionLength(G4double);
 	void PrintMaterials();
 
     private:
@@ -34,11 +37,13 @@ class LNGSNeutronDetectorMaterials
 	G4Material *Air, *Lead, *Gadolinium, *PVT, *Vacuum;
 	G4Material *PVTGdDoped, *ESR, *Tyvek;
 	G4Material *BorosilicateGlass, *Bialkali, *Kovar, *Ceramic;
-	G4Material *Steel, *NiFeAlloy, *Polyethylene;
+	G4Material *Steel, *Aluminum, *NiFeAlloy, *Polyethylene;
+	G4Material *SiliconeRubber;
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
 	G4VisAttributes *LGreen, *Brown;
-        G4MaterialPropertiesTable *esrMPT, *pvtMPT, *bialkaliMPT;	
+        G4MaterialPropertiesTable *esrMPT, *pvtMPT, *bialkaliMPT;
+        G4MaterialPropertiesTable *siliconeRubberMPT;	
 
 };
 #endif

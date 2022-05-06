@@ -27,6 +27,11 @@
 #/LNGS/detector/setShieldingThickness 1. mm
 #/LNGS/detector/setShieldingMaterial Lead
 
+### Optical Pad Commands
+#/LNGS/detector/setOpticalPadThickness 2. mm
+#/LNGS/detector/setOpticalPadRefIndex 1.43
+#/LNGS/detector/setOpticalPadAbsLength 3.9 cm
+
 ### Set the random seed for this run
 #/LNGS/run/setRandomSeed 819536
 

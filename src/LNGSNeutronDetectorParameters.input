@@ -33,3 +33,6 @@ sigmaAlpha = 0.0; // in radians
 // Shielding
 shieldingThickness = 1.*mm;
 shieldingMaterial = "Lead";
+
+//Optical pad
+opticalPadThickness = 2.*mm;

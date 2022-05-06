@@ -13,7 +13,8 @@ Change log
                  via a macro command
     Mar-9-2022 - Aluminized Mylar replaced by ESR
     Apr-20-2022 - Detector configuration command removed
-                 Few shielding commands are added    
+                 Few shielding commands are added
+    May-5-2022 - Optical pad commands added	 
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -116,6 +117,18 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorShieldingMaterialCmd = new G4UIcmdWithAString("/LNGS/detector/setShieldingMaterial", this);
     detectorShieldingMaterialCmd->SetGuidance("Setting the shielding material");
     detectorShieldingMaterialCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorOpticalPadThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setOpticalPadThickness", this);
+    detectorOpticalPadThicknessCmd->SetGuidance("Setting the thickness of the optical pad");
+    detectorOpticalPadThicknessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorOpticalPadRefIndexCmd = new G4UIcmdWithADouble("/LNGS/detector/setOpticalPadRefIndex", this);
+    detectorOpticalPadRefIndexCmd->SetGuidance("Setting the refreactive index of the optical pad");
+    detectorOpticalPadRefIndexCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorOpticalPadAbsLengthCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setOpticalPadAbsLength", this);
+    detectorOpticalPadAbsLengthCmd->SetGuidance("Setting the absorption length of the optical pad");
+    detectorOpticalPadAbsLengthCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -145,6 +158,9 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorShieldingOnCmd;
     delete detectorShieldingThicknessCmd;
     delete detectorShieldingMaterialCmd;
+    delete detectorOpticalPadThicknessCmd;
+    delete detectorOpticalPadRefIndexCmd;
+    delete detectorOpticalPadAbsLengthCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -209,5 +225,14 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
         detectorConstruction->SetShieldingThickness(detectorShieldingThicknessCmd->GetNewDoubleValue(newValue));
 
     if (command==detectorShieldingMaterialCmd)
-	detectorConstruction->SetShieldingMaterial(newValue);    
+	detectorConstruction->SetShieldingMaterial(newValue);
+
+    if (command==detectorOpticalPadThicknessCmd)
+	detectorConstruction->SetOpticalPadThickness(detectorOpticalPadThicknessCmd->GetNewDoubleValue(newValue));    
+
+    if (command==detectorOpticalPadRefIndexCmd)
+        detectorConstruction->SetOpticalPadRefIndex(detectorOpticalPadRefIndexCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorOpticalPadAbsLengthCmd)
+        detectorConstruction->SetOpticalPadAbsLength(detectorOpticalPadAbsLengthCmd->GetNewDoubleValue(newValue));
 }
