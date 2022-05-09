@@ -300,7 +300,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     G4double siliconeRubberAbsorption[5] = {3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm};
     siliconeRubberMPT->AddProperty("RINDEX", pvtEnergy, siliconeRubberRIndex, 5);
     siliconeRubberMPT->AddProperty("ABSLENGTH", pvtEnergy, siliconeRubberAbsorption, 5);
-
+    SiliconeRubber->SetMaterialPropertiesTable(siliconeRubberMPT);
     //G4VisAttributes (It used to be G4Colour object, but that was problematic.)
 
     White = new G4VisAttributes();
