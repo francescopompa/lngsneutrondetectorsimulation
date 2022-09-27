@@ -56,7 +56,7 @@ LNGSNeutronDetectorAnalysisManager::LNGSNeutronDetectorAnalysisManager()
 
     outputFileName="output";
     outputFileDir=".";
-    saveNonZeroEnergyDepositsOnly=true;    
+    saveNonZeroEnergyDepositsOnly=true;
     iScintillatorModuleHitsCollectionID = -1;
     iPmtHitsCollectionID = -1;
     iShieldingHitsCollectionID = -1;

@@ -57,7 +57,7 @@ LNGSNeutronDetectorAnalysisMessenger::~LNGSNeutronDetectorAnalysisMessenger()
     delete analysisCmdDir;
     delete analysisOutputDirCmd;
     delete analysisOutputFileCmd;    
-    delete analysisSaveNonZeroEnergyStepsOnlyCmd;    
+    delete analysisSaveNonZeroEnergyStepsOnlyCmd;
 
 }
 
@@ -76,4 +76,5 @@ void LNGSNeutronDetectorAnalysisMessenger::SetNewValue(G4UIcommand* command, G4S
 
     if (command == analysisSaveNonZeroEnergyStepsOnlyCmd)
         analysisManager->SaveEnergyDepositsOnly(analysisSaveNonZeroEnergyStepsOnlyCmd->GetNewBoolValue(newValue));
+
 }

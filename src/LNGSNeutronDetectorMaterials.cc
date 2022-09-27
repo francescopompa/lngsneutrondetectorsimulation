@@ -18,6 +18,7 @@ Change Log
     Mar-17-2022 - Scintillation yield is now defined by particle
     May-5-2022 - Aluminum and silicone rubber added and some functions to edit the optical
                  properties of the silicone rubber
+    Sep-22-2022 - Latest EJ-200 proton/ion scintillation yield measurements added		 
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -123,11 +124,13 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     pvtMPT->AddConstProperty("FASTTIMECONSTANT", 2.1*ns);
     pvtMPT->AddConstProperty("YIELDRATIO", 1); // the strength of the fast component as a function of total scintillation yield
 
-    // This part has been taken from NEXT simulation code.
     // The scintillation yields are divided into three parts (electron, proton and ion)
-    // Proton and ion yields need to be cross-checked later and edited if necessary
-    G4double pEF = 1; // Dummy scale number, which may be useful in the future
-    G4double protonScalingFact = 1.35; // needs to be checked!!!
+    // Electron yield is essentially 10000 photons per MeV; however, expressed using two
+    // trivial arrays taken from NEXT simulations. This is indeed needed to separate the light yields per particle type.
+    // Proton and ion yields were taken from respective publications below.
+    G4double pEF = 1; // This may be useful in the future to tune against experimental data
+//    G4double protonScalingFact = 1.35; // legacy of NEXT simulations, keep it at the moment
+    G4double yieldNorm = 4770.*pEF; // The proton/ion yields are given wrt 477 keV electron scintillation    
 
     //light yield - data taken form V.V. Verbinski et al, Nucl. Instrum. & Meth. 65 (1968) 8-25
     // Electron yield should be fine, but check the proton/ion yields
@@ -140,7 +143,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
                                   3.*MeV, 3.4*MeV, 4.*MeV, 4.8*MeV, 6.*MeV,
                                   7.2*MeV, 8.4*MeV, 10.*MeV };
 
-    G4double electronYield[] = {0*pEF, 1000*pEF, 1300*pEF, 1700*pEF,
+    G4double electronYield[] = { 0*pEF, 1000*pEF, 1300*pEF, 1700*pEF,
                                 2000*pEF, 2400*pEF, 3000*pEF, 3400*pEF,
                                 4000*pEF, 4800*pEF, 6000*pEF, 7200*pEF,
                                 8400*pEF,10000*pEF, 13000*pEF, 17000*pEF,
@@ -152,31 +155,46 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
                                       particleEnergy, electronYield,
                                       energyPoints)->SetSpline(true);
 
-    G4double psF = protonScalingFact;
-    G4double protonYield[] = { 0.6*pEF*psF, 67.1*pEF*psF, 88.6*pEF*psF,
-                               120.7*pEF*psF,
-                               146.5*pEF*psF, 183.8*pEF*psF, 246*pEF*psF, 290*pEF*psF,
-                               365*pEF*psF, 483*pEF*psF, 678*pEF*psF, 910*pEF*psF,
-                               1175*pEF*psF, 1562*pEF*psF, 2385*pEF*psF, 3660*pEF*psF,
-                               4725*pEF*psF,6250*pEF*psF, 8660*pEF*psF, 10420*pEF*psF,
-                               13270*pEF*psF,17180*pEF*psF, 23100*pEF*psF,
-                               29500*pEF*psF, 36200*pEF*psF, 45500*pEF*psF};
+    // Proton yield data for EJ-200 scintillator taken from
+    // Low energy light yield of fast plastic scintillators by Laplace et al
+    // https://arxiv.org/abs/2009.07217 (Figure 4) or equivalently
+    // https://www.sciencedirect.com/science/article/abs/pii/S0168900218314360 (Figure 4)
+    // Note that for proton recoils above 4 MeV, the red data points from Zhang et al were appended. 
+    // The first data point, which is zero, was added artificially
+    G4double psF = yieldNorm; // Copying the yield normalization
+    int protonEnergyPoints = 32 ;
+    G4double protonEnergy[] = { 0.001*MeV, 0.06441*MeV, 0.08649*MeV, 0.11537*MeV, 0.16127*MeV, 0.21803*MeV,
+                                0.24433*MeV, 0.30073*MeV, 0.36523*MeV, 0.42323*MeV, 0.47112*MeV, 0.52796*MeV,
+                                0.59165*MeV, 0.65860*MeV, 0.73313*MeV, 0.82710*MeV, 0.93311*MeV, 1.05271*MeV,
+                                1.19562*MeV, 1.33987*MeV, 1.54229*MeV, 1.76345*MeV, 2.02987*MeV, 2.38399*MeV,
+                                2.76261*MeV, 3.26636*MeV, 3.68502*MeV, 3.86197*MeV, 4.07462*MeV, 4.50541*MeV,
+                                4.85000*MeV, 5.15146*MeV};
+
+    G4double protonYield[] = { 0*psF, 0.01257*psF, 0.01459*psF, 0.01985*psF, 0.02839*psF, 0.03901*psF, 0.04483*psF,
+                               0.06100*psF, 0.08138*psF, 0.09635*psF, 0.11296*psF, 0.13508*psF, 0.15835*psF, 0.18936*psF,
+                               0.22871*psF, 0.27623*psF, 0.33033*psF, 0.39502*psF, 0.48668*psF, 0.58780*psF, 0.73141*psF,
+                               0.90112*psF, 1.13248*psF, 1.42325*psF, 1.75347*psF, 2.22569*psF, 2.60920*psF, 2.82506*psF,
+                               3.02855*psF, 3.44613*psF, 3.84414*psF, 4.16218*psF };
 
     pvtMPT->AddProperty("PROTONSCINTILLATIONYIELD",
-                                      particleEnergy, protonYield,
-                                      energyPoints)->SetSpline(true);
+                                      protonEnergy, protonYield,
+                                      protonEnergyPoints)->SetSpline(true);
 
-    G4double ionYield[] = { 0.2*pEF, 10.4*pEF, 12.7*pEF, 15.7*pEF,
-                            17.9*pEF, 20.8*pEF, 25.1*pEF, 27.9*pEF,
-                            31.9*pEF, 36.8*pEF, 43.6*pEF, 50.2*pEF,
-                            56.9*pEF, 65.7*pEF, 81.3*pEF, 101.6*pEF,
-                            116.5*pEF, 136.3*pEF, 166.15*pEF, 187.1*pEF,
-                            218.6*pEF, 260.54*pEF, 323.5*pEF, 387.5*pEF,
-                            451.54*pEF, 539.9*pEF };
+    // Carbon ion yield measurements for EJ-204 scintillator used as a proxy
+    // The data points were taken from the article,
+    // -Simultaneous measurement of organic scintillator response to carbon and proton recoils-
+    // by Laplace et al https://journals.aps.org/prc/abstract/10.1103/PhysRevC.104.014609 (Table II)
+    // The first data point, which is zero, was added artificially
+    int ionEnergyPoints = 13;
+    G4double ionEnergy[] = { 0.001*MeV, 1.09*MeV, 1.23*MeV, 1.37*MeV, 1.54*MeV, 1.71*MeV, 1.92*MeV,
+                             2.13*MeV, 2.38*MeV, 2.70*MeV, 3.07*MeV, 3.50*MeV, 4.01*MeV };
+
+    G4double ionYield[] = { 0*psF, 0.0381*psF, 0.0421*psF, 0.0462*psF, 0.0517*psF, 0.0574*psF, 0.0638*psF,
+                            0.0705*psF, 0.0786*psF, 0.0915*psF, 0.1066*psF, 0.1272*psF, 0.1495*psF };
 
     pvtMPT->AddProperty("IONSCINTILLATIONYIELD",
-                                      particleEnergy, ionYield,
-                                      energyPoints)->SetSpline(true);
+                                      ionEnergy, ionYield,
+                                      ionEnergyPoints)->SetSpline(true);
 
     PVT->SetMaterialPropertiesTable(pvtMPT);
 

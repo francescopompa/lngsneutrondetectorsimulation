@@ -43,7 +43,7 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
     G4Track *pTrack = pStep->GetTrack();
 //    if ( dEnergyDeposited == 0.) return false;
    
-    // Ignore optical photons for now
+    // Ignore optical photons for now, this step speeds up the optical sims by almost 30%
     if (strcmp(pTrack->GetDefinition()->GetParticleName(), "opticalphoton") == 0) return false;
     
     LNGSNeutronDetectorScintillatorModuleHit* pHit = new LNGSNeutronDetectorScintillatorModuleHit();
