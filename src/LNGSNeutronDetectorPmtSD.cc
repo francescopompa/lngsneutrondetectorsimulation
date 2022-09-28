@@ -84,9 +84,9 @@ void LNGSNeutronDetectorPmtSD::EndOfEvent(G4HCofThisEvent *)
 G4bool LNGSNeutronDetectorPmtSD::IsPheGenerated(G4double x)
 {
 	
-    // I fit a 3rd order polynomial to the PMT R6091 QE curve presented
-    // in the Hamamatsu datasheet. The fit function is accurate only
-    // between 380-550 nm range. Our scintillation spectrum is between 400-520 nm.
+    // I fit a 3rd order polynomial to the PMT QE curves presented
+    // in the Hamamatsu and ET Enterprises datasheets. The fit function is accurate only
+    // in 380-550 nm range. Our scintillation spectrum is between 400-520 nm.
     // The function takes the wavelength as an input parameter
     // and returns the quantum efficiency in the unit of percentage (20%, 15%, etc)
 
@@ -94,7 +94,8 @@ G4bool LNGSNeutronDetectorPmtSD::IsPheGenerated(G4double x)
         G4cout << "LNGSNeutronDetectorPmtSD::Invalid wavelength range!!!" << G4endl;
         return false;	
     }
-    G4double QE = -252.513 + 1.79433*x - 0.003691*x*x + 0.00000235033*x*x*x;
+//    G4double QE = -252.513 + 1.79433*x - 0.003691*x*x + 0.00000235033*x*x*x; // Hamamatsu R6091
+    G4double QE = -273.555 + 2.03476*x - 0.004332621*x*x + 0.00000283258*x*x*x; // ET Enterprises 9302B
 //    G4cout <<"QE = " << QE << G4endl;
     if (QE < 0. || QE > 100.){
         G4cout << "LNGSNeutronDetectorPmtSD::Invalid QE!!!" << G4endl;
