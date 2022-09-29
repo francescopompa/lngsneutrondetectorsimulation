@@ -19,6 +19,7 @@ Change Log
     May-5-2022 - Aluminum and silicone rubber added and some functions to edit the optical
                  properties of the silicone rubber
     Sep-22-2022 - Latest EJ-200 proton/ion scintillation yield measurements added		 
+    Sep-29-2022 - PVC, acetal and mu-metal compounds defined
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -301,6 +302,18 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     NiFeAlloy->AddElement(pNistManager->FindOrBuildElement("Ni"), 0.78);
     NiFeAlloy->AddElement(pNistManager->FindOrBuildElement("Fe"), 0.22);
 
+    // Mu-metal, ET Enterprisies get their mu-metal foils from the company, Manetic Shields in the UK
+    // The chemical composition can be found at https://magneticshields.co.uk/images/pdf/mumetalstock.pdf
+    // For components, whose mass fraction is given as a range, the medium value of the range is used.
+    MuMetal = new G4Material("MuMetal", 8.7 * g / cm3, 6, kStateSolid);
+    MuMetal->AddElement(pNistManager->FindOrBuildElement("Ni"), 0.805);
+    MuMetal->AddElement(pNistManager->FindOrBuildElement("Mo"), 0.0525);
+    MuMetal->AddElement(pNistManager->FindOrBuildElement("Si"), 0.00225);
+    MuMetal->AddElement(pNistManager->FindOrBuildElement("Mn"), 0.0025);
+    MuMetal->AddElement(pNistManager->FindOrBuildElement("C"), 0.0001);
+    MuMetal->AddElement(pNistManager->FindOrBuildElement("Fe"), 0.13765);
+
+
     // The chemical composition is taken from Wikipedia page below
     // https://en.wikipedia.org/wiki/Silicone
     // The density, index of refraction and absorption length inferred from EJ website
@@ -319,6 +332,20 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     siliconeRubberMPT->AddProperty("RINDEX", pvtEnergy, siliconeRubberRIndex, 5);
     siliconeRubberMPT->AddProperty("ABSLENGTH", pvtEnergy, siliconeRubberAbsorption, 5);
     SiliconeRubber->SetMaterialPropertiesTable(siliconeRubberMPT);
+
+    // PVC, the density ranges between 1.3 and 1.45 g/cm3. The average value is used.
+    PVC = new G4Material("PVC", 1.375 * g / cm3, 3, kStateSolid);
+    PVC->AddElement(pNistManager->FindOrBuildElement("C"), 2);
+    PVC->AddElement(pNistManager->FindOrBuildElement("H"), 3);
+    PVC->AddElement(pNistManager->FindOrBuildElement("Cl"), 1);
+
+    // Acetal, aka Polyoxymethylene (POM)
+    // https://en.wikipedia.org/wiki/Polyoxymethylene
+    Acetal = new G4Material("Acetal", 1.4 * g / cm3, 3, kStateSolid);
+    Acetal->AddElement(pNistManager->FindOrBuildElement("C"), 1);
+    Acetal->AddElement(pNistManager->FindOrBuildElement("H"), 2);
+    Acetal->AddElement(pNistManager->FindOrBuildElement("O"), 1);
+
     //G4VisAttributes (It used to be G4Colour object, but that was problematic.)
 
     White = new G4VisAttributes();
@@ -425,6 +452,9 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "Steel") material = Steel;
     else if (name == "Aluminum") material = Aluminum;
     else if (name == "SiliconeRubber") material = SiliconeRubber;
+    else if (name == "PVC") material = PVC;
+    else if (name == "Acetal") material = Acetal;
+    else if (name == "MuMetal") material = MuMetal;
     else {
 	G4cout <<"The requested material is not found. Air is used by default." << G4endl;
         material = Air;
