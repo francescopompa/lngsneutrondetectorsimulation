@@ -15,7 +15,9 @@ Change Log
     Jan-4-2022 - PMTs are added.
     Apr-20-2022 - The detector configuration is now fixed to the Checkers design.
                   Shielding is also added.
-    May-6-2022 - Optical pad geometry is coded		  
+    May-6-2022 - Optical pad geometry is coded.
+    Oct-18-2022 - 9302B PMT main body added.    
+    Oct-19-2022 - 9302B PMT end cap added.    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -109,9 +111,13 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     rotScint->rotateZ(180. * deg); // To reverse the scintillator direction
 
     //PMT Instance
-    pmt6091 = new LNGSNeutronDetectorPMTR6091();
-    diaPMT = pmt6091->GetPMTOuterDiameter();
-    LxPMT = pmt6091->GetPMTHeight();
+    pmt9302B = new LNGSNeutronDetectorPMT9302B();
+    diaPMT = pmt9302B->GetPMTOuterDiameter();
+    LxPMT = pmt9302B->GetPMTHeight();
+
+    //PMT Endcap Instance
+    pmtEndCap9302B = new LNGSNeutronDetectorPMTEndCap9302B();
+    LxPMTEndCap = pmtEndCap9302B->GetPMTEndCapHeight();
 
     // Shielding inner dimensions (5.*cm margin at the moment)
     G4double innerX = Lx+2*LxPMT+5.*cm;
@@ -128,7 +134,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	0. * deg, 360. * deg);
 
     opticalPad_log = new G4LogicalVolume(opticalPad_tubs, ptrMaterials->GetMaterial("SiliconeRubber"), "opticalPad_log");
-    opticalPad_log->SetVisAttributes(ptrMaterials->GetVisAttributes("Cyan"));
+    opticalPad_log->SetVisAttributes(G4VisAttributes::GetInvisible());
 
     // Now define the rotation of the PMTs
     G4RotationMatrix *rotPMT = new G4RotationMatrix();
@@ -178,10 +184,18 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	            //Then place the PMT
                     xOffset = LxPMT/2. + Lx/2. + opticalPadThickness; // y-z offsets are same
 		    name.str("");
-                    name << "PMTR6091_" << counter;	
+                    name << "PMT9302B_" << counter;	
 		    // Now place the physical volume of the PMT
                     new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
-                        pmt6091->GetMainLogicalVolume(), name.str(), labWorld_log,
+                        pmt9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
+                        false, counter, true); // Turn off the on-the-fly overlap check	    
+	            //Then place the PMT endcap
+                    xOffset = LxPMTEndCap/2. + Lx/2 + LxPMT + opticalPadThickness; // y-z offsets are same
+		    name.str("");
+                    name << "PMTEndcap9302B_" << counter;	
+		    // Now place the physical volume of the PMT
+                    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+                        pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
                         false, counter, true); // Turn off the on-the-fly overlap check	    
 		}
 	    }
@@ -209,11 +223,20 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                     //Then place the PMT
                     xOffset = -LxPMT/2. - Lx/2. - opticalPadThickness; // y-z offsets are same
                     name.str("");
-                    name << "PMTR6091_" << counter;
+                    name << "PMT9302B_" << counter;
                     // Now place the physical volume of the PMT
 		    // We have a different rotation for PMTs
                     new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
-                        pmt6091->GetMainLogicalVolume(), name.str(), labWorld_log,
+                        pmt9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
+                        false, counter, true); // Turn off the on-the-fly overlap check
+                    //Then place the PMT endcap
+                    xOffset = -LxPMTEndCap/2. - Lx/2. - LxPMT - opticalPadThickness; // y-z offsets are same
+                    name.str("");
+                    name << "PMTEndcap9302B_" << counter;
+                    // Now place the physical volume of the PMT
+		    // We have a different rotation for PMTs
+                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+                        pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
                         false, counter, true); // Turn off the on-the-fly overlap check
                 }
 	    }

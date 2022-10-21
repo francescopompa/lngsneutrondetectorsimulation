@@ -313,7 +313,6 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     MuMetal->AddElement(pNistManager->FindOrBuildElement("C"), 0.0001);
     MuMetal->AddElement(pNistManager->FindOrBuildElement("Fe"), 0.13765);
 
-
     // The chemical composition is taken from Wikipedia page below
     // https://en.wikipedia.org/wiki/Silicone
     // The density, index of refraction and absorption length inferred from EJ website
@@ -345,6 +344,24 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Acetal->AddElement(pNistManager->FindOrBuildElement("C"), 1);
     Acetal->AddElement(pNistManager->FindOrBuildElement("H"), 2);
     Acetal->AddElement(pNistManager->FindOrBuildElement("O"), 1);
+
+    // Beryllium-Copper (BeCu) for the PMT pins
+    // https://www.azom.com/article.aspx?ArticleID=6326
+    BeCu = new G4Material("BeCu", 8.25 * g / cm3, 3, kStateSolid);
+    BeCu->AddElement(pNistManager->FindOrBuildElement("Cu"), 0.979);
+    BeCu->AddElement(pNistManager->FindOrBuildElement("Be"), 0.019);
+    BeCu->AddElement(pNistManager->FindOrBuildElement("Co"), 0.002);
+
+    // Composition of the FR4-PCB laminates
+    // Taken from Page 9 and Table 3 of the thesis, entitled
+    // 'Characterization of FR-4 Printed Circuit Board Laminates Before
+    // and After Exposure to Lead-free Soldering Conditions' by R. Sanapala
+    // Density calculated from the website, https://www.leiton.de/leiton-tools-weight-calculation.html 
+    PCB = new G4Material("PCB", 2.095* g / cm3, 4, kStateSolid);  
+    PCB->AddMaterial(pNistManager->FindOrBuildMaterial("G4_SILICON_DIOXIDE"), 0.56);
+    PCB->AddMaterial(pNistManager->FindOrBuildMaterial("G4_CALCIUM_OXIDE"), 0.25);
+    PCB->AddMaterial(pNistManager->FindOrBuildMaterial("G4_ALUMINUM_OXIDE"), 0.12);
+    PCB->AddMaterial(pNistManager->FindOrBuildMaterial("G4_BORON_OXIDE"), 0.07);
 
     //G4VisAttributes (It used to be G4Colour object, but that was problematic.)
 
@@ -455,6 +472,8 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "PVC") material = PVC;
     else if (name == "Acetal") material = Acetal;
     else if (name == "MuMetal") material = MuMetal;
+    else if (name == "BeCu") material = BeCu;
+    else if (name == "PCB") material = PCB;
     else {
 	G4cout <<"The requested material is not found. Air is used by default." << G4endl;
         material = Air;

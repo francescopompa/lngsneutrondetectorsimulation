@@ -18,7 +18,8 @@ class G4VPhysicalVolume;
 // Project Includes
 //
 #include "LNGSNeutronDetectorScintillatorSuperModule.hh"
-#include "LNGSNeutronDetectorPMTR6091.hh"
+#include "LNGSNeutronDetectorPMT9302B.hh"
+#include "LNGSNeutronDetectorPMTEndCap9302B.hh"
 #include "LNGSNeutronDetectorShielding.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
 
@@ -41,7 +42,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4double scintBarX, scintBarY, scintBarZ;
         G4double thicknessGd, thicknessReflector, sigmaAlpha;
 	G4double Lx, Ly, Lz;
-	G4double diaPMT, LxPMT;
+	G4double diaPMT, LxPMT, LxPMTEndCap;
         G4int nModulesY, nModulesZ;
 	G4int nSuperModulesY, nSuperModulesZ;
 	G4bool shieldingOn;
@@ -58,7 +59,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 	G4LogicalVolume* opticalPad_log;
 
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;
-        LNGSNeutronDetectorPMTR6091* pmt6091;
+        LNGSNeutronDetectorPMT9302B* pmt9302B;
+        LNGSNeutronDetectorPMTEndCap9302B* pmtEndCap9302B;
         LNGSNeutronDetectorShielding* shielding;
         LNGSNeutronDetectorMaterials * ptrMaterials;
         LNGSNeutronDetectorMessenger* detectorMessenger;	
