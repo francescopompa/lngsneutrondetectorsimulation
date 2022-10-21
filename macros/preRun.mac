@@ -5,7 +5,7 @@
 
 #### Gdolinium and reflector thicknesses
 /LNGS/detector/setGdThickness 0.100 mm
-/LNGS/detector/setReflectorThickness 0.050 mm
+/LNGS/detector/setReflectorThickness 0.065 mm
 
 ### Supermodule Pixelization
 /LNGS/detector/setNumberOfModulesY 1
@@ -17,10 +17,10 @@
 
 ### Air Gap Between Supermodules
 ### To avoid tracking issues, do not set the air gap to zero, but to a tiny value instead.
-### If Checkers is chosen, set the z-air gap to 1.6 cm and y-air gap to 0.0001 mm
+### If Checkers is chosen, set the z-air gap to 1.2 cm and y-air gap to 0.0001 mm
 ### If Diamond is chosen, set both y-z air gaps to 0.0001 mm
 /LNGS/detector/setAirGapBetweenSuperModulesY 0.0001 mm
-/LNGS/detector/setAirGapBetweenSuperModulesZ 1.6 cm
+/LNGS/detector/setAirGapBetweenSuperModulesZ 1.2 cm ## changed from 1.6 cm due to new PMTs
 
 ### Shielding Commands
 #/LNGS/detector/shieldingOn true
