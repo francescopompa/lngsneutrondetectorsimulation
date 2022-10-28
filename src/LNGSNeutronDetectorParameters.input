@@ -35,4 +35,4 @@ shieldingThickness = 1.*mm;
 shieldingMaterial = "Lead";
 
 //Optical pad
-opticalPadThickness = 2.*mm;
+opticalPadThickness = 0.125*mm;

@@ -307,6 +307,25 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
     PMTDynodeInsulator = new G4PVPlacement(0, G4ThreeVector(0., 0., zOffset),
         pmtDynodeInsulator_log, "PMTDynodeInsulator", pmtVacuum_log, false, 0, true);    
 
+    // Here we declare that the photocathode is sensitive detector
+    // This part is inspired from Darwin simulation code.
+
+    G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
+    LNGSNeutronDetectorPmtSD* pLNGSNeutronDetectorPmtSD;
+
+    if (pSDManager->GetCollectionID("PmtHitsCollection")==-1){
+        G4cout <<"Creating a new sensitive detector for the PMTs." << G4endl;
+        G4cout <<"You may safely ignore the -hit collection not found- error above." << G4endl;
+        pLNGSNeutronDetectorPmtSD = new LNGSNeutronDetectorPmtSD("LNGSNeutronDetector/PmtSD");
+        pSDManager->AddNewDetector(pLNGSNeutronDetectorPmtSD);
+        pmtPhotoCathode_log->SetSensitiveDetector(pLNGSNeutronDetectorPmtSD);
+//        pmtWindow_log->SetSensitiveDetector(pLNGSNeutronDetectorPmtSD);
+    }
+    else {
+        pmtPhotoCathode_log->SetSensitiveDetector(pSDManager->FindSensitiveDetector("LNGSNeutronDetector/PmtSD", true));
+//        pmtWindow_log->SetSensitiveDetector(pSDManager->FindSensitiveDetector("LNGSNeutronDetector/PmtSD", true));
+    }    
+
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------

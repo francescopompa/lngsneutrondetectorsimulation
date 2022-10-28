@@ -20,6 +20,10 @@ Change Log
                  properties of the silicone rubber
     Sep-22-2022 - Latest EJ-200 proton/ion scintillation yield measurements added		 
     Sep-29-2022 - PVC, acetal and mu-metal compounds defined
+    Oct-24-2022 - The index of refraction and the optical attenuation length
+                  updated for the optical glue
+    Oct-28-2022 - EJ500 optical attenuation length set to 16.5 mm, ESR reflectivity
+                  set to 0.98, PMT glass refractive index changed to 1.49    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -225,7 +229,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     ESR->AddMaterial(pNistManager->FindOrBuildMaterial("G4_Al"),  0.02);
     // Add optical properties
     G4double esrRefIndex[5] = {1.64, 1.64, 1.64, 1.64, 1.64}; // This is a placeholder, but in general we don't need it
-    G4double esrReflectivity[5] = {0.95, 0.95, 0.95, 0.95, 0.95};	    
+    G4double esrReflectivity[5] = {0.98, 0.98, 0.98, 0.98, 0.98};	    
     G4double esrEfficiency[5] = {1., 1., 1., 1., 1.}; // If the photon is neither transmitted nor reflected, it is absorbed (eff=1) 	    
     G4double esrSpecLobe[5] = {1., 1., 1., 1., 1.};  // To make the reflector purely specular lobe
     G4double esrSpecSpike[5] = {0., 0., 0., 0., 0.}; // This is subset of lobe reflection (when sigma alpha set to 0)
@@ -250,7 +254,7 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     BorosilicateGlass->AddElement(pNistManager->FindOrBuildElement("Si"), 0.377220);
     BorosilicateGlass->AddElement(pNistManager->FindOrBuildElement("K"), 0.003319);
     // Add optical properties
-    G4double boroSiGlassRefractiveIndex[5] = {1.51, 1.51, 1.51, 1.51, 1.51};
+    G4double boroSiGlassRefractiveIndex[5] = {1.49, 1.49, 1.49, 1.49, 1.49};
     G4double boroSiGlassAbsorption[5] = {3000*m, 3000*m, 3000*m, 3000*m, 3000*m};
 
     G4MaterialPropertiesTable* boroSiGlassMPT = new G4MaterialPropertiesTable();
@@ -313,10 +317,13 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     MuMetal->AddElement(pNistManager->FindOrBuildElement("C"), 0.0001);
     MuMetal->AddElement(pNistManager->FindOrBuildElement("Fe"), 0.13765);
 
+    // The optical coupling agent is a thin (0.125 mm) epoxy resin.
+    // Silicon rubber as a material was chosen in the optical simulations previously.
+    // The same choice will be kept for simplicity.
     // The chemical composition is taken from Wikipedia page below
     // https://en.wikipedia.org/wiki/Silicone
     // The density, index of refraction and absorption length inferred from EJ website
-    // https://eljentechnology.com/products/accessories/ej-560
+    // https://eljentechnology.com/products/accessories/ej-500
     // Refractive index and absorption length can be varied via two functions, respectively.  
 
     SiliconeRubber = new G4Material("SiliconeRubber", 1.03 * g / cm3, 4, kStateSolid);
@@ -325,9 +332,19 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     SiliconeRubber->AddElement(pNistManager->FindOrBuildElement("C"), 2);
     SiliconeRubber->AddElement(pNistManager->FindOrBuildElement("H"), 2);
 
+    // Based on the transmission spectrum, provided by EJ, and the formula (Eq. 6.3) in Littlejohn's Dayabay thesis,
+    // an attenuation length of ~49 mm was obtained. In addition, following the EJ-500 transmission curve (7.5 mm thick sample)
+    // in Figure 5 in the article, 'A study of radiation tolerance in optical cements' by Tesarek et al,
+    // the absorption length was calculated to be ~43 mm. The average of the two results was rounded down to 45 mm.
+    // In another study, reported under the title, 'Gamma Array Simulation Toolkit for Modeling the NDSE Gamma Ray Detector Wall',
+    // by Nevada National Security Site (on page 13), the attenuation lenght of EJ-500 at 420 nm is about 16.5 mm.
+    // In conclusion, the absorption length can be set to either 45 mm as default or 16.5 mm.
     siliconeRubberMPT = new G4MaterialPropertiesTable();
-    G4double siliconeRubberRIndex[5] = {1.43, 1.43, 1.43, 1.43, 1.43};
-    G4double siliconeRubberAbsorption[5] = {3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm};
+//    G4double siliconeRubberRIndex[5] = {1.43, 1.43, 1.43, 1.43, 1.43}; // Optical grease, EJ-560
+//    G4double siliconeRubberAbsorption[5] = {3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm, 3.9*cm}; // Optical grease, EJ-560
+    G4double siliconeRubberRIndex[5] = {1.57, 1.57, 1.57, 1.57, 1.57}; // Optical glue, EJ-500
+    G4double siliconeRubberAbsorption[5] = {1.65*cm, 1.65*cm, 1.65*cm, 1.65*cm, 1.65*cm}; // Optical glue, EJ-500, realistic case
+//    G4double siliconeRubberAbsorption[5] = {4.5*cm, 4.5*cm, 4.5*cm, 4.5*cm, 4.5*cm}; // Optical glue, EJ-500, best case
     siliconeRubberMPT->AddProperty("RINDEX", pvtEnergy, siliconeRubberRIndex, 5);
     siliconeRubberMPT->AddProperty("ABSLENGTH", pvtEnergy, siliconeRubberAbsorption, 5);
     SiliconeRubber->SetMaterialPropertiesTable(siliconeRubberMPT);

@@ -28,9 +28,9 @@
 #/LNGS/detector/setShieldingMaterial Lead
 
 ### Optical Pad Commands
-#/LNGS/detector/setOpticalPadThickness 2. mm
-#/LNGS/detector/setOpticalPadRefIndex 1.43
-#/LNGS/detector/setOpticalPadAbsLength 3.9 cm
+#/LNGS/detector/setOpticalPadThickness 0.125 mm
+#/LNGS/detector/setOpticalPadRefIndex 1.57
+#/LNGS/detector/setOpticalPadAbsLength 1.65 cm
 
 ### Set the random seed for this run
 #/LNGS/run/setRandomSeed 819536
@@ -68,7 +68,7 @@
 #/LNGS/detector/setESRSigmaAlpha 0.0
 
 ### Turn on/off scintillation yield by particle
-#/process/optical/scintillation/setByParticleType false
+/process/optical/scintillation/setByParticleType true
 
 ### Turn on the thermal neutron physics below 4*eV
 ### where neutron diffusion data for polyethylene is employed
@@ -78,4 +78,4 @@
 ### the command below needs to be uncommented.
 ### The command must be commented out to turn off the thermal scattering data.
 ### The thermal neutron scattering model is off by default.
-#/LNGS/physics/useThermalNeutronScatteringData
+/LNGS/physics/useThermalNeutronScatteringData

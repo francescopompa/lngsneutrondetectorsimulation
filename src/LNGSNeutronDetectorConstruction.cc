@@ -17,7 +17,8 @@ Change Log
                   Shielding is also added.
     May-6-2022 - Optical pad geometry is coded.
     Oct-18-2022 - 9302B PMT main body added.    
-    Oct-19-2022 - 9302B PMT end cap added.    
+    Oct-19-2022 - 9302B PMT end cap added.
+    Oct-24-2022 - Optical pad thickness changed for the epoxy-based glue
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -127,11 +128,10 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial);
 
     // Define optical pad geometry
-    G4Tubs* opticalPad_tubs = new G4Tubs("opticalPad_tubs",
-        0. * mm,
-	diaPMT / 2.,
-	opticalPadThickness / 2.,
-	0. * deg, 360. * deg);
+    G4Box* opticalPad_tubs = new G4Box("opticalPad_tubs",
+        Lx/2,
+	Ly/2.,
+	opticalPadThickness / 2.);
 
     opticalPad_log = new G4LogicalVolume(opticalPad_tubs, ptrMaterials->GetMaterial("SiliconeRubber"), "opticalPad_log");
     opticalPad_log->SetVisAttributes(G4VisAttributes::GetInvisible());
