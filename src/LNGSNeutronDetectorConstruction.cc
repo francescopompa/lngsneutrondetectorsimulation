@@ -129,12 +129,13 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 
     // Define optical pad geometry
     G4Box* opticalPad_tubs = new G4Box("opticalPad_tubs",
-        Lx/2,
+        opticalPadThickness / 2.,
 	Ly/2.,
-	opticalPadThickness / 2.);
+	Lz/2.);
 
     opticalPad_log = new G4LogicalVolume(opticalPad_tubs, ptrMaterials->GetMaterial("SiliconeRubber"), "opticalPad_log");
-    opticalPad_log->SetVisAttributes(G4VisAttributes::GetInvisible());
+//    opticalPad_log->SetVisAttributes(G4VisAttributes::GetInvisible());
+    opticalPad_log->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
     // Now define the rotation of the PMTs
     G4RotationMatrix *rotPMT = new G4RotationMatrix();
@@ -178,7 +179,8 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	            name.str("");
 	            name <<"OpticalPad_" << counter;
 	            // Optical pad physical volume
-		    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+//		    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+		    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
 		        opticalPad_log, name.str(), labWorld_log,
 			false, counter, true); // Turn off the on-the-fly overlap check	    
 	            //Then place the PMT
@@ -193,7 +195,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                     xOffset = LxPMTEndCap/2. + Lx/2 + LxPMT + opticalPadThickness; // y-z offsets are same
 		    name.str("");
                     name << "PMTEndcap9302B_" << counter;	
-		    // Now place the physical volume of the PMT
+		    // Now place the physical volume of the PMT endcap
                     new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
                         pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
                         false, counter, true); // Turn off the on-the-fly overlap check	    
@@ -217,7 +219,8 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                     name.str("");
                     name <<"OpticalPad_" << counter;
                     // Optical pad physical volume
-                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+//                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+                    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
                         opticalPad_log, name.str(), labWorld_log,
                         false, counter, true); // Turn off the on-the-fly overlap check
                     //Then place the PMT
@@ -233,7 +236,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                     xOffset = -LxPMTEndCap/2. - Lx/2. - LxPMT - opticalPadThickness; // y-z offsets are same
                     name.str("");
                     name << "PMTEndcap9302B_" << counter;
-                    // Now place the physical volume of the PMT
+                    // Now place the physical volume of the PMT endcap
 		    // We have a different rotation for PMTs
                     new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
                         pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
