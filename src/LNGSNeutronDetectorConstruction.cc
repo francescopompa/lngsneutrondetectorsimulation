@@ -121,7 +121,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     LxPMTEndCap = pmtEndCap9302B->GetPMTEndCapHeight();
 
     // Shielding inner dimensions (5.*cm margin at the moment)
-    G4double innerX = Lx+2*LxPMT+5.*cm;
+    G4double innerX = Lx+2*(LxPMT+LxPMTEndCap)+5.*cm;
     G4double innerY = nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+5.*cm;
     G4double innerZ = nSuperModulesZ*Lz+(nSuperModulesZ-1)*airGapBetweenSuperModulesZ+5.*cm;
     //Shielding Instance
