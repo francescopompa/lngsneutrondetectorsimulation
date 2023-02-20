@@ -107,6 +107,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/spectra/Cf252_NeutronISOSpectrum.dat
   macros/spectra/Cf252_NeutronISOSpectrum2.dat
   macros/spectra/Cf252_NeutronISOSpectrum3.dat
+  macros/spectra/Cf252_NeutronISOSpectrum_1MeVCutoff.dat
   macros/spectra/LNGSRockGammaSpectrumKeV.dat
   macros/spectra/LNGSRockGammaSpectrumMeV.dat
   )
