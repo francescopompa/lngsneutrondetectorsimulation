@@ -10,6 +10,10 @@
 # It resulted in the largest gamma rate among the other measurments
 # presented in the same paper (60 gammas/s, unshielded).
 # This rate corresponds to the rock gamma flux of roughly 0.4 gamma/cm2/s.
+# Second spectrum was taken from "Background study and Monte Carlo
+# simulations for large-mass bolometers"by Bucci et al.
+# They estimated the total gamma flux at Hall A
+# to be 0.7-0.8 gamma/cm2/s up to 3 MeV energy. 
 # Set some default verbose
 /run/verbose 0
 /tracking/verbose 0
@@ -35,7 +39,7 @@
 
 #energy
 /gps/ene/type Arb
-/gps/hist/file ./macros/spectra/LNGSRockGammaSpectrumMeV.dat
+/gps/hist/file ./macros/spectra/LNGSRockGammaSpectrumMeV2.dat
 /gps/hist/inter Lin
 
 /run/beamOn 50000

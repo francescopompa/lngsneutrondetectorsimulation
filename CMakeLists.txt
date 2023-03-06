@@ -110,6 +110,8 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/spectra/Cf252_NeutronISOSpectrum_1MeVCutoff.dat
   macros/spectra/LNGSRockGammaSpectrumKeV.dat
   macros/spectra/LNGSRockGammaSpectrumMeV.dat
+  macros/spectra/LNGSRockGammaSpectrumKeV2.dat
+  macros/spectra/LNGSRockGammaSpectrumMeV2.dat
   )
 
 foreach(_script ${LNGSNEUTRONDETECTOR_SCRIPTS})
