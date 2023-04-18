@@ -32,7 +32,7 @@
 /gps/pos/type Surface
 /gps/pos/shape Sphere
 /gps/pos/centre 0 0 0 cm
-/gps/pos/radius 80 cm
+/gps/pos/radius 90 cm
 
 # angular distribution
 /gps/ang/type iso

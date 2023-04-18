@@ -17,7 +17,7 @@
 
 # Set some default verbose
 /run/verbose 0
-/tracking/verbose 1
+/tracking/verbose 0
 /event/verbose 0
 
 #
@@ -37,7 +37,7 @@
 /gps/pos/type Surface
 /gps/pos/shape Sphere
 /gps/pos/centre 0 0 0 cm
-/gps/pos/radius 30 cm
+/gps/pos/radius 90 cm
 
 # angular distribution
 /gps/ang/type iso 
