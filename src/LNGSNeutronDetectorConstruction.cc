@@ -464,3 +464,12 @@ void LNGSNeutronDetectorConstruction::SetOpticalPadAbsLength(G4double val)
 {
     ptrMaterials->SetSiliconeRubberAbsorptionLength(val);
 }
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          ResetPVTScintillationYield()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Rescaling the PVT scintillation yield
+void LNGSNeutronDetectorConstruction::ResetPVTScintillationYield(G4double val)
+{
+    ptrMaterials->RescalePVTScintillationYield(val);
+}

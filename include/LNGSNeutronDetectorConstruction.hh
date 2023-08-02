@@ -102,7 +102,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetOpticalPadThickness (G4double);
         void SetOpticalPadRefIndex (G4double);
         void SetOpticalPadAbsLength (G4double);	
-
+        void ResetPVTScintillationYield (G4double);        
+	
 };
 
 #endif

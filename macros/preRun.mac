@@ -66,6 +66,7 @@
 #/LNGS/detector/setScintAbsLength 380 cm
 /LNGS/detector/setESRReflectivity 0.95
 #/LNGS/detector/setESRSigmaAlpha 0.0
+#/LNGS/detector/rescalePVTScintYield 1.
 
 ### Turn on/off scintillation yield by particle
 /process/optical/scintillation/setByParticleType true

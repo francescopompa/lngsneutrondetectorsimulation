@@ -66,6 +66,7 @@ class LNGSNeutronDetectorMessenger: public G4UImessenger
         G4UIcmdWithADouble *detectorOpticalPadRefIndexCmd;	
         G4UIcmdWithADoubleAndUnit *detectorOpticalPadAbsLengthCmd;	
 
+	G4UIcmdWithADouble *detectorRescalePVTScintYieldCmd;
 };
 
 #endif

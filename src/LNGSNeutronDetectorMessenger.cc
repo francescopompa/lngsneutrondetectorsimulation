@@ -14,7 +14,8 @@ Change log
     Mar-9-2022 - Aluminized Mylar replaced by ESR
     Apr-20-2022 - Detector configuration command removed
                  Few shielding commands are added
-    May-5-2022 - Optical pad commands added	 
+    May-5-2022 - Optical pad commands added
+    Aug-2-2023 - Scintillation yield rescaling and  command    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -129,6 +130,11 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorOpticalPadAbsLengthCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setOpticalPadAbsLength", this);
     detectorOpticalPadAbsLengthCmd->SetGuidance("Setting the absorption length of the optical pad");
     detectorOpticalPadAbsLengthCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorRescalePVTScintYieldCmd = new G4UIcmdWithADouble("/LNGS/detector/rescalePVTScintYield", this);
+    detectorRescalePVTScintYieldCmd->SetGuidance("Rescaling the yield of the scintillator");
+    detectorRescalePVTScintYieldCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -161,6 +167,7 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorOpticalPadThicknessCmd;
     delete detectorOpticalPadRefIndexCmd;
     delete detectorOpticalPadAbsLengthCmd;
+    delete detectorRescalePVTScintYieldCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -235,4 +242,7 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorOpticalPadAbsLengthCmd)
         detectorConstruction->SetOpticalPadAbsLength(detectorOpticalPadAbsLengthCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorRescalePVTScintYieldCmd)
+        detectorConstruction->ResetPVTScintillationYield(detectorRescalePVTScintYieldCmd->GetNewDoubleValue(newValue));
 }

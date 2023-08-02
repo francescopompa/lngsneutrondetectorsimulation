@@ -23,7 +23,9 @@ Change Log
     Oct-24-2022 - The index of refraction and the optical attenuation length
                   updated for the optical glue
     Oct-28-2022 - EJ500 optical attenuation length set to 16.5 mm, ESR reflectivity
-                  set to 0.98, PMT glass refractive index changed to 1.49    
+                  set to 0.98, PMT glass refractive index changed to 1.49 
+    Aug-2-2023  - Function to rescale the PVT scintillation yield added and plexiglass
+                  material introduced    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -61,6 +63,8 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Gadolinium = pNistManager->FindOrBuildMaterial("G4_Gd");
 
     Polyethylene = pNistManager->FindOrBuildMaterial("G4_POLYETHYLENE");
+
+    Plexiglass = pNistManager->FindOrBuildMaterial("G4_PLEXIGLASS");
 
     Vacuum = pNistManager->FindOrBuildMaterial("G4_Galactic");
     //Add optical properties
@@ -491,6 +495,7 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "MuMetal") material = MuMetal;
     else if (name == "BeCu") material = BeCu;
     else if (name == "PCB") material = PCB;
+    else if (name == "Plexiglass") material = Plexiglass;
     else {
 	G4cout <<"The requested material is not found. Air is used by default." << G4endl;
         material = Air;
@@ -567,6 +572,40 @@ void LNGSNeutronDetectorMaterials::SetSiliconeRubberAbsorptionLength(G4double ab
     siliconeRubberMPT->AddProperty("ABSLENGTH", energy, newAbsorption, 5);
 
     G4cout <<"LNGSNeutronDetectorMaterials::Setting the silicone rubber's absorption length to " << abs << G4endl;
+}
+
+void LNGSNeutronDetectorMaterials::RescalePVTScintillationYield(G4double pEF)
+{
+    // Particle type-dependent scintillation yield rescaling
+    int energyPoints = 26;
+    G4double particleEnergy[] = { 0.001*MeV, 0.1*MeV, 0.13*MeV, 0.17*MeV, 0.2*MeV,
+                                  0.24*MeV, 0.3*MeV, 0.34*MeV, 0.4*MeV,
+                                  0.48*MeV, 0.6*MeV, 0.72*MeV, 0.84*MeV,
+                                  1.*MeV, 1.3*MeV, 1.7*MeV, 2.*MeV, 2.4*MeV,
+                                  3.*MeV, 3.4*MeV, 4.*MeV, 4.8*MeV, 6.*MeV,
+                                  7.2*MeV, 8.4*MeV, 10.*MeV };
+
+    G4double electronYield[] = { 0*pEF, 1000*pEF, 1300*pEF, 1700*pEF,
+                                2000*pEF, 2400*pEF, 3000*pEF, 3400*pEF,
+                                4000*pEF, 4800*pEF, 6000*pEF, 7200*pEF,
+                                8400*pEF,10000*pEF, 13000*pEF, 17000*pEF,
+                                20000*pEF, 24000*pEF, 30000*pEF, 34000*pEF,
+                                40000*pEF, 48000*pEF, 60000*pEF, 72000*pEF,
+                                84000*pEF, 100000*pEF };
+
+    pvtMPT->RemoveProperty("ELECTRONSCINTILLATIONYIELD");
+    pvtMPT->AddProperty("ELECTRONSCINTILLATIONYIELD",
+                                      particleEnergy, electronYield,
+                                      energyPoints)->SetSpline(true);
+
+    // Comment out the section below and get back here if necessary
+/*    
+    // Particle type-independent scintillation yield rescaling
+  
+    pvtMPT->RemoveConstProperty("SCINTILLATIONYIELD");
+    pvtMPT->AddConstProperty("SCINTILLATIONYIELD", 10000.*pEF/MeV);
+*/
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the PVT scintillation yield to " << 10000.*pEF << "/MeV" << G4endl;
 }
 
 void LNGSNeutronDetectorMaterials::PrintMaterials()

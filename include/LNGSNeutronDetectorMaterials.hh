@@ -29,6 +29,7 @@ class LNGSNeutronDetectorMaterials
 	void SetPVTAbsorptionLength(G4double);
 	void SetSiliconeRubberRIndex(G4double);
 	void SetSiliconeRubberAbsorptionLength(G4double);
+	void RescalePVTScintillationYield(G4double);
 	void PrintMaterials();
 
     private:
@@ -38,7 +39,7 @@ class LNGSNeutronDetectorMaterials
 	G4Material *PVTGdDoped, *ESR, *Tyvek;
 	G4Material *BorosilicateGlass, *Bialkali, *Kovar, *Ceramic;
 	G4Material *Steel, *Aluminum, *NiFeAlloy, *Polyethylene;
-	G4Material *SiliconeRubber, *PVC, *Acetal, *MuMetal, *BeCu, *PCB;
+	G4Material *SiliconeRubber, *PVC, *Acetal, *MuMetal, *BeCu, *PCB, *Plexiglass;
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
 	G4VisAttributes *LGreen, *Brown;
