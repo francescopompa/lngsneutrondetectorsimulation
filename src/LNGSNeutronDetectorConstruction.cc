@@ -19,6 +19,7 @@ Change Log
     Oct-18-2022 - 9302B PMT main body added.    
     Oct-19-2022 - 9302B PMT end cap added.
     Oct-24-2022 - Optical pad thickness changed for the epoxy-based glue
+    Aug-3-2023  - Gamma disk source placed
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -49,6 +50,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     checkOverlap=false; // By default, don't check the overlaps	
     assemblePMTArray=true;
     shieldingOn=false;
+    gammaSourceOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -254,6 +256,43 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
                    shielding->GetMainLogicalVolume(), "Shielding", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
+
+    if(gammaSourceOn){
+
+        G4Tubs* gammaDiskSource_solid = new G4Tubs("gammaDiskSource_solid",
+        0 * mm,
+        25.*mm / 2.,
+        3.*mm / 2,
+        0. * deg, 360. * deg);	    
+
+        gammaSourceLogicalVolume = new G4LogicalVolume(gammaDiskSource_solid,
+        ptrMaterials->GetMaterial("Plexiglass"),
+        "GammaDiskSourceLogical");
+
+        // Define a cubical center
+        G4Tubs* sourceCenter_solid = new G4Tubs("sourceCenter_solid",
+        0.*mm,
+        1*mm/2.,
+        1*mm/2.,
+	0. * deg, 360. * deg);
+
+	gammaSourceCenterLogicalVolume = new G4LogicalVolume(sourceCenter_solid,
+        ptrMaterials->GetMaterial("Plexiglass"),
+        "GammaDiskSourceCenterLogical");
+
+	new G4PVPlacement(0, G4ThreeVector(0, 0, 0), gammaSourceCenterLogicalVolume,
+			"GammaSourceCenter", gammaSourceLogicalVolume, false, 0, true);
+
+        gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+3.*mm)/2.;
+
+        // Define second rotation for the PMTs
+        G4RotationMatrix *rotGammaSource = new G4RotationMatrix();
+        rotGammaSource->rotateX(90. * deg);
+
+	new G4PVPlacement(rotGammaSource, G4ThreeVector(gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ),
+                   gammaSourceLogicalVolume, "GammaDiskSource", labWorld_log,
+                   false, 0, true); // Turn off the on-the-fly overlap check
+    }
 
     if (checkOverlap) ThoroughOverlapCheck(); // Perform thorough overlap checks here
     return labWorld_phys;
@@ -472,4 +511,24 @@ void LNGSNeutronDetectorConstruction::SetOpticalPadAbsLength(G4double val)
 void LNGSNeutronDetectorConstruction::ResetPVTScintillationYield(G4double val)
 {
     ptrMaterials->RescalePVTScintillationYield(val);
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetGammaSourcePositionX()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Set the x-position of the gamma source
+void LNGSNeutronDetectorConstruction::SetGammaSourcePositionX(G4double val)
+{
+    gammaSourcePositionX = val;
+    G4cout << "LNGSNeutronDetectorConstruction::Gamma source disk x-offset is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetGammaSource()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Deciding whether the gamma source is on/off
+void LNGSNeutronDetectorConstruction::SetGammaSource(G4bool val)
+{
+    gammaSourceOn = val;
+    G4cout << "LNGSNeutronDetectorConstruction::Gamma source option is set to " << val << G4endl;
 }

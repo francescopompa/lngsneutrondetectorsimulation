@@ -36,3 +36,8 @@ shieldingMaterial = "Lead";
 
 //Optical pad
 opticalPadThickness = 0.125*mm;
+
+//Gamma disk source
+gammaSourcePositionX = 0.*mm;
+gammaSourcePositionY = 0.*mm;
+gammaSourcePositionZ = 0.*mm;

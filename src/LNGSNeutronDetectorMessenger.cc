@@ -16,6 +16,7 @@ Change log
                  Few shielding commands are added
     May-5-2022 - Optical pad commands added
     Aug-2-2023 - Scintillation yield rescaling and  command    
+    Aug-3-2023 - Gamma source commands implemented    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -135,6 +136,13 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorRescalePVTScintYieldCmd->SetGuidance("Rescaling the yield of the scintillator");
     detectorRescalePVTScintYieldCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    detectorGammaSourceOnCmd = new G4UIcmdWithABool("/LNGS/detector/gammaSourceOn", this);
+    detectorGammaSourceOnCmd->SetGuidance("Placing a gamma source disk on top of module(s)");
+    detectorGammaSourceOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);    
+    
+    detectorGammaSourceOffsetXCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setGammaSourceOffsetX", this);
+    detectorGammaSourceOffsetXCmd->SetGuidance("Setting the x-offset of the gamma source");
+    detectorGammaSourceOffsetXCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -168,6 +176,8 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorOpticalPadRefIndexCmd;
     delete detectorOpticalPadAbsLengthCmd;
     delete detectorRescalePVTScintYieldCmd;
+    delete detectorGammaSourceOnCmd;
+    delete detectorGammaSourceOffsetXCmd; 
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -245,4 +255,10 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorRescalePVTScintYieldCmd)
         detectorConstruction->ResetPVTScintillationYield(detectorRescalePVTScintYieldCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorGammaSourceOnCmd)
+        detectorConstruction->SetGammaSource(detectorGammaSourceOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorGammaSourceOffsetXCmd)
+        detectorConstruction->SetGammaSourcePositionX(detectorGammaSourceOffsetXCmd->GetNewDoubleValue(newValue));
 }

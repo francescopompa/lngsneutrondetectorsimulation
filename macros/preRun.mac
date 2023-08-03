@@ -32,6 +32,10 @@
 #/LNGS/detector/setOpticalPadRefIndex 1.57
 #/LNGS/detector/setOpticalPadAbsLength 1.65 cm
 
+### Gamma Source Commands
+#/LNGS/detector/gammaSourceOn true
+#/LNGS/detector/setGammaSourceOffsetX 0. mm
+
 ### Set the random seed for this run
 #/LNGS/run/setRandomSeed 819536
 
