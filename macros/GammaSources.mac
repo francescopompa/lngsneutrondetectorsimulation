@@ -1,4 +1,4 @@
-# This is dummy geantino emission
+# This is an initial macro for gamma disk sources
 #
 # Set some default verbose
 #/control/verbose 2
@@ -21,11 +21,14 @@
 /gps/particle ion
 /gps/ion 11 22 0 0 #Na-22
 #/gps/ion 55 137 0 0 #Cs-137
-#/gps/ion 95 241 0 0
-#/grdm/nucleusLimits 241 241 95 95 #Use only for Am-241
+#/gps/ion 95 241 0 0 # Am-241
+#/grdm/nucleusLimits 241 241 95 95 #Comment it out only for Am-241
 /gps/energy 0. eV
 /gps/pos/type Volume
 /gps/pos/shape Sphere
+### IMPORTANT!!!
+# The x-coordinate of the center should be set to the source offset provided in the pre-run macro
+# Otherwise, there won't be confinement of the desired decay within the source disk center
 /gps/pos/centre 0 26.7 0 mm
 /gps/pos/radius 2. mm
 /gps/pos/confine GammaSourceCenter
