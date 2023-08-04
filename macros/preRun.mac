@@ -32,6 +32,16 @@
 #/LNGS/detector/setOpticalPadRefIndex 1.57
 #/LNGS/detector/setOpticalPadAbsLength 1.65 cm
 
+### Gamma Source Commands
+### At the moment, we shall have a single module for the calibration mode
+### The source lies on the top side of the scintillator (no placement on the end cap right now)
+### It can be moved along the x-axis by adjusting the x-offset command below
+### The PMT face is at x=+125mm and the far end of the scintillator bar is at x=-125 mm
+### The offset should be set by keeping these boundary conditions in mind
+### The source is a disk with a diameter of 25 mm, so one needs to make sure there is no overlap with the PMT
+#/LNGS/detector/gammaSourceOn true
+#/LNGS/detector/setGammaSourceOffsetX 0. mm
+
 ### Set the random seed for this run
 #/LNGS/run/setRandomSeed 819536
 
@@ -66,6 +76,7 @@
 #/LNGS/detector/setScintAbsLength 380 cm
 /LNGS/detector/setESRReflectivity 0.95
 #/LNGS/detector/setESRSigmaAlpha 0.0
+#/LNGS/detector/rescalePVTScintYield 1.
 
 ### Turn on/off scintillation yield by particle
 /process/optical/scintillation/setByParticleType true
