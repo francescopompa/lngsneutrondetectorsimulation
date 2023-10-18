@@ -29,6 +29,9 @@ class LNGSNeutronDetectorEventDataStructure
 	vector<string> *hitProcessName;
         vector<string> *hitCreatorProcessName;
 	vector<string> *hitVolumeName;
+	vector<float> *hitPositionX_mm;
+        vector<float> *hitPositionY_mm;
+        vector<float> *hitPositionZ_mm;
         vector<float> *hitTime_ns;
         vector<float> *hitEnergyDeposit_keV;
         vector<float> *hitEnergyKinetic_keV;

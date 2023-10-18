@@ -27,6 +27,7 @@ LNGSNeutronDetectorScintillatorModuleHit::LNGSNeutronDetectorScintillatorModuleH
     moduleNumber=pLNGSNeutronDetectorScintillatorModuleHit.moduleNumber;
     superModuleNumber=pLNGSNeutronDetectorScintillatorModuleHit.superModuleNumber;
     creatorProcessName=pLNGSNeutronDetectorScintillatorModuleHit.creatorProcessName;
+    position3D=pLNGSNeutronDetectorScintillatorModuleHit.position3D;
     energyKinetic=pLNGSNeutronDetectorScintillatorModuleHit.energyKinetic;
     energyDeposit=pLNGSNeutronDetectorScintillatorModuleHit.energyDeposit;
     time=pLNGSNeutronDetectorScintillatorModuleHit.time;
@@ -43,6 +44,7 @@ const LNGSNeutronDetectorScintillatorModuleHit & LNGSNeutronDetectorScintillator
     moduleNumber=pLNGSNeutronDetectorScintillatorModuleHit.moduleNumber;
     superModuleNumber=pLNGSNeutronDetectorScintillatorModuleHit.superModuleNumber;
     creatorProcessName=pLNGSNeutronDetectorScintillatorModuleHit.creatorProcessName;
+    position3D=pLNGSNeutronDetectorScintillatorModuleHit.position3D;
     energyKinetic=pLNGSNeutronDetectorScintillatorModuleHit.energyKinetic;
     energyDeposit=pLNGSNeutronDetectorScintillatorModuleHit.energyDeposit;
     time=pLNGSNeutronDetectorScintillatorModuleHit.time;

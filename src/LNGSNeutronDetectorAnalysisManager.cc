@@ -14,6 +14,7 @@ Change Log
     Mar-14-2022 - Wavelength and quantum efficiency info added to the PMT hit
     Apr-8-2022 - Process name for scintillator and parent ID for PMT added
     Apr-21-2022 - The shielding hit branches added, volume name omitted
+    Oct-18-2023 - Scintillatot hit position info added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -127,6 +128,9 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepCreatorProcessName", "vector<string>",  &eventDataStructure->hitCreatorProcessName);
     outputEventTree->Branch("stepVolumeName", "vector<string>",  &eventDataStructure->hitVolumeName);
     outputEventTree->Branch("stepTime_ns", "vector<float>",  &eventDataStructure->hitTime_ns);
+    outputEventTree->Branch("stepPositionX_mm", "vector<float>",  &eventDataStructure->hitPositionX_mm);
+    outputEventTree->Branch("stepPositionY_mm", "vector<float>",  &eventDataStructure->hitPositionY_mm);
+    outputEventTree->Branch("stepPositionZ_mm", "vector<float>",  &eventDataStructure->hitPositionZ_mm);
     outputEventTree->Branch("stepEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitEnergyDeposit_keV);
     outputEventTree->Branch("stepEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitEnergyKinetic_keV);
     outputEventTree->Branch("stepModuleNumber", "vector<int>", &eventDataStructure->hitModuleNumber);
@@ -260,6 +264,9 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             eventDataStructure->hitProcessName->push_back(pHit->GetProcessName());
             eventDataStructure->hitCreatorProcessName->push_back(pHit->GetCreatorProcessName());
             eventDataStructure->hitVolumeName->push_back(pHit->GetVolumeName());
+            eventDataStructure->hitPositionX_mm->push_back(pHit->GetPosition().x()/mm);
+            eventDataStructure->hitPositionY_mm->push_back(pHit->GetPosition().y()/mm);
+            eventDataStructure->hitPositionZ_mm->push_back(pHit->GetPosition().z()/mm);
             eventDataStructure->hitEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
             eventDataStructure->hitEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
             eventDataStructure->hitTime_ns->push_back(pHit->GetTime()/ns);

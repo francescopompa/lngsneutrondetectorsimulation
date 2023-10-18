@@ -26,7 +26,8 @@ class LNGSNeutronDetectorScintillatorModuleHit: public G4VHit
         void SetProcessName(const G4String iProcessName) { processName = new G4String(iProcessName); }
         void SetCreatorProcessName(const G4String iCreatorProcessName) { creatorProcessName = new G4String(iCreatorProcessName); }
         void SetVolumeName(const G4String iVolumeName) { volumeName = new G4String(iVolumeName); }
-        void SetEnergyKinetic(G4double iEnergyKinetic) {energyKinetic = iEnergyKinetic;}
+        void SetPosition(G4ThreeVector iPosition) { position3D = iPosition; };
+	void SetEnergyKinetic(G4double iEnergyKinetic) {energyKinetic = iEnergyKinetic;}
         void SetEnergyDeposit(G4double iEnergyDeposit) {energyDeposit = iEnergyDeposit;}
         void SetTime(G4double iTime) {time = iTime;}
         void SetModuleNumber(G4double iModuleNumber) {moduleNumber = iModuleNumber;}
@@ -38,6 +39,7 @@ class LNGSNeutronDetectorScintillatorModuleHit: public G4VHit
         const G4String &GetProcessName() {return *processName;}
         const G4String &GetCreatorProcessName() {return *creatorProcessName;}
         const G4String &GetVolumeName() {return *volumeName;}
+	G4ThreeVector GetPosition() { return position3D; };
 	G4double GetEnergyKinetic() {return energyKinetic;}
 	G4double GetEnergyDeposit() {return energyDeposit;}
 	G4double GetTime() {return time;}
@@ -51,6 +53,7 @@ class LNGSNeutronDetectorScintillatorModuleHit: public G4VHit
         G4String* processName;
         G4String* creatorProcessName;
         G4String* volumeName;
+	G4ThreeVector position3D;
         G4double energyKinetic;
 	G4double energyDeposit;
 	G4double time;

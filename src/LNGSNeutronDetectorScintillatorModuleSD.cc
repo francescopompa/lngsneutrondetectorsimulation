@@ -76,7 +76,9 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
 	// If the volume is GdFoil, get the copy number of "parent" plastic scintillator volume.
 	pHit->SetModuleNumber(theTouchable->GetVolume(1)->GetCopyNo());    
         pHit->SetSuperModuleNumber(theTouchable->GetVolume(2)->GetCopyNo());
-    }    	    
+    }
+    //Put position info
+    pHit->SetPosition(pStep->GetPostStepPoint()->GetPosition());    
     //Put energy information therein
     pHit->SetEnergyDeposit(dEnergyDeposited);
     pHit->SetEnergyKinetic(pStep->GetPreStepPoint()->GetKineticEnergy()); // Kinetic energy prior to the energy deposition
