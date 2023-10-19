@@ -58,6 +58,7 @@ LNGSNeutronDetectorAnalysisManager::LNGSNeutronDetectorAnalysisManager()
     outputFileName="output";
     outputFileDir=".";
     saveNonZeroEnergyDepositsOnly=true;
+    savePositionInScintillator=false;
     iScintillatorModuleHitsCollectionID = -1;
     iPmtHitsCollectionID = -1;
     iShieldingHitsCollectionID = -1;
@@ -264,10 +265,12 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             eventDataStructure->hitProcessName->push_back(pHit->GetProcessName());
             eventDataStructure->hitCreatorProcessName->push_back(pHit->GetCreatorProcessName());
             eventDataStructure->hitVolumeName->push_back(pHit->GetVolumeName());
-            eventDataStructure->hitPositionX_mm->push_back(pHit->GetPosition().x()/mm);
-            eventDataStructure->hitPositionY_mm->push_back(pHit->GetPosition().y()/mm);
-            eventDataStructure->hitPositionZ_mm->push_back(pHit->GetPosition().z()/mm);
-            eventDataStructure->hitEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
+	    if (savePositionInScintillator){
+            	eventDataStructure->hitPositionX_mm->push_back(pHit->GetPosition().x()/mm);
+            	eventDataStructure->hitPositionY_mm->push_back(pHit->GetPosition().y()/mm);
+            	eventDataStructure->hitPositionZ_mm->push_back(pHit->GetPosition().z()/mm);
+            }
+	    eventDataStructure->hitEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
             eventDataStructure->hitEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
             eventDataStructure->hitTime_ns->push_back(pHit->GetTime()/ns);
 	    eventDataStructure->hitModuleNumber->push_back(pHit->GetModuleNumber());

@@ -45,6 +45,10 @@ LNGSNeutronDetectorAnalysisMessenger::LNGSNeutronDetectorAnalysisMessenger(LNGSN
     analysisSaveNonZeroEnergyStepsOnlyCmd->SetGuidance("Only save the steps with non-zero energy deposit in the output");
     analysisSaveNonZeroEnergyStepsOnlyCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    analysisSavePositionInScintillatorCmd = new G4UIcmdWithABool("/LNGS/analysis/saveTrackPositionInScintillator", this);
+    analysisSavePositionInScintillatorCmd->SetGuidance("Save the position of the tracks in the scintillator");
+    analysisSavePositionInScintillatorCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -58,6 +62,7 @@ LNGSNeutronDetectorAnalysisMessenger::~LNGSNeutronDetectorAnalysisMessenger()
     delete analysisOutputDirCmd;
     delete analysisOutputFileCmd;    
     delete analysisSaveNonZeroEnergyStepsOnlyCmd;
+    delete analysisSavePositionInScintillatorCmd;
 
 }
 
@@ -77,4 +82,6 @@ void LNGSNeutronDetectorAnalysisMessenger::SetNewValue(G4UIcommand* command, G4S
     if (command == analysisSaveNonZeroEnergyStepsOnlyCmd)
         analysisManager->SaveEnergyDepositsOnly(analysisSaveNonZeroEnergyStepsOnlyCmd->GetNewBoolValue(newValue));
 
+    if (command == analysisSavePositionInScintillatorCmd)
+        analysisManager->SavePositionInScintillator(analysisSavePositionInScintillatorCmd->GetNewBoolValue(newValue));
 }

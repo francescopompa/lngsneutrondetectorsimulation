@@ -61,6 +61,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         void SetNumberOfEvents (G4int nEvents) {numberOfEvents = nEvents;}	
         void SetSeedNumber (G4long runSeed) {seedNumber = runSeed;}
 	void SaveEnergyDepositsOnly(G4bool save){saveNonZeroEnergyDepositsOnly = save;}
+	void SavePositionInScintillator(G4bool save){savePositionInScintillator = save;}
 
     // The function below creates one coherent output file name	
     private:
@@ -96,6 +97,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         G4int numberOfEvents;
         G4long seedNumber;
 	G4bool saveNonZeroEnergyDepositsOnly;
+	G4bool savePositionInScintillator;
 
 	LNGSNeutronDetectorEventDataStructure *eventDataStructure;
 	LNGSNeutronDetectorAnalysisMessenger *pAnalysisMessenger;

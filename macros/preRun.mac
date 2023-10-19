@@ -57,6 +57,9 @@
 ### Save only the steps with non-zero energy deposits in the output
 /LNGS/analysis/energyDepositsOnly true
 
+### Turn off the track position recording by default
+/LNGS/analysis/saveTrackPositionInScintillator false
+
 ### Turn on Dicebox model for Gd and/or choose Photon Evaporation
 /LNGS/physics/setDiceboxGd true
 /LNGS/physics/setPhotonEvaporation true
