@@ -258,18 +258,25 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    false, 0, true); // Turn off the on-the-fly overlap check
 
     if(gammaSourceOn){
-
+/*
+        // This snippet is for the circular Na22 disk source
         G4Tubs* gammaDiskSource_solid = new G4Tubs("gammaDiskSource_solid",
         0 * mm,
         25.*mm / 2.,
         3.*mm / 2,
         0. * deg, 360. * deg);	    
-
+*/
+	// Cs137 alike source is mainly a plexiglass box    
+        G4Box* gammaDiskSource_solid = new G4Box("gammaDiskSource_solid",
+	1.*cm/2,
+	1.5*mm/2,
+	2.2 *cm/2);
+	    
         gammaSourceLogicalVolume = new G4LogicalVolume(gammaDiskSource_solid,
         ptrMaterials->GetMaterial("Plexiglass"),
         "GammaDiskSourceLogical");
 
-        // Define a cubical center
+        // Define a cylindrical active center
         G4Tubs* sourceCenter_solid = new G4Tubs("sourceCenter_solid",
         0.*mm,
         1*mm/2.,
@@ -283,13 +290,16 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	new G4PVPlacement(0, G4ThreeVector(0, 0, 0), gammaSourceCenterLogicalVolume,
 			"GammaSourceCenter", gammaSourceLogicalVolume, false, 0, true);
 
-        gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+3.*mm)/2.;
-
+//        gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+3.*mm)/2.; // Na22
+        gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+1.5*mm)/2.; // Cs137
+/*	
+        // This part is needed for the circular Na22 source
         // Define second rotation for the PMTs
         G4RotationMatrix *rotGammaSource = new G4RotationMatrix();
         rotGammaSource->rotateX(90. * deg);
-
-	new G4PVPlacement(rotGammaSource, G4ThreeVector(gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ),
+*/
+//	new G4PVPlacement(rotGammaSource, G4ThreeVector(gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ), // Na22
+	new G4PVPlacement(0, G4ThreeVector(gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ), // Cs137
                    gammaSourceLogicalVolume, "GammaDiskSource", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
     }
