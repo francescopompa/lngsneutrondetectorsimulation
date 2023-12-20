@@ -13,7 +13,8 @@ Change log
     Mar-8-2022  - Optical surface model switched from glisur to unified
                   Reflector surface's sigma alpha is now a new input argument
 		  in the constructor
-    Mar-9-2022  - Aluminized Mylar replaced by ESR		  
+    Mar-9-2022  - Aluminized Mylar replaced by ESR
+    Dec-19-2023 - Add the aluminum foil layer on top of the scintillator bar    
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -59,10 +60,11 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
     LNGSNeutronDetectorMaterials::GetInstance();
 
     // Set the dimensions here
-    superModuleLengthX = scintX+thicknessReflector;
-    G4double moduleLengthY = scintY+2.*(thicknessReflector+thicknessGd);
+    G4double thicknessAlu = 1.335*mm; // overall y-z bar thickness shall be about 53 mm
+    superModuleLengthX = scintX+thicknessReflector+thicknessAlu;
+    G4double moduleLengthY = scintY+2.*(thicknessReflector+thicknessGd+thicknessAlu);
     superModuleLengthY = nModuleY * moduleLengthY;
-    G4double moduleLengthZ = scintZ+2.*(thicknessReflector+thicknessGd);
+    G4double moduleLengthZ = scintZ+2.*(thicknessReflector+thicknessGd+thicknessAlu);
     superModuleLengthZ = nModuleZ * moduleLengthZ;
     // Add a tiny air gap between plastic scintillator and the reflector
     G4double airGapThickness = 0.001*mm;
@@ -85,13 +87,31 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
 
     plasticLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Blue"));
 
-    // Gd foil, the outermost layer
+    // Aluminum foil, the new outermost layer
+    G4Box *alu_cutOut = new G4Box("alu_cutOut",
+        superModuleLengthX/2, moduleLengthY/2.-thicknessAlu, moduleLengthZ/2.-thicknessAlu);
 
-    G4Box *gd_cutOut = new G4Box("gd_cutOut",
-        superModuleLengthX/2, moduleLengthY/2.-thicknessGd, moduleLengthZ/2.-thicknessGd);
+    G4SubtractionSolid *alu_box = new G4SubtractionSolid("alu_box",
+        scint_box, alu_cutOut, 0, G4ThreeVector(thicknessAlu,0.,0.));
+
+    aluLogicalVolume = new G4LogicalVolume(alu_box, ptrMaterials->GetMaterial("Aluminum"),
+         "AluFoilLogical");
+
+    aluLogicalVolume->SetVisAttributes(G4VisAttributes::GetInvisible());
+
+    aluPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.),
+         aluLogicalVolume, "AluminumLayer", plasticLogicalVolume, false, 0, true);
+
+    // Gd foil, under the aluminum layer
+
+    G4Box *gd_cutOut1 = new G4Box("gd_cutOut1",
+        (superModuleLengthX-thicknessAlu)/2, moduleLengthY/2.-thicknessAlu, moduleLengthZ/2.-thicknessAlu);
+    
+    G4Box *gd_cutOut2 = new G4Box("gd_cutOut2",
+        (superModuleLengthX-thicknessAlu)/2, moduleLengthY/2.-thicknessGd-thicknessAlu, moduleLengthZ/2.-thicknessGd-thicknessAlu);
 
     G4SubtractionSolid *gd_box = new G4SubtractionSolid("gd_box",
-        scint_box, gd_cutOut, 0, G4ThreeVector(0.,0.,0.));
+        gd_cutOut1, gd_cutOut2, 0, G4ThreeVector(0.,0.,0.));
 
     gdLogicalVolume = new G4LogicalVolume(gd_box, ptrMaterials->GetMaterial("Gadolinium"),
          "GdFoilLogical");
@@ -100,23 +120,23 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
 
     // Set overlap check to false, a thorough check will be performed
     // in the main detector construction.
-    gdPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.),
+    gdPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(thicknessAlu/2., 0., 0.),
          gdLogicalVolume, "GadoliniumLayer", plasticLogicalVolume, false, 0, true);
 
     // Now add the optical reflector layer
 
     G4Box *reflector_cutOut = new G4Box("reflector_cutOut",
-        superModuleLengthX/2, scintY/2., scintZ/2.);
+        (superModuleLengthX-thicknessAlu)/2, scintY/2., scintZ/2.);
 
     G4SubtractionSolid *reflector_box = new G4SubtractionSolid("reflector_box",
-        gd_cutOut, reflector_cutOut, 0, G4ThreeVector(thicknessReflector, 0.,0.));
+        gd_cutOut2, reflector_cutOut, 0, G4ThreeVector(thicknessReflector, 0.,0.));
 
     reflectorLogicalVolume = new G4LogicalVolume(reflector_box, ptrMaterials->GetMaterial("ESR"),
         "ReflectorLogical");
 
     reflectorLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
-    reflectorPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
+    reflectorPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(thicknessAlu/2., 0, 0),
         reflectorLogicalVolume, "ReflectorLayer", plasticLogicalVolume, false, 0, true);
 
     // Make the reflector optically sensitive
@@ -142,7 +162,7 @@ LNGSNeutronDetectorScintillatorSuperModule::LNGSNeutronDetectorScintillatorSuper
 
     airGapLogicalVolume->SetVisAttributes(G4VisAttributes::GetInvisible());
 
-    airGapPhysicalVolume = new G4PVPlacement(0, G4ThreeVector(thicknessReflector/2., 0, 0),
+    airGapPhysicalVolume = new G4PVPlacement(0, G4ThreeVector((superModuleLengthX-scintX)/2., 0, 0),
         airGapLogicalVolume, "AirGap", plasticLogicalVolume, false, 0, true);
 
     // I got errors when I was trying to implement G4PVReplica method

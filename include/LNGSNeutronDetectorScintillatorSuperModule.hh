@@ -28,10 +28,12 @@ private:
 
     G4LogicalVolume* plasticLogicalVolume;
     G4LogicalVolume* gdLogicalVolume;
+    G4LogicalVolume* aluLogicalVolume;
     G4LogicalVolume* reflectorLogicalVolume;
     G4LogicalVolume* airGapLogicalVolume;
 
     G4VPhysicalVolume* gdPhysicalVolume;
+    G4VPhysicalVolume* aluPhysicalVolume;
     G4VPhysicalVolume* reflectorPhysicalVolume;
     G4VPhysicalVolume* airGapPhysicalVolume;
 
