@@ -16,7 +16,8 @@ Change log
                  Few shielding commands are added
     May-5-2022 - Optical pad commands added
     Aug-2-2023 - Scintillation yield rescaling and  command    
-    Aug-3-2023 - Gamma source commands implemented    
+    Aug-3-2023 - Gamma source commands implemented
+    Feb-13-2024 - Electron Birks' constant command added    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -143,6 +144,11 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorGammaSourceOffsetXCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setGammaSourceOffsetX", this);
     detectorGammaSourceOffsetXCmd->SetGuidance("Setting the x-offset of the gamma source");
     detectorGammaSourceOffsetXCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorScintElectronBirksCmd = new G4UIcmdWithADouble("/LNGS/detector/setScintillatorElectronBirksConstant", this);
+    detectorScintElectronBirksCmd->SetGuidance("Setting the electron Birks' constant for electron radiation");
+    detectorScintElectronBirksCmd->AvailableForStates(G4State_PreInit, G4State_Idle);    
+
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -177,7 +183,8 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorOpticalPadAbsLengthCmd;
     delete detectorRescalePVTScintYieldCmd;
     delete detectorGammaSourceOnCmd;
-    delete detectorGammaSourceOffsetXCmd; 
+    delete detectorGammaSourceOffsetXCmd;
+    delete detectorScintElectronBirksCmd; 
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -261,4 +268,8 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorGammaSourceOffsetXCmd)
         detectorConstruction->SetGammaSourcePositionX(detectorGammaSourceOffsetXCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorScintElectronBirksCmd)
+        detectorConstruction->SetPVTElectronBirksConstant(detectorScintElectronBirksCmd->GetNewDoubleValue(newValue));
+
 }

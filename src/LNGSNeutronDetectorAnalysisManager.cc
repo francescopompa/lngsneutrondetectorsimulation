@@ -14,7 +14,8 @@ Change Log
     Mar-14-2022 - Wavelength and quantum efficiency info added to the PMT hit
     Apr-8-2022 - Process name for scintillator and parent ID for PMT added
     Apr-21-2022 - The shielding hit branches added, volume name omitted
-    Oct-18-2023 - Scintillatot hit position info added
+    Oct-18-2023 - Scintillator hit position info added
+    Feb-13-2024 - Birks-corrected energy branch added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -133,6 +134,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepPositionY_mm", "vector<float>",  &eventDataStructure->hitPositionY_mm);
     outputEventTree->Branch("stepPositionZ_mm", "vector<float>",  &eventDataStructure->hitPositionZ_mm);
     outputEventTree->Branch("stepEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitEnergyDeposit_keV);
+    outputEventTree->Branch("stepEnergyDepositBirksCorrected_keV", "vector<float>",  &eventDataStructure->hitEnergyDepositBirksCorrected_keV);
     outputEventTree->Branch("stepEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitEnergyKinetic_keV);
     outputEventTree->Branch("stepModuleNumber", "vector<int>", &eventDataStructure->hitModuleNumber);
     outputEventTree->Branch("stepSuperModuleNumber", "vector<int>", &eventDataStructure->hitSuperModuleNumber);
@@ -271,6 +273,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             	eventDataStructure->hitPositionZ_mm->push_back(pHit->GetPosition().z()/mm);
             }
 	    eventDataStructure->hitEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
+	    eventDataStructure->hitEnergyDepositBirksCorrected_keV->push_back(pHit->GetEnergyDepositBirksCorrected()/keV);
             eventDataStructure->hitEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
             eventDataStructure->hitTime_ns->push_back(pHit->GetTime()/ns);
 	    eventDataStructure->hitModuleNumber->push_back(pHit->GetModuleNumber());

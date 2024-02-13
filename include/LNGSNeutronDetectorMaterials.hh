@@ -30,6 +30,8 @@ class LNGSNeutronDetectorMaterials
 	void SetSiliconeRubberRIndex(G4double);
 	void SetSiliconeRubberAbsorptionLength(G4double);
 	void RescalePVTScintillationYield(G4double);
+        void SetPVTElectronBirksConstant(G4double);
+        G4double GetPVTElectronBirksConstant() {return kB_Electron;}
 	void PrintMaterials();
 
     private:
@@ -44,7 +46,8 @@ class LNGSNeutronDetectorMaterials
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
 	G4VisAttributes *LGreen, *Brown;
         G4MaterialPropertiesTable *esrMPT, *pvtMPT, *bialkaliMPT;
-        G4MaterialPropertiesTable *siliconeRubberMPT;	
+        G4MaterialPropertiesTable *siliconeRubberMPT;
+        G4double kB_Electron;	
 
 };
 #endif

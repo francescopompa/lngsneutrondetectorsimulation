@@ -17,6 +17,7 @@ Change Log
     Apr-8-2022 - Parent ID information added
     Apr-21-2022 - Shielding hit information added
     		  Volume name in the shielding hit removed, since it is redundant
+    Feb-13-2024 - Birks-corrected energy information added		  
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -40,6 +41,7 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitCreatorProcessName = new vector<string>;
     hitTime_ns = new vector<float>; 
     hitEnergyDeposit_keV = new vector<float>;
+    hitEnergyDepositBirksCorrected_keV = new vector<float>;
     hitEnergyKinetic_keV = new vector<float>;
     hitModuleNumber = new vector<int>;
     hitSuperModuleNumber = new vector<int>;
@@ -97,6 +99,7 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitTime_ns;
     delete hitEnergyDeposit_keV;
     delete hitEnergyKinetic_keV;
+    delete hitEnergyDepositBirksCorrected_keV;
     delete hitModuleNumber;
     delete hitSuperModuleNumber;
     delete hitTrackID;
@@ -149,6 +152,7 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitCreatorProcessName->clear();
     hitTime_ns->clear();
     hitEnergyDeposit_keV->clear();
+    hitEnergyDepositBirksCorrected_keV->clear();
     hitEnergyKinetic_keV->clear();
     hitModuleNumber->clear();
     hitSuperModuleNumber->clear();

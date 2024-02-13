@@ -23,6 +23,8 @@ class LNGSNeutronDetectorScintillatorModuleSD: public G4VSensitiveDetector
         void Initialize(G4HCofThisEvent *pHitsCollectionOfThisEvent);
         void EndOfEvent(G4HCofThisEvent *pHitsCollectionOfThisEvent);
 
+	G4double BirksCorrection(const G4Step* aStep);
+
     private:
         LNGSNeutronDetectorScintillatorModuleHitsCollection *pLNGSNeutronDetectorScintillatorModuleHitsCollection;
 //        std::map<int,G4String> pParticleName;

@@ -542,3 +542,12 @@ void LNGSNeutronDetectorConstruction::SetGammaSource(G4bool val)
     gammaSourceOn = val;
     G4cout << "LNGSNeutronDetectorConstruction::Gamma source option is set to " << val << G4endl;
 }
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetPVTElectronBirksConstant()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Setting the electron Birks' constant for the plastic scintillator
+void LNGSNeutronDetectorConstruction::SetPVTElectronBirksConstant(G4double val)
+{
+    ptrMaterials->SetPVTElectronBirksConstant(val);
+}

@@ -69,6 +69,8 @@ class LNGSNeutronDetectorMessenger: public G4UImessenger
 	G4UIcmdWithADouble *detectorRescalePVTScintYieldCmd;
 	G4UIcmdWithABool *detectorGammaSourceOnCmd;
 	G4UIcmdWithADoubleAndUnit *detectorGammaSourceOffsetXCmd;
+
+        G4UIcmdWithADouble *detectorScintElectronBirksCmd;
 };
 
 #endif

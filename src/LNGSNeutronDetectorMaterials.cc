@@ -25,7 +25,10 @@ Change Log
     Oct-28-2022 - EJ500 optical attenuation length set to 16.5 mm, ESR reflectivity
                   set to 0.98, PMT glass refractive index changed to 1.49 
     Aug-2-2023  - Function to rescale the PVT scintillation yield added and plexiglass
-                  material introduced    
+                  material introduced
+    Feb-13-2024 - Adjustable EJ-200 Birks' constant (for electron) feature added
+                  and the scintillation yield scaling is now particle type-independent,
+	          which will be changed in later versions	  
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -206,6 +209,9 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
                                       ionEnergyPoints)->SetSpline(true);
 
     PVT->SetMaterialPropertiesTable(pvtMPT);
+    // Birk constant stuff for gamma radiation
+    // from https://doi.org/10.1016/j.apradiso.2020.109086
+    PVT->GetIonisation()->SetBirksConstant(0.0156*cm/MeV);
 
     // For experimental studies, a Gd-doped PVT is defined here
     // The Gd concentration can be varied as one likes it (default 1.%).
@@ -576,6 +582,7 @@ void LNGSNeutronDetectorMaterials::SetSiliconeRubberAbsorptionLength(G4double ab
 
 void LNGSNeutronDetectorMaterials::RescalePVTScintillationYield(G4double pEF)
 {
+/*
     // Particle type-dependent scintillation yield rescaling
     int energyPoints = 26;
     G4double particleEnergy[] = { 0.001*MeV, 0.1*MeV, 0.13*MeV, 0.17*MeV, 0.2*MeV,
@@ -597,15 +604,23 @@ void LNGSNeutronDetectorMaterials::RescalePVTScintillationYield(G4double pEF)
     pvtMPT->AddProperty("ELECTRONSCINTILLATIONYIELD",
                                       particleEnergy, electronYield,
                                       energyPoints)->SetSpline(true);
-
+*/
     // Comment out the section below and get back here if necessary
-/*    
+    
     // Particle type-independent scintillation yield rescaling
   
     pvtMPT->RemoveConstProperty("SCINTILLATIONYIELD");
     pvtMPT->AddConstProperty("SCINTILLATIONYIELD", 10000.*pEF/MeV);
-*/
+
     G4cout <<"LNGSNeutronDetectorMaterials::Setting the PVT scintillation yield to " << 10000.*pEF << "/MeV" << G4endl;
+}
+
+void LNGSNeutronDetectorMaterials::SetPVTElectronBirksConstant(G4double kB){
+
+    kB_Electron = kB;
+    PVT->GetIonisation()->SetBirksConstant(kB*cm/MeV); // kB is conventionally in the units of cm/MeV
+
+    G4cout <<"LNGSNeutronDetectorMaterials::Setting the PVT electron Birks constant to " << kB << " cm/MeV" << G4endl;
 }
 
 void LNGSNeutronDetectorMaterials::PrintMaterials()

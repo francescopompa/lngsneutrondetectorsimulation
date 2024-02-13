@@ -6,12 +6,16 @@
 #include <G4ios.hh>
 #include <G4VPhysicalVolume.hh>
 #include <G4PVReplica.hh>
+#include <G4LossTableManager.hh>
+#include <G4SystemOfUnits.hh>
+#include <G4ParticleTypes.hh>
 
 #include <map>
 
 using std::map;
 
 #include "LNGSNeutronDetectorScintillatorModuleSD.hh"
+#include "LNGSNeutronDetectorMaterials.hh"
 
 LNGSNeutronDetectorScintillatorModuleSD::LNGSNeutronDetectorScintillatorModuleSD(G4String pName): G4VSensitiveDetector(pName)
 {
@@ -45,6 +49,7 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
    
     // Ignore optical photons for now, this step speeds up the optical sims by almost 30%
     if (strcmp(pTrack->GetDefinition()->GetParticleName(), "opticalphoton") == 0) return false;
+    G4double dEnergyDepositedBirksCorrected = BirksCorrection(pStep);
     
     LNGSNeutronDetectorScintillatorModuleHit* pHit = new LNGSNeutronDetectorScintillatorModuleHit();
 
@@ -81,6 +86,7 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
     pHit->SetPosition(pStep->GetPostStepPoint()->GetPosition());    
     //Put energy information therein
     pHit->SetEnergyDeposit(dEnergyDeposited);
+    pHit->SetEnergyDepositBirksCorrected(dEnergyDepositedBirksCorrected);
     pHit->SetEnergyKinetic(pStep->GetPreStepPoint()->GetKineticEnergy()); // Kinetic energy prior to the energy deposition
     //Set time
     pHit->SetTime(pTrack->GetGlobalTime());
@@ -90,6 +96,41 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
 
     pLNGSNeutronDetectorScintillatorModuleHitsCollection->insert(pHit);   	    
     return true;
+}
+
+G4double LNGSNeutronDetectorScintillatorModuleSD::BirksCorrection(const G4Step* pStep)
+{
+
+//    G4cout << "LNGSNeutronDetectorScintillatorModuleSD::BirksCorrection" << G4endl;
+    // This part was taken from LZ simulation code
+    G4double dE = pStep->GetTotalEnergyDeposit();
+//    G4cout << "True energy deposit = " << dE/MeV <<" MeV" << G4endl;
+//    G4cout << "True energy deposit = " << dE/keV <<" keV" << G4endl;
+//    G4cout << "True energy deposit  = " << dE <<" (no unit)" << G4endl;
+    if (!(dE > 0.)) return 0.;
+    G4double dx = pStep->GetStepLength();
+//    G4cout << "Step length = " << dx/cm <<" cm" << G4endl;
+//    G4cout << "Step length = " << dx/mm <<" mm" << G4endl;
+//    G4cout << "Step length = " << dx <<" (no unit)" << G4endl;
+    G4double dE_dx = dE / dx;
+    G4double dEvis = dE;
+    G4Track *pTrack = pStep->GetTrack();
+    G4String particle = pTrack->GetDefinition()->GetParticleName();
+    if (!(particle=="gamma" || particle=="e-" || particle=="e+" || particle=="proton" || particle=="anti_proton")) return 0.;
+    if (particle=="gamma"){
+        G4LossTableManager* manager = G4LossTableManager::Instance();
+        dE_dx = dE / manager->GetRange(G4Electron::Electron(), dE, pTrack->GetMaterialCutsCouple());
+//      G4cout << "This is a x-ray" << G4endl;
+    }
+//    G4cout << "dE/dx = " << (dE/MeV)/(dx/cm) <<" MeV/cm" << G4endl;
+//    G4cout << "dE/dx = " << (dE/dx) <<" (no unit)" << G4endl;
+    LNGSNeutronDetectorMaterials *ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
+    G4double birkElectron = (ptrMaterials->GetPVTElectronBirksConstant())*cm/MeV;
+//    G4cout << "Birks constant = " << birkElectron/(cm/MeV) <<" cm/MeV" << G4endl;
+//    G4cout << "Birks constant*dE_dx = " << birkElectron*dE_dx << " no unit" << G4endl;
+    dEvis = dE/(1.+birkElectron*dE_dx);
+//    G4cout <<"dEvis = " << dEvis/MeV << " MeV" << G4endl;
+    return dEvis;
 }
 
 void LNGSNeutronDetectorScintillatorModuleSD::EndOfEvent(G4HCofThisEvent *)

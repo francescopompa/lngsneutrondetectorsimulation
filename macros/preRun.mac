@@ -74,12 +74,21 @@
 ### Sigma Alpha value is in radians. A few candidates for its values are:
 ### 0.0052 rad (0.3 deg) and 0.0227 rad (1.3 deg) for polished surface
 ### 0.087 rad (5 deg) and 0.21 rad (12 deg) for ground surfaces
+### Set the reflectivity to 98.5% from now on, as quoted by the manufacturer 
 #/LNGS/detector/setScintAbsLength 380 cm
-/LNGS/detector/setESRReflectivity 0.95
+/LNGS/detector/setESRReflectivity 0.985
 #/LNGS/detector/setESRSigmaAlpha 0.0
 #/LNGS/detector/rescalePVTScintYield 1.
 
+#### PVT electron Birks constant in the units of cm/MeV
+#### Currently one Birks' constant is applied on all particle types
+#### Soon a custom scintillation class will be developed in order to implement
+#### particle type-dependent Birks' constant 
+#/LNGS/detector/setScintillatorElectronBirksConstant 0.01
+
 ### Turn on/off scintillation yield by particle
+### If this instance is true, the Birks' constant will be ignored
+### Set this false in order to put the Birks' law into effect
 /process/optical/scintillation/setByParticleType true
 
 ### Turn on the thermal neutron physics below 4*eV

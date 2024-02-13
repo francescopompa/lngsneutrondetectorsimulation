@@ -29,6 +29,7 @@ class LNGSNeutronDetectorScintillatorModuleHit: public G4VHit
         void SetPosition(G4ThreeVector iPosition) { position3D = iPosition; };
 	void SetEnergyKinetic(G4double iEnergyKinetic) {energyKinetic = iEnergyKinetic;}
         void SetEnergyDeposit(G4double iEnergyDeposit) {energyDeposit = iEnergyDeposit;}
+	void SetEnergyDepositBirksCorrected(G4double iEnergyDepositBirksCorrected) {energyDepositBirksCorrected = iEnergyDepositBirksCorrected;}
         void SetTime(G4double iTime) {time = iTime;}
         void SetModuleNumber(G4double iModuleNumber) {moduleNumber = iModuleNumber;}
         void SetSuperModuleNumber(G4double iSuperModuleNumber) {superModuleNumber = iSuperModuleNumber;}
@@ -42,6 +43,7 @@ class LNGSNeutronDetectorScintillatorModuleHit: public G4VHit
 	G4ThreeVector GetPosition() { return position3D; };
 	G4double GetEnergyKinetic() {return energyKinetic;}
 	G4double GetEnergyDeposit() {return energyDeposit;}
+	G4double GetEnergyDepositBirksCorrected() {return energyDepositBirksCorrected;}
 	G4double GetTime() {return time;}
 	G4int GetModuleNumber() {return moduleNumber;}
 	G4int GetSuperModuleNumber() {return superModuleNumber;}
@@ -56,6 +58,7 @@ class LNGSNeutronDetectorScintillatorModuleHit: public G4VHit
 	G4ThreeVector position3D;
         G4double energyKinetic;
 	G4double energyDeposit;
+	G4double energyDepositBirksCorrected;
 	G4double time;
 	G4int moduleNumber;
 	G4int superModuleNumber;

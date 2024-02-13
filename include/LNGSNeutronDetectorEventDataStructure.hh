@@ -34,6 +34,7 @@ class LNGSNeutronDetectorEventDataStructure
         vector<float> *hitPositionZ_mm;
         vector<float> *hitTime_ns;
         vector<float> *hitEnergyDeposit_keV;
+	vector<float> *hitEnergyDepositBirksCorrected_keV;
         vector<float> *hitEnergyKinetic_keV;
 	vector<int> *hitModuleNumber;
 	vector<int> *hitSuperModuleNumber;
