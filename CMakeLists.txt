@@ -97,6 +97,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/geantino_run.mac
   macros/geantino_run_volume.mac
   macros/preRun.mac
+  macros/preRunBatch.mac
   macros/neutron_run_volume.mac
   macros/Cf252_neutron_run.mac
   macros/Cf252_neutron_shooting_straight.mac
@@ -104,6 +105,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/optPhoton_run_volume.mac
   macros/optPhoton_run.mac
   macros/GammaSources.mac
+  macros/GammaSourcesBatch.mac
   macros/thermalNeutron_run_GdFoil.mac
   macros/spectra/Cf252_NeutronISOSpectrum.dat
   macros/spectra/Cf252_NeutronISOSpectrum2.dat
@@ -113,6 +115,11 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/spectra/LNGSRockGammaSpectrumMeV.dat
   macros/spectra/LNGSRockGammaSpectrumKeV2.dat
   macros/spectra/LNGSRockGammaSpectrumMeV2.dat
+  jobSubmission/slurmJob.sh
+  jobSubmission/slurmJobBatch.sh
+  jobSubmission/haddROOT.sh
+  jobSubmission/wrapper.sh
+  jobSubmission/mainWrapper.sh
   )
 
 foreach(_script ${LNGSNEUTRONDETECTOR_SCRIPTS})
