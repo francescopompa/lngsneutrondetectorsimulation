@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <globals.hh>
 
 using std::string;
 using std::vector;
@@ -74,6 +75,13 @@ class LNGSNeutronDetectorEventDataStructure
 	vector<float> *primaryDirectionX;
 	vector<float> *primaryDirectionY;
 	vector<float> *primaryDirectionZ;
+
+        // LCE map hits
+	int numberOfLCEHits;
+	vector<int> *hitLCESuperModuleNumber;
+	vector<int> *hitLCEParentID;
+//	vector<float> *hitLCEWavelength_nm; // This array breaks everything and causes seg fault. Get back to this later if you will.
+	vector<int> *hitLCEPhe;
 
 };
 #endif

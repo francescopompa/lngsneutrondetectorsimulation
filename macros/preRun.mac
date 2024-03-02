@@ -100,3 +100,6 @@
 ### The command must be commented out to turn off the thermal scattering data.
 ### The thermal neutron scattering model is off by default.
 /LNGS/physics/useThermalNeutronScatteringData
+
+### Commend to use light collection efficiency map
+#/LNGS/stacking/setUseLCEMap false
