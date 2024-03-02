@@ -16,6 +16,7 @@ Change Log
     Apr-21-2022 - The shielding hit branches added, volume name omitted
     Oct-18-2023 - Scintillator hit position info added
     Feb-13-2024 - Birks-corrected energy branch added
+    Feb-24-2024 - LCE map hit branches added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -174,6 +175,13 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("primaryDirectionX", "vector<float>", eventDataStructure->primaryDirectionX);
     outputEventTree->Branch("primaryDirectionY", "vector<float>", eventDataStructure->primaryDirectionY);
     outputEventTree->Branch("primaryDirectionZ", "vector<float>", eventDataStructure->primaryDirectionZ);
+
+    // LCE map hits
+    outputEventTree->Branch("numberOfLCEHits", &eventDataStructure->numberOfLCEHits, "numberOfLCEHits/I");
+    outputEventTree->Branch("LCEHitSuperModuleNumber", "vector<int>", &eventDataStructure->hitLCESuperModuleNumber);
+    outputEventTree->Branch("LCEHitParentID", "vector<int>", &eventDataStructure->hitLCEParentID);
+//    outputEventTree->Branch("LCEHitWavelength_nm", "vector<float>", &eventDataStructure->hitLCEWavelength_nm); // Ignore this array for now, it causes seg fault.
+    outputEventTree->Branch("LCEHitPhe", "vector<int>", &eventDataStructure->hitLCEPhe);
 
     outputFile->cd();
 
@@ -360,3 +368,18 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 void LNGSNeutronDetectorAnalysisManager::Step(const G4Step *)
 {
 }
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                        SaveLCEMapHit()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorAnalysisManager::SaveLCEMapHit(G4int superModule, G4int parentID, G4double wavelength, G4int pheNumber)
+{
+
+    eventDataStructure->hitLCESuperModuleNumber->push_back(superModule);	
+    eventDataStructure->hitLCEParentID->push_back(parentID);	
+//    eventDataStructure->hitLCEWavelength_nm->push_back(wavelength);	
+    eventDataStructure->hitLCEPhe->push_back(pheNumber);
+    eventDataStructure->numberOfLCEHits++;    
+
+}	
+

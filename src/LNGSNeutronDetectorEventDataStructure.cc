@@ -18,6 +18,7 @@ Change Log
     Apr-21-2022 - Shielding hit information added
     		  Volume name in the shielding hit removed, since it is redundant
     Feb-13-2024 - Birks-corrected energy information added		  
+    Feb-23-2024 - LCE map hits now added		  
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -81,7 +82,14 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     primaryDirectionX = new vector<float>;
     primaryDirectionY = new vector<float>;
     primaryDirectionZ = new vector<float>;
-        
+
+    // LCE map hits
+    numberOfLCEHits=0;
+    hitLCESuperModuleNumber = new vector<int>;
+    hitLCEParentID = new vector<int>;
+//    hitLCEWavelength_nm = new vector<float>;
+    hitLCEPhe = new vector<int>;
+
 }
 
 
@@ -132,6 +140,11 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete primaryDirectionX;
     delete primaryDirectionY;
     delete primaryDirectionZ;
+
+    delete hitLCESuperModuleNumber;
+    delete hitLCEParentID;
+//    delete hitLCEWavelength_nm;
+    delete hitLCEPhe;
 
 }
 
@@ -190,5 +203,11 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     primaryDirectionY->clear();
     primaryDirectionZ->clear();
 
+    numberOfLCEHits=0;
+    hitLCESuperModuleNumber->clear();
+    hitLCEParentID->clear();
+//    hitLCEWavelength_nm->clear();
+    hitLCEPhe->clear();
+    
 }
 

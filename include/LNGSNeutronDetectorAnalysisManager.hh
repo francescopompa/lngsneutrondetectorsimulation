@@ -62,6 +62,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         void SetSeedNumber (G4long runSeed) {seedNumber = runSeed;}
 	void SaveEnergyDepositsOnly(G4bool save){saveNonZeroEnergyDepositsOnly = save;}
 	void SavePositionInScintillator(G4bool save){savePositionInScintillator = save;}
+        void SaveLCEMapHit(G4int superModule, G4int parentID, G4double wavelength, G4int pheNumber);
 
     // The function below creates one coherent output file name	
     private:
