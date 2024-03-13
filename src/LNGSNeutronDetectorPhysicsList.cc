@@ -9,6 +9,7 @@ Change Log
     Jan-13-2022 - Both physics list manager and messenger are now attached
     Jan-14-2022 - Functions to turn on/off scintillation/Cerenkov light added
     Apr-19-2022 - Option to switch on/off the thermal neutron scattering data
+    Mar-13-2024 - EM-standard-physics-option4 chosen and proton production cut set to be 1 um 
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -26,6 +27,7 @@ Change Log
 
 #include <G4OpticalPhysics.hh>
 #include <G4EmStandardPhysics.hh>
+#include <G4EmStandardPhysics_option4.hh>
 #include <G4EmPenelopePhysics.hh>
 #include <G4EmExtraPhysics.hh>
 #include "G4EmLivermorePhysics.hh"
@@ -96,7 +98,7 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     // Apply QGSP_BIC_HIP defaults
     myDefaultCutValue = 0.7*mm;
     SetDefaultCutValue(myDefaultCutValue);
-    SetCutValue(0., "proton"); // Zero is the default for QGSP_BIC_HP. Dawrwin uses 1.*um for proton
+    SetCutValue(0.001*mm, "proton"); // Set this to 1 um as in Darwin simulations. QGSP_BIC_HP default is 0.
 
     
     /// G4OpticalPhysics
@@ -114,7 +116,8 @@ LNGSNeutronDetectorPhysicsList::LNGSNeutronDetectorPhysicsList():G4VModularPhysi
     // Darwin and other DM experiments use Livermore physics list.
     // Then, follow the customs
 //    RegisterPhysics( new G4EmStandardPhysics(VerboseLevel, "") );
-    RegisterPhysics( new G4EmLivermorePhysics(VerboseLevel) );
+//    RegisterPhysics( new G4EmLivermorePhysics(VerboseLevel) ); LZ legacy
+    RegisterPhysics( new G4EmStandardPhysics_option4(VerboseLevel, "") ); // Option 4 considered to be optimal across different applications
 
     // EM Extra Physics
     // Synchroton Radiation & GN Physics
