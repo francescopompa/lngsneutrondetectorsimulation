@@ -49,7 +49,7 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
    
     // Ignore optical photons for now, this step speeds up the optical sims by almost 30%
     if (strcmp(pTrack->GetDefinition()->GetParticleName(), "opticalphoton") == 0) return false;
-    G4double dEnergyDepositedBirksCorrected = BirksCorrection(pStep);
+    G4double dEnergyDepositedBirksCorrected = 0.;
     
     LNGSNeutronDetectorScintillatorModuleHit* pHit = new LNGSNeutronDetectorScintillatorModuleHit();
 
@@ -76,6 +76,7 @@ G4bool LNGSNeutronDetectorScintillatorModuleSD::ProcessHits(G4Step* pStep, G4Tou
     if (strcmp(theTouchable->GetVolume()->GetName(), "PlasticScintillator") == 0){
         pHit->SetModuleNumber(theTouchable->GetVolume()->GetCopyNo());
         pHit->SetSuperModuleNumber(theTouchable->GetVolume(1)->GetCopyNo());
+        dEnergyDepositedBirksCorrected = BirksCorrection(pStep);
     }
     else {
 	// If the volume is GdFoil, get the copy number of "parent" plastic scintillator volume.
@@ -125,7 +126,7 @@ G4double LNGSNeutronDetectorScintillatorModuleSD::BirksCorrection(const G4Step* 
 //    G4cout << "dE/dx = " << (dE/MeV)/(dx/cm) <<" MeV/cm" << G4endl;
 //    G4cout << "dE/dx = " << (dE/dx) <<" (no unit)" << G4endl;
     LNGSNeutronDetectorMaterials *ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
-    G4double birkElectron = (ptrMaterials->GetPVTElectronBirksConstant())*cm/MeV;
+    G4double birkElectron = ptrMaterials->GetMaterial("PVT")->GetIonisation()->GetBirksConstant();
 //    G4cout << "Birks constant = " << birkElectron/(cm/MeV) <<" cm/MeV" << G4endl;
 //    G4cout << "Birks constant*dE_dx = " << birkElectron*dE_dx << " no unit" << G4endl;
     dEvis = dE/(1.+birkElectron*dE_dx);
