@@ -1,0 +1,27 @@
+# This is dummy optical photon emission
+#
+# Set some default verbose
+#/control/verbose 2
+#/control/saveHistory
+/run/verbose 0
+/tracking/verbose 1
+/event/verbose 0
+/process/optical/boundary/verbose 0
+
+#
+# Change the default number of threads (in multi-threaded mode)
+#/run/numberOfThreads 4
+#
+# Initialize kernel
+/run/initialize
+
+/LNGS/analysis/outputFileDir .
+/LNGS/analysis/outputFileName optPhoton_run
+
+/gps/particle opticalphoton
+/gps/position 0 0 0 cm
+/gps/ang/type iso 
+/gps/energy 2.92 eV
+
+/run/beamOn 20
+exit

@@ -21,6 +21,7 @@ class G4VPhysicalVolume;
 #include "LNGSNeutronDetectorPMT9302B.hh"
 #include "LNGSNeutronDetectorPMTEndCap9302B.hh"
 #include "LNGSNeutronDetectorShielding.hh"
+#include "LNGSNeutronDetectorBGO.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
 
 class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
@@ -41,24 +42,26 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4double labX, labY, labZ;
         G4double scintBarX, scintBarY, scintBarZ;
         G4double thicknessGd, thicknessReflector, sigmaAlpha;
-	G4double Lx, Ly, Lz;
-	G4double diaPMT, LxPMT, LxPMTEndCap;
+        G4double Lx, Ly, Lz;
+        G4double diaPMT, LxPMT, LxPMTEndCap;
         G4int nModulesY, nModulesZ;
-	G4int nSuperModulesY, nSuperModulesZ;
-	G4bool shieldingOn;
-	G4bool gammaSourceOn;
-	G4double shieldingThickness;
-	G4String shieldingMaterial;
-	G4double opticalPadThickness;
-	G4bool checkOverlap;
+        G4int nSuperModulesY, nSuperModulesZ;
+        G4bool shieldingOn;
+        G4bool gammaSourceOn;
+        G4bool BGODetectorOn;
+        G4double shieldingThickness;
+        G4String shieldingMaterial;
+	    G4double opticalPadThickness;
+	    G4bool checkOverlap;
         G4double airGapBetweenSuperModulesY, airGapBetweenSuperModulesZ;
         G4double gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ;
-	G4bool assemblePMTArray;
+	    G4bool assemblePMTArray;
+        G4ThreeVector BGOposition;
 
         G4LogicalVolume* labWorld_log;
         G4VPhysicalVolume* labWorld_phys;
  
-	G4LogicalVolume* opticalPad_log;
+	    G4LogicalVolume* opticalPad_log;
         G4LogicalVolume* gammaSourceLogicalVolume;
         G4LogicalVolume* gammaSourceCenterLogicalVolume;
 
@@ -66,6 +69,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         LNGSNeutronDetectorPMT9302B* pmt9302B;
         LNGSNeutronDetectorPMTEndCap9302B* pmtEndCap9302B;
         LNGSNeutronDetectorShielding* shielding;
+        LNGSNeutronDetectorBGO* BGO;
         LNGSNeutronDetectorMaterials * ptrMaterials;
         LNGSNeutronDetectorMessenger* detectorMessenger;	
 
@@ -75,17 +79,17 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetScintBarLengthY (G4double);
         void SetScintBarLengthZ (G4double);
 
-	void SetGdThickness (G4double);
-	void SetReflectorThickness (G4double);
+	    void SetGdThickness (G4double);
+	    void SetReflectorThickness (G4double);
 
         void SetNumberOfModulesY (G4int);
         void SetNumberOfModulesZ (G4int);
 
-	void SetNumberOfSuperModulesY (G4int);
-	void SetNumberOfSuperModulesZ (G4int);
+        void SetNumberOfSuperModulesY (G4int);
+        void SetNumberOfSuperModulesZ (G4int);
 
-	void SetAirGapBetweenSuperModulesY (G4double);
-	void SetAirGapBetweenSuperModulesZ (G4double);
+        void SetAirGapBetweenSuperModulesY (G4double);
+        void SetAirGapBetweenSuperModulesZ (G4double);
 
     public:
      
@@ -99,7 +103,12 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
   
         void SetShielding (G4bool);
         void SetShieldingThickness (G4double);	
-        void SetShieldingMaterial (G4String);	
+        void SetShieldingMaterial (G4String);
+
+    public:
+  
+        void SetBGO (G4bool);
+        void SetBGOposition(G4ThreeVector);
 
     public:
         
@@ -107,7 +116,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetOpticalPadRefIndex (G4double);
         void SetOpticalPadAbsLength (G4double);	
         void ResetPVTScintillationYield (G4double);
-	void SetGammaSource (G4bool);
+	    void SetGammaSource (G4bool);
         void SetGammaSourcePositionX (G4double);
         void SetPVTElectronBirksConstant (G4double);	
 	

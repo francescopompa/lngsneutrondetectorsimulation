@@ -28,6 +28,7 @@ Change Log
 
 #include "LNGSNeutronDetectorConstruction.hh"
 
+
 #include "G4Box.hh"
 #include "G4Tubs.hh"
 #include "G4PVPlacement.hh"
@@ -51,6 +52,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     assemblePMTArray=true;
     shieldingOn=false;
     gammaSourceOn=false;
+    BGODetectorOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -147,6 +149,9 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4RotationMatrix *rotPMTv2 = new G4RotationMatrix();
     rotPMTv2->rotateY(270. * deg);
 
+    //BGODetector
+    BGO=new LNGSNeutronDetectorBGO();
+
     for (G4int i=1; i<=nSuperModulesZ; i++){
         // The nY x nZ scintillator array lies on y-z plane
         // The enumeration starts from 1st row on the
@@ -170,7 +175,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 		// Don't rotate the scintillator modules
 		// For this configuration, x=0 is always the middle of the scintillator modules.
                 xOffset = 0.;
-		name.str("");
+		    name.str("");
                 name << "ScintillatorSuperModule_" << counter;
                 new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
                    scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
@@ -302,6 +307,12 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	new G4PVPlacement(0, G4ThreeVector(gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ), // Cs137
                    gammaSourceLogicalVolume, "GammaDiskSource", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
+    }
+
+    if(BGODetectorOn){
+        new G4PVPlacement(0,BGOposition,
+                   BGO->GetMainLogicalVolume(), "BGOCrystal", labWorld_log,
+                   false, 0, true);
     }
 
     if (checkOverlap) ThoroughOverlapCheck(); // Perform thorough overlap checks here
@@ -550,4 +561,20 @@ void LNGSNeutronDetectorConstruction::SetGammaSource(G4bool val)
 void LNGSNeutronDetectorConstruction::SetPVTElectronBirksConstant(G4double val)
 {
     ptrMaterials->SetPVTElectronBirksConstant(val);
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetBGO()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Deciding whether the shielding is on/off
+void LNGSNeutronDetectorConstruction::SetBGO(G4bool val)
+{
+    BGODetectorOn = val;
+    G4cout << "LNGSNeutronDetectorMaterials::BGODetectorOn option is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetBGOposition(G4ThreeVector val)
+{
+    BGOposition = val;
+    G4cout << "LNGSNeutronDetectorMaterials::BGOposition is set to " << val << G4endl;
 }

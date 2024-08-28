@@ -12,8 +12,8 @@
 /LNGS/detector/setNumberOfModulesZ 1
 
 ### Scintillator Supermodule Array Dimensions
-/LNGS/detector/setNumberOfSuperModulesY 6
-/LNGS/detector/setNumberOfSuperModulesZ 6
+/LNGS/detector/setNumberOfSuperModulesY 1
+/LNGS/detector/setNumberOfSuperModulesZ 1
 
 ### Air Gap Between Supermodules
 ### The offsets were measured during a construction test in the lab 
@@ -24,6 +24,10 @@
 #/LNGS/detector/shieldingOn true
 #/LNGS/detector/setShieldingThickness 1. mm
 #/LNGS/detector/setShieldingMaterial Lead
+
+### Shielding Commands
+/LNGS/detector/BGODetectorOn true
+/LNGS/detector/BGOposition 0 0 300 mm
 
 ### Optical Pad Commands
 #/LNGS/detector/setOpticalPadThickness 0.125 mm

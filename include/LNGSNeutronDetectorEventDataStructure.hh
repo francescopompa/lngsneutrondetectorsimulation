@@ -63,6 +63,17 @@ class LNGSNeutronDetectorEventDataStructure
         vector<int> *hitShieldingTrackID;
         vector<int> *hitShieldingParentID;	
 
+		 // BGO
+        int numberOfBGOSteps;
+        vector<string> *hitBGOParticleName;
+        vector<string> *hitBGOProcessName;
+        vector<string> *hitBGOCreatorProcessName;
+        vector<float> *hitBGOTime_ns;
+        vector<float> *hitBGOEnergyDeposit_keV;
+        vector<float> *hitBGOEnergyKinetic_keV;
+        vector<int> *hitBGOTrackID;
+        vector<int> *hitBGOParentID;
+
         // Primary particle information
 	int numberOfPrimaries;
         vector<string> *primaryParticleName;

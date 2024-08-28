@@ -1,0 +1,50 @@
+# This macro emits Cf-252 neutrons isotropically
+# The emission spectrum was taken from the plot on page 3
+# of the document, entitled:
+# "Changes to the Cf-252 neutron spectrum caused by source encapsulation"
+# URL: http://cvt.engin.umich.edu/wp-content/uploads/sites/173/2017/11/1130-1120-Weinmann-UF-changes-to-the-cf-252-neutron-spectrum.pdf
+# The average neutron energy was simulated to be about 2.3 MeV.
+# In the literature, the average Cf-252 neutron energy is shown to
+# be 2.1- 2.3 MeV.
+# Two  alternative emission spectra are retrieved from the ISO 8528 database
+# Figure 2 in "Neutron Spectrometry in Mixed Fields:
+# Characterisation of the RA-1 Reactor Workplace" (/spectra/Cf252_NeutronISOSpectrum2.dat)
+# by B. Gregori; J. Carelli; J.A. Cruzate; S. Papadópulos; Kunst, J.J.
+# and Figure 5 in "Calculation of Anisotropy Factors for Radionuclide Neutron Sources"
+# by Tokai-mura, Naka-gun, Ibaraki-ken (/spectra/Cf252_NeutronISOSpectrum3.dat)
+# The two altenative yielded 3.7 MeV neutron energy on average, higher than
+# that of the literature. Thus, the alternative spectra won't be used at the moment.
+
+# Set some default verbose
+/run/verbose 0
+/tracking/verbose 1
+/event/verbose 0
+
+#
+# Change the default number of threads (in multi-threaded mode)
+#/run/numberOfThreads 4
+#
+# Initialize kernel
+/run/initialize
+
+/LNGS/analysis/outputFileDir ./SimulationOutput
+#/LNGS/analysis/outputFileName neutron_Cf252_UniformScintillator_CaptureTime_24x24_1p25cm_25um_Gd
+/LNGS/analysis/outputFileName neutron_Cf252_dummy
+
+# source
+/gps/particle neutron
+
+# position
+/gps/position -20 2 5 cm
+
+# angular distribution
+/gps/direction 1 0 0 
+
+# energy distribution
+/gps/ene/type Arb
+/gps/hist/file ./macros/spectra/Cf252_NeutronISOSpectrum_1MeVCutoff.dat
+/gps/hist/inter Lin
+
+#/run/beamOn 700000
+/run/beamOn 10
+exit

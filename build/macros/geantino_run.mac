@@ -1,0 +1,26 @@
+# This is dummy geantino emission
+#
+# Set some default verbose
+#/control/verbose 2
+#/control/saveHistory
+/run/verbose 1
+/tracking/verbose 1
+/event/verbose 1
+
+#
+# Change the default number of threads (in multi-threaded mode)
+#/run/numberOfThreads 4
+#
+# Initialize kernel
+/run/initialize
+
+/LNGS/analysis/outputFileDir .
+/LNGS/analysis/outputFileName geantino_run
+
+/gps/particle geantino
+/gps/position 0 0 0 cm
+/gps/direction 1 1 1
+/gps/energy 1 MeV
+
+/run/beamOn 1
+exit

@@ -24,6 +24,7 @@ Change Log
 #include "LNGSNeutronDetectorScintillatorModuleHit.hh"
 #include "LNGSNeutronDetectorPmtHit.hh"
 #include "LNGSNeutronDetectorShieldingHit.hh"
+#include "LNGSNeutronDetectorBGOHit.hh"
 #include "LNGSNeutronDetectorEventDataStructure.hh"
 #include "LNGSNeutronDetectorAnalysisManager.hh"
 
@@ -64,6 +65,7 @@ LNGSNeutronDetectorAnalysisManager::LNGSNeutronDetectorAnalysisManager()
     iScintillatorModuleHitsCollectionID = -1;
     iPmtHitsCollectionID = -1;
     iShieldingHitsCollectionID = -1;
+    iBGOHitsCollectionID = -1;
     eventDataStructure = new LNGSNeutronDetectorEventDataStructure();        
     pAnalysisMessenger = new LNGSNeutronDetectorAnalysisMessenger(this);
 
@@ -163,6 +165,17 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepShieldingTrackID", "vector<int>", &eventDataStructure->hitShieldingTrackID);
     outputEventTree->Branch("stepShieldingParentID", "vector<int>", &eventDataStructure->hitShieldingParentID);
 
+    // BGO hit information
+    outputEventTree->Branch("numberOfBGOSteps", &eventDataStructure->numberOfBGOSteps, "numberOfBGOSteps/I");
+    outputEventTree->Branch("stepBGOParticleName", "vector<string>",  &eventDataStructure->hitBGOParticleName);
+    outputEventTree->Branch("stepBGOProcessName", "vector<string>",  &eventDataStructure->hitBGOProcessName);
+    outputEventTree->Branch("stepBGOCreatorProcessName", "vector<string>",  &eventDataStructure->hitBGOCreatorProcessName);
+    outputEventTree->Branch("stepBGOTime_ns", "vector<float>",  &eventDataStructure->hitBGOTime_ns);
+    outputEventTree->Branch("stepBGOEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitBGOEnergyDeposit_keV);
+    outputEventTree->Branch("stepBGOEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitBGOEnergyKinetic_keV);
+    outputEventTree->Branch("stepBGOTrackID", "vector<int>", &eventDataStructure->hitBGOTrackID);
+    outputEventTree->Branch("stepBGOParentID", "vector<int>", &eventDataStructure->hitBGOParentID);
+
     // Primary particle information
     outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");
     outputEventTree->Branch("primaryParticleName", "vector<string>", eventDataStructure->primaryParticleName);
@@ -219,6 +232,10 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
         G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
         iShieldingHitsCollectionID = pSDManager->GetCollectionID("ShieldingHitsCollection");
     }
+    if(iBGOHitsCollectionID == -1){
+        G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
+        iBGOHitsCollectionID = pSDManager->GetCollectionID("BGOHitsCollection");
+    }
 
 }
 
@@ -235,12 +252,16 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     LNGSNeutronDetectorScintillatorModuleHitsCollection *pScintModuleHitsCollection = 0;
     LNGSNeutronDetectorPmtHitsCollection *pPmtHitsCollection = 0;
     LNGSNeutronDetectorShieldingHitsCollection *pShieldingHitsCollection = 0;
+    LNGSNeutronDetectorBGOHitsCollection *pBGOHitsCollection = 0;
+
 
     G4int nScintHits = 0;
     G4int nScintSteps = 0;
     G4int nPmtHits = 0;
     G4int nShieldingHits = 0;
     G4int nShieldingSteps = 0;
+    G4int nBGOHits = 0;
+    G4int nBGOSteps = 0;
 
     if(pHCofThisEvent){
  
@@ -254,9 +275,14 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             nPmtHits = (pPmtHitsCollection)?(pPmtHitsCollection->entries()):(0);
         }
 
-	if(iShieldingHitsCollectionID != -1){
+	    if(iShieldingHitsCollectionID != -1){
             pShieldingHitsCollection = (LNGSNeutronDetectorShieldingHitsCollection *)(pHCofThisEvent->GetHC(iShieldingHitsCollectionID));
             nShieldingHits = (pShieldingHitsCollection)?(pShieldingHitsCollection->entries()):(0);
+        }
+
+        if(iBGOHitsCollectionID != -1){
+            pBGOHitsCollection = (LNGSNeutronDetectorBGOHitsCollection *)(pHCofThisEvent->GetHC(iBGOHitsCollectionID));
+            nBGOHits = (pBGOHitsCollection)?(pBGOHitsCollection->entries()):(0);
         }
 
     }
@@ -264,7 +290,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     // Fill up the data structure
     G4double energyDep = 0.;
     
-    if (nScintHits || nPmtHits || nShieldingHits){
+    if (nScintHits || nPmtHits || nShieldingHits || nBGOHits){
     
         // Loop over scintillator module hits
 	for (G4int i=0; i<nScintHits; i++){
@@ -318,6 +344,21 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             eventDataStructure->hitShieldingParentID->push_back(pHit->GetParentID());
             nShieldingSteps++;
         }
+        // Loop over BGO hits
+        for (G4int i=0; i<nBGOHits; i++){
+            LNGSNeutronDetectorBGOHit *pHit = (*pBGOHitsCollection)[i];
+            energyDep = pHit->GetEnergyDeposit()/keV; // energy deposit in this hit
+            if ( saveNonZeroEnergyDepositsOnly && !energyDep ) continue; // ignore zero energy deposits
+            eventDataStructure->hitBGOParticleName->push_back(pHit->GetParticleName());
+            eventDataStructure->hitBGOProcessName->push_back(pHit->GetProcessName());
+            eventDataStructure->hitBGOCreatorProcessName->push_back(pHit->GetCreatorProcessName());
+            eventDataStructure->hitBGOEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
+            eventDataStructure->hitBGOEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
+            eventDataStructure->hitBGOTime_ns->push_back(pHit->GetTime()/ns);
+            eventDataStructure->hitBGOTrackID->push_back(pHit->GetTrackID());
+            eventDataStructure->hitBGOParentID->push_back(pHit->GetParentID());
+            nBGOSteps++;
+        }
 
     }
 
@@ -325,6 +366,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     eventDataStructure->numberOfScintSteps=nScintSteps;
     eventDataStructure->numberOfPmtHits=nPmtHits;    
     eventDataStructure->numberOfShieldingSteps=nShieldingSteps;
+    eventDataStructure->numberOfBGOSteps=nBGOSteps;
     // Event information
     eventDataStructure->eventNumber = pEvent->GetEventID();
 

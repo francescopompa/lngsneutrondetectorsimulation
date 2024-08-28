@@ -149,6 +149,13 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorScintElectronBirksCmd->SetGuidance("Setting the electron Birks' constant for electron radiation");
     detectorScintElectronBirksCmd->AvailableForStates(G4State_PreInit, G4State_Idle);    
 
+    detectorBGODetectorOnCmd = new G4UIcmdWithABool("/LNGS/detector/BGODetectorOn", this);
+    detectorBGODetectorOnCmd->SetGuidance("Add the BGO detector for the time of flight set up");
+    detectorBGODetectorOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorBGOpositionCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/BGOposition", this);
+    detectorBGOpositionCmd->SetGuidance("Adjust the BGO detectors position");
+    detectorBGOpositionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -185,6 +192,8 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorGammaSourceOnCmd;
     delete detectorGammaSourceOffsetXCmd;
     delete detectorScintElectronBirksCmd; 
+    delete detectorBGODetectorOnCmd;
+    delete detectorBGOpositionCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -271,5 +280,11 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorScintElectronBirksCmd)
         detectorConstruction->SetPVTElectronBirksConstant(detectorScintElectronBirksCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorBGODetectorOnCmd)
+        detectorConstruction->SetBGO(detectorBGODetectorOnCmd->GetNewBoolValue(newValue));
+    
+    if (command==detectorBGOpositionCmd)
+        detectorConstruction->SetBGOposition(detectorBGOpositionCmd->GetNew3VectorValue(newValue));
 
 }

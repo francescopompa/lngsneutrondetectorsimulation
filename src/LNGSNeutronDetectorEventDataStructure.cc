@@ -68,7 +68,18 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitShieldingEnergyDeposit_keV = new vector<float>;
     hitShieldingEnergyKinetic_keV = new vector<float>;
     hitShieldingTrackID = new vector<int>;
-    hitShieldingParentID = new vector<int>;    
+    hitShieldingParentID = new vector<int>;
+
+    // BGO hit information
+    numberOfBGOSteps=0;
+    hitBGOParticleName = new vector<string>;
+    hitBGOProcessName = new vector<string>;
+    hitBGOCreatorProcessName = new vector<string>;
+    hitBGOTime_ns = new vector<float>;
+    hitBGOEnergyDeposit_keV = new vector<float>;
+    hitBGOEnergyKinetic_keV = new vector<float>;
+    hitBGOTrackID = new vector<int>;
+    hitBGOParentID = new vector<int>;    
 
     //Primary information
     numberOfPrimaries=0;
@@ -130,6 +141,15 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitShieldingTrackID;
     delete hitShieldingParentID;
 
+    delete hitBGOParticleName;
+    delete hitBGOProcessName;
+    delete hitBGOCreatorProcessName;
+    delete hitBGOTime_ns;
+    delete hitBGOEnergyDeposit_keV;
+    delete hitBGOEnergyKinetic_keV;
+    delete hitBGOTrackID;
+    delete hitBGOParentID;
+
     delete primaryParticleName;
     delete primaryVolumeName;
     delete primaryTime_ns;
@@ -182,7 +202,6 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
 
     numberOfShieldingSteps=0;
     hitShieldingParticleName->clear();
-//    hitShieldingVolumeName->clear();
     hitShieldingProcessName->clear();
     hitShieldingCreatorProcessName->clear();
     hitShieldingTime_ns->clear();
@@ -190,6 +209,16 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitShieldingEnergyKinetic_keV->clear();
     hitShieldingTrackID->clear();
     hitShieldingParentID->clear();
+
+    numberOfBGOSteps=0;
+    hitBGOParticleName->clear();
+    hitBGOProcessName->clear();
+    hitBGOCreatorProcessName->clear();
+    hitBGOTime_ns->clear();
+    hitBGOEnergyDeposit_keV->clear();
+    hitBGOEnergyKinetic_keV->clear();
+    hitBGOTrackID->clear();
+    hitBGOParentID->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();
