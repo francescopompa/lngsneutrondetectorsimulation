@@ -71,6 +71,8 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
 
     BGO = pNistManager->FindOrBuildMaterial("G4_BGO");
 
+    Concrete = pNistManager->FindOrBuildMaterial("G4_CONCRETE");
+
     Vacuum = pNistManager->FindOrBuildMaterial("G4_Galactic");
     //Add optical properties
     G4double vacEnergy[2] = {1.5*eV, 6.*eV}; // Copy of airMPT

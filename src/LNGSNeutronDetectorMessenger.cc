@@ -156,6 +156,19 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorBGOpositionCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/BGOposition", this);
     detectorBGOpositionCmd->SetGuidance("Adjust the BGO detectors position");
     detectorBGOpositionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorAmBeSourceOnCmd = new G4UIcmdWithABool("/LNGS/detector/AmBeSourceOn", this);
+    detectorAmBeSourceOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
+    detectorAmBeSourceOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorAmBeSourcePositionCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/AmBePosition", this);
+    detectorAmBeSourcePositionCmd->SetGuidance("Set position of AmBe source capsula");
+    detectorAmBeSourcePositionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorLabWallsOnCmd = new G4UIcmdWithABool("/LNGS/detector/LabWallsOn", this);
+    detectorLabWallsOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
+    detectorLabWallsOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -194,6 +207,9 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorScintElectronBirksCmd; 
     delete detectorBGODetectorOnCmd;
     delete detectorBGOpositionCmd;
+    delete detectorAmBeSourceOnCmd;
+    delete detectorAmBeSourcePositionCmd;
+    delete detectorLabWallsOnCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -286,5 +302,14 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
     
     if (command==detectorBGOpositionCmd)
         detectorConstruction->SetBGOposition(detectorBGOpositionCmd->GetNew3VectorValue(newValue));
+    
+    if (command==detectorAmBeSourceOnCmd)
+        detectorConstruction->SetAmBeSource(detectorAmBeSourceOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorAmBeSourcePositionCmd)
+        detectorConstruction->SetAmBePosition(detectorAmBeSourcePositionCmd->GetNew3VectorValue(newValue));
+
+    if (command==detectorLabWallsOnCmd)
+        detectorConstruction->SetLabWalls(detectorLabWallsOnCmd->GetNewBoolValue(newValue));
 
 }

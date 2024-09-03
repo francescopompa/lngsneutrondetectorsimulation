@@ -68,14 +68,36 @@ LNGSNeutronDetectorBGO::LNGSNeutronDetectorBGO ()
     G4double pmtGlassPhotocathodeThickness = pmtGlassWindowThickness/100.;
 */
     // Main Logical Volume
-    G4Tubs* tube = new G4Tubs("tube",
-    0,dOuterBottom/2.+1.*mm,(2*length)/2+1*mm
+    G4double lengthMainTube1=lengthTop+AluThickWall;
+    auto mainTube1 = new G4Tubs("tube1",
+    0.,dOuterTop/2.,(lengthMainTube1)/2.
     ,0*deg,360*deg);
 
-    mainLogicalVolume = new G4LogicalVolume(tube,ptrMaterials->GetMaterial("Air"),
+    G4double lengthMainTube2=lengthBottom+AluThickEnd;
+    auto mainTube2 = new G4Tubs("tube2",
+    0.,dOuterBottom/2.,(lengthMainTube2)/2.
+    ,0*deg,360*deg);
+
+    G4double lengthCon1=length-lengthTop-lengthBottom;
+    auto mainCon1 = new G4Cons("con1",
+    0.,dOuterBottom/2.,
+    0.,dOuterTop/2.,
+    (lengthCon1)/2.,
+    0*deg,360*deg);
+
+    G4UnionSolid* main_solid1 = new G4UnionSolid("shield_solid1",
+        mainCon1,mainTube1,0,
+        G4ThreeVector(0, 0,(lengthMainTube1+lengthCon1)/2));
+
+    G4UnionSolid* main_solid2 = new G4UnionSolid("shield",
+        mainTube2,main_solid1,0,
+        G4ThreeVector(0, 0,(lengthCon1+lengthMainTube2)/2));
+
+
+    mainLogicalVolume = new G4LogicalVolume(main_solid2,ptrMaterials->GetMaterial("Air"),
 	    "mainLogicalVolume"); 
     mainLogicalVolume->SetVisAttributes(G4VisAttributes::GetInvisible());
-   
+//    mainLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Cyan"));
     // Detector Shield
     G4double lengthTube1=lengthTop-lengthAluTop;
     auto tube1 = new G4Tubs("tube1",
@@ -87,7 +109,7 @@ LNGSNeutronDetectorBGO::LNGSNeutronDetectorBGO ()
     dOuterBottom/2.-ShieldThick,dOuterBottom/2.,(lengthTube2)/2.
     ,0*deg,360*deg);
 
-    G4double lengthCon1=length-lengthTop-lengthBottom;
+//    G4double lengthCon1=length-lengthTop-lengthBottom;
     auto con1 = new G4Cons("con1",
     dOuterBottom/2.-ShieldThick,dOuterBottom/2.,
     dOuterTop/2.-ShieldThick,dOuterTop/2.,
@@ -107,7 +129,7 @@ LNGSNeutronDetectorBGO::LNGSNeutronDetectorBGO ()
 	    "MuMetalShield_log"); 
     MuMetalShieldLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Blue"));
 
-    MuMetalShieldPhysicalVolume=new  G4PVPlacement(0, G4ThreeVector(0., 0.,0.),
+    MuMetalShieldPhysicalVolume=new  G4PVPlacement(0, G4ThreeVector(0., 0.,-lengthTube2/2+lengthMainTube2/2),
         MuMetalShieldLogicalVolume, "MuMetalShield", mainLogicalVolume, false, 0, true);
 
 //    mainLogicalVolume=MuMetalShieldLogicalVolume;
@@ -130,8 +152,7 @@ LNGSNeutronDetectorBGO::LNGSNeutronDetectorBGO ()
 	    "housingTop_log"); 
     AluHousingTopLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
-    AluHousingTopPhysicalVolume=new  G4PVPlacement(0, G4ThreeVector(0., 0.,-lengthTube2/2+lengthAluTop/2+lengthMuShield),
-        AluHousingTopLogicalVolume, "AluHousingTop", mainLogicalVolume, false, 0, true);
+    AluHousingTopPhysicalVolume=new  G4PVPlacement(0, G4ThreeVector(0., 0.,+lengthMainTube2/2-lengthAluTop/2+lengthCon1+lengthTube1+lengthAluTop),AluHousingTopLogicalVolume, "AluHousingTop", mainLogicalVolume, false, 0, true);
 
     G4Tubs* tubeAluBottom = new G4Tubs("tubeAluBottom",
     dOuterBottom/2.-AluThickEnd,dOuterBottom/2.,(lengthAluBottom)/2.
@@ -149,8 +170,7 @@ LNGSNeutronDetectorBGO::LNGSNeutronDetectorBGO ()
 	    "housingBottom_log"); 
     AluHousingBottomLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
-    AluHousingBottomPhysicalVolume=new G4PVPlacement(0, G4ThreeVector(0., 0.,-lengthTube2/2-AluThickEnd/2-lengthAluBottom),
-        AluHousingBottomLogicalVolume, "AluHousingBottom", mainLogicalVolume, false, 0, true);
+    AluHousingBottomPhysicalVolume=new G4PVPlacement(0, G4ThreeVector(0., 0.,-lengthMainTube2/2+AluThickEnd/2),AluHousingBottomLogicalVolume, "AluHousingBottom", mainLogicalVolume, false, 0, true);
 
     
     //BGO Cristall
@@ -162,18 +182,16 @@ LNGSNeutronDetectorBGO::LNGSNeutronDetectorBGO ()
 	    "BGO_log"); 
     BGOLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Green"));
 
-    BGOPhysicalVolume= new G4PVPlacement(0, G4ThreeVector(0., 0.,lengthTube2/2+LengthBGO/2.-lengthBottom),
-        BGOLogicalVolume, "BGOCrystal", mainLogicalVolume, false, 0, true);
+    BGOPhysicalVolume= new G4PVPlacement(0, G4ThreeVector(0., 0.,lengthMainTube2/2+LengthBGO/2.-lengthBottom),BGOLogicalVolume, "BGOCrystal", mainLogicalVolume, false, 0, true);
 
     //PMT
     G4double pmtGlassFaceHeight=38.*mm; //Adjusted so that PNT fits into MuMetal shielding
     LNGSNeutronDetectorPMT9302B* pmt9302B = new LNGSNeutronDetectorPMT9302B(pmtGlassFaceHeight);
+    G4double pmtGlassTotalHeight=pmt9302B->GetPMTHeight();
     G4RotationMatrix* Rotation = new G4RotationMatrix();
     Rotation->rotateY(180*deg);
-    new G4PVPlacement(Rotation, G4ThreeVector(0., 0., LengthBGO/2+2.*mm),
-        pmt9302B->GetMainLogicalVolume(), "BGOpmt", mainLogicalVolume,
-        false, 0, false); 
-
+//    new G4PVPlacement(Rotation, G4ThreeVector(0., 0.,LengthBGO/2+2.*mm),pmt9302B->GetMainLogicalVolume(), "BGOpmt", mainLogicalVolume,false, 0, false); 
+    new G4PVPlacement(Rotation, G4ThreeVector(0., 0.,-lengthMainTube2/2+pmtGlassTotalHeight/2+AluThickEnd+LengthBGO),pmt9302B->GetMainLogicalVolume(), "BGOpmt", mainLogicalVolume,false, 0, false); 
 
     // Here we declare that the main logical volume is sensitive detector
 

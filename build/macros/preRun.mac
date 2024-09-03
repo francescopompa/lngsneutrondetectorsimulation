@@ -12,8 +12,8 @@
 /LNGS/detector/setNumberOfModulesZ 1
 
 ### Scintillator Supermodule Array Dimensions
-/LNGS/detector/setNumberOfSuperModulesY 0
-/LNGS/detector/setNumberOfSuperModulesZ 0
+/LNGS/detector/setNumberOfSuperModulesY 1
+/LNGS/detector/setNumberOfSuperModulesZ 1
 
 ### Air Gap Between Supermodules
 ### The offsets were measured during a construction test in the lab 
@@ -27,7 +27,7 @@
 
 ### Shielding Commands
 /LNGS/detector/BGODetectorOn true
-/LNGS/detector/BGOposition 0 0 0 mm
+/LNGS/detector/BGOposition 0 0 300 mm
 
 ### Optical Pad Commands
 #/LNGS/detector/setOpticalPadThickness 0.125 mm
@@ -57,7 +57,7 @@
 /LNGS/event/setEventProgressFrequency 100000
 
 ### Save only the steps with non-zero energy deposits in the output
-/LNGS/analysis/energyDepositsOnly false
+/LNGS/analysis/energyDepositsOnly true
 
 ### Turn off the track position recording by default
 /LNGS/analysis/saveTrackPositionInScintillator false

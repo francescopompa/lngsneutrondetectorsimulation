@@ -31,6 +31,7 @@ Change Log
 
 #include "G4Box.hh"
 #include "G4Tubs.hh"
+#include "G4SubtractionSolid.hh"
 #include "G4PVPlacement.hh"
 #include "G4GeometryManager.hh"
 #include "G4LogicalBorderSurface.hh"
@@ -86,6 +87,9 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     // Print out all the available materials
     ptrMaterials->PrintMaterials();
 
+    labX=10*m;
+    labY=10*m;
+    labZ=10*m;
     // Construct the lab world
     G4Box *labWorld_box = new G4Box("labWorld_box",
         labX/2., labY/2., labZ/2.);
@@ -261,6 +265,12 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
                    shielding->GetMainLogicalVolume(), "Shielding", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
+    
+    if(BGODetectorOn){
+        new G4PVPlacement(0,BGOposition,
+                   BGO->GetMainLogicalVolume(), "BGOdetectorAirGap", labWorld_log,
+                   false, 0, true);
+    }
 
     if(gammaSourceOn){
 /*
@@ -309,11 +319,53 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    false, 0, true); // Turn off the on-the-fly overlap check
     }
 
-    if(BGODetectorOn){
-        new G4PVPlacement(0,BGOposition,
-                   BGO->GetMainLogicalVolume(), "BGOCrystal", labWorld_log,
-                   false, 0, true);
+    if (AmBeSourceOn){
+        G4double AmBeHeight=19.2*mm;
+        G4double AmBeDia=17.4*mm;
+        G4double AmBeWallThick=1.6*mm;
+
+        G4Tubs*AmBeSolid_1=new G4Tubs("AmBeSolid_1",
+            0.*mm,AmBeDia/2.,AmBeHeight/2.,0. * deg, 360. * deg);
+
+        G4Tubs*AmBeSolid_2=new G4Tubs("AmBeSolid_2",
+            0.*mm,AmBeDia/2.-AmBeWallThick,AmBeHeight/2.-AmBeWallThick,0. * deg, 360. * deg);
+
+        G4SubtractionSolid*AmBeCapsula_solid=new G4SubtractionSolid("AmBeCapsula_solid",
+            AmBeSolid_1,AmBeSolid_2, 0, G4ThreeVector(0.,0.,0.));
+
+        AmBeSourceLogicalVolume=new G4LogicalVolume(AmBeCapsula_solid,
+            ptrMaterials->GetMaterial("Steel"),"AmBeCapsulaLogical");
+        
+        new G4PVPlacement(0,AmBePosition,
+            AmBeSourceLogicalVolume, "AmBeSteelCapsula", labWorld_log,
+            false, 0, true);
     }
+
+    if (LabWallsOn){
+        G4double LabX=314*cm;
+        G4double LabY=559*cm;
+        G4double LabZ=436*cm;
+        G4double WallThickness=10*cm;
+
+        G4Box*WallSolid_1=new G4Box("WallSolid_1",
+            LabX/2+WallThickness,LabY/2+WallThickness,LabZ/2+WallThickness);
+
+        G4Box*WallSolid_2=new G4Box("WallSolid_2",
+            LabX/2,LabY/2,LabZ/2);
+
+        G4SubtractionSolid*LabWalls_solid=new G4SubtractionSolid("LabWalls_solid",
+            WallSolid_1,WallSolid_2, 0, G4ThreeVector(0.,0.,0.));
+
+        LabWallsLogicalVolume=new G4LogicalVolume(LabWalls_solid,
+            ptrMaterials->GetMaterial("Concrete"),"LabWallsLogical");
+        
+        LabWallsLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Orange"));
+        
+        new G4PVPlacement(0, G4ThreeVector(0.,0.,0.),
+            LabWallsLogicalVolume, "LabWall", labWorld_log,
+            false, 0, true);
+    }
+    
 
     if (checkOverlap) ThoroughOverlapCheck(); // Perform thorough overlap checks here
     return labWorld_phys;
@@ -577,4 +629,20 @@ void LNGSNeutronDetectorConstruction::SetBGOposition(G4ThreeVector val)
 {
     BGOposition = val;
     G4cout << "LNGSNeutronDetectorMaterials::BGOposition is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetAmBe()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Deciding whether the shielding is on/off
+void LNGSNeutronDetectorConstruction::SetAmBeSource(G4bool val)
+{
+    AmBeSourceOn = val;
+    G4cout << "LNGSNeutronDetectorMaterials::AmBeSourceOn option is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetAmBePosition(G4ThreeVector val)
+{
+    AmBePosition = val;
+    G4cout << "LNGSNeutronDetectorMaterials::AmBePosition is set to " << val << G4endl;
 }
