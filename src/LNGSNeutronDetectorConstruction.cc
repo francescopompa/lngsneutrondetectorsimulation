@@ -333,18 +333,25 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         G4SubtractionSolid*AmBeCapsula_solid=new G4SubtractionSolid("AmBeCapsula_solid",
             AmBeSolid_1,AmBeSolid_2, 0, G4ThreeVector(0.,0.,0.));
 
-        AmBeSourceLogicalVolume=new G4LogicalVolume(AmBeCapsula_solid,
-            ptrMaterials->GetMaterial("Steel"),"AmBeCapsulaLogical");
+        AmBeHousingLogicalVolume=new G4LogicalVolume(AmBeCapsula_solid,
+            ptrMaterials->GetMaterial("Steel"),"AmBeHousingLogical");
         
         new G4PVPlacement(0,AmBePosition,
-            AmBeSourceLogicalVolume, "AmBeSteelCapsula", labWorld_log,
+            AmBeHousingLogicalVolume, "AmBeSteelHousing", labWorld_log,
+            false, 0, true);
+
+        AmBeSourceLogicalVolume=new G4LogicalVolume(AmBeSolid_2,
+            ptrMaterials->GetMaterial("Vacuum"),"AmBeSourceLogical");
+
+        new G4PVPlacement(0,AmBePosition,
+            AmBeSourceLogicalVolume, "AmBeSource", labWorld_log,
             false, 0, true);
     }
 
     if (LabWallsOn){
-        G4double LabX=314*cm;
-        G4double LabY=559*cm;
-        G4double LabZ=436*cm;
+        G4double LabY=314*cm;
+        G4double LabZ=559*cm;
+        G4double LabX=436*cm;
         G4double WallThickness=10*cm;
 
         G4Box*WallSolid_1=new G4Box("WallSolid_1",

@@ -67,6 +67,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4LogicalVolume* gammaSourceLogicalVolume;
         G4LogicalVolume* gammaSourceCenterLogicalVolume;
         G4LogicalVolume* AmBeSourceLogicalVolume;
+        G4LogicalVolume* AmBeHousingLogicalVolume;
         G4LogicalVolume* LabWallsLogicalVolume;
 
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;

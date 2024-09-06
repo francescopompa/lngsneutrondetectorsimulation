@@ -10,8 +10,11 @@ Change Log
 
 #include "LNGSNeutronDetectorPrimaryGeneratorAction.hh"
 
+#include "LNGSNeutronDetectorGeneratorAmBeSOURCES4A.hh"
+
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
+#include "G4ParticleGun.hh"
 
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -20,7 +23,9 @@ Change Log
 
 LNGSNeutronDetectorPrimaryGeneratorAction::LNGSNeutronDetectorPrimaryGeneratorAction()
 {
-    particleGun = new G4GeneralParticleSource ();
+    AmBe = new LNGSNeutronDetectorGeneratorAmBeSOURCES4A();
+    gps = new G4GeneralParticleSource ();
+    
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -29,7 +34,8 @@ LNGSNeutronDetectorPrimaryGeneratorAction::LNGSNeutronDetectorPrimaryGeneratorAc
 
 LNGSNeutronDetectorPrimaryGeneratorAction::~LNGSNeutronDetectorPrimaryGeneratorAction()
 {
-    delete particleGun;
+    delete gps;
+    delete AmBe;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -38,7 +44,11 @@ LNGSNeutronDetectorPrimaryGeneratorAction::~LNGSNeutronDetectorPrimaryGeneratorA
 
 void LNGSNeutronDetectorPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-    particleGun->SetParticleTime(0.0*ns); //Initial particle set @ t=0	
-    particleGun->GeneratePrimaryVertex(anEvent);
+    //AmBee Source
+    AmBe->GeneratePrimaryVertex(anEvent);
+    
+    // General Particle Source
+    gps->SetParticleTime(0.0*ns); //Initial particle set @ t=0	
+//    gps->GeneratePrimaryVertex(anEvent);
 }
 
