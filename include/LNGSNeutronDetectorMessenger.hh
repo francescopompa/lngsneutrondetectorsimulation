@@ -18,8 +18,7 @@ class G4UIcmdWithAString;
 class G4UIcmdWithABool;
 class G4UIcmdWithADoubleAndUnit;
 class G4UIcmdWithADouble;
-//class G4UIcmdWith3VectorAndUnit;
-#include <G4UIcmdWith3VectorAndUnit.hh>
+class G4UIcmdWith3VectorAndUnit;
 
 //
 // Project Class Forwarding
@@ -76,10 +75,14 @@ class LNGSNeutronDetectorMessenger: public G4UImessenger
 
         G4UIcmdWithABool *detectorBGODetectorOnCmd;
         G4UIcmdWith3VectorAndUnit *detectorBGOpositionCmd;
-
+        G4UIcmdWithADoubleAndUnit *detectorBGORotationYCmd;
+        G4UIcmdWithADoubleAndUnit *detectorBGORotationXCmd;
+        
         G4UIcmdWithABool *detectorAmBeSourceOnCmd;
         G4UIcmdWith3VectorAndUnit *detectorAmBeSourcePositionCmd;
-
+        G4UIcmdWithADoubleAndUnit *detectorAmBeRotationYCmd;
+        G4UIcmdWithADoubleAndUnit *detectorAmBeRotationXCmd;
+        
         G4UIcmdWithABool *detectorLabWallsOnCmd;
 };
 

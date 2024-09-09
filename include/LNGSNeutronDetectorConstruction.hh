@@ -59,6 +59,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4double gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ;
 	    G4bool assemblePMTArray;
         G4ThreeVector BGOposition,AmBePosition;
+        G4double BGORotateX, BGORotateY, AmBeRotateX, AmBeRotateY;
 
         G4LogicalVolume* labWorld_log;
         G4VPhysicalVolume* labWorld_phys;
@@ -115,11 +116,15 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
   
         void SetBGO (G4bool);
         void SetBGOposition(G4ThreeVector);
+        void SetBGORotateX (G4double val){BGORotateX=val;};
+        void SetBGORotateY (G4double val){BGORotateY=val;};
 
     public:
   
         void SetAmBeSource (G4bool);
         void SetAmBePosition(G4ThreeVector);
+        void SetAmBeRotateX (G4double val){AmBeRotateX=val;};
+        void SetAmBeRotateY (G4double val){AmBeRotateY=val;};
 
     public:
         

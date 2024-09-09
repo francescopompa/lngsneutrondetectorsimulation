@@ -267,7 +267,11 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    false, 0, true); // Turn off the on-the-fly overlap check
     
     if(BGODetectorOn){
-        new G4PVPlacement(0,BGOposition,
+        G4RotationMatrix* BGORotation=new G4RotationMatrix();
+        BGORotation->rotateX(BGORotateX);
+        BGORotation->rotateY(BGORotateY);
+
+        new G4PVPlacement(BGORotation,BGOposition,
                    BGO->GetMainLogicalVolume(), "BGOdetectorAirGap", labWorld_log,
                    false, 0, true);
     }
@@ -333,17 +337,21 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         G4SubtractionSolid*AmBeCapsula_solid=new G4SubtractionSolid("AmBeCapsula_solid",
             AmBeSolid_1,AmBeSolid_2, 0, G4ThreeVector(0.,0.,0.));
 
+        G4RotationMatrix* AmBeRotation=new G4RotationMatrix();
+        AmBeRotation->rotateX(AmBeRotateX);
+        AmBeRotation->rotateY(AmBeRotateY);
+
         AmBeHousingLogicalVolume=new G4LogicalVolume(AmBeCapsula_solid,
             ptrMaterials->GetMaterial("Steel"),"AmBeHousingLogical");
         
-        new G4PVPlacement(0,AmBePosition,
+        new G4PVPlacement(AmBeRotation,AmBePosition,
             AmBeHousingLogicalVolume, "AmBeSteelHousing", labWorld_log,
             false, 0, true);
 
         AmBeSourceLogicalVolume=new G4LogicalVolume(AmBeSolid_2,
             ptrMaterials->GetMaterial("Vacuum"),"AmBeSourceLogical");
 
-        new G4PVPlacement(0,AmBePosition,
+        new G4PVPlacement(AmBeRotation,AmBePosition,
             AmBeSourceLogicalVolume, "AmBeSource", labWorld_log,
             false, 0, true);
     }
