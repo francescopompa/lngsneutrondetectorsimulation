@@ -108,13 +108,7 @@ void LNGSNeutronDetectorGeneratorAmBeSOURCES4A::GeneratePrimaryVertex(G4Event* e
 {
 
     G4double probability_state;
-//    G4double time = (firstNode->timeOfEvent) / ns;
-//    G4ThreeVector pos = G4ThreeVector(firstNode->pos);
-//    G4double singleNeutronEnergy = 0.0;
 
-    // Need to be changed by including messenger
-    G4double time = 0.;
-    G4ThreeVector pos = G4ThreeVector(0,0,0);
     G4double singleNeutronEnergy = 0.0;
 
 
@@ -122,7 +116,6 @@ void LNGSNeutronDetectorGeneratorAmBeSOURCES4A::GeneratePrimaryVertex(G4Event* e
     // Down below are the cumulative probabilities
     G4double AmBe_n0 = 0.270;
     G4double AmBe_n1 = 0.897;
-//    G4double AmBe_n1 = 0.627;
 
     // First determine the neutron group
     probability_state = G4UniformRand();
@@ -143,39 +136,28 @@ void LNGSNeutronDetectorGeneratorAmBeSOURCES4A::GeneratePrimaryVertex(G4Event* e
 
     // Choose the neutron energy for the particular state
     singleNeutronEnergy = GetNeutronEnergy(state);
-    G4cout<<"\n Generating Event from  Group n"<<state<<" with a Neutron Energy of "<<singleNeutronEnergy<<" MeV\n";
+
+//    G4cout<<"\n Generating Event from  Group n"<<state<<" with a Neutron Energy of "<<singleNeutronEnergy<<" MeV\n";
 
     // now generate a neutron (Adopted from AmBe generator)
     ParticleSource->SetParticleDefinition(neutron);
-//    ParticleSource->GetPosDist()->SetCentreCoords(pos);
-//    ParticleSource->GetAngDist()->SetParticleMomentumDirection(G4ThreeVector(0,0,1));
+    ParticleSource->SetParticleTime(0.*ns);
     ParticleSource->GetAngDist()->SetAngDistType("iso");
-//    ParticleSource->GetEneDist()->SetMonoEnergy(singleNeutronEnergy * MeV);
     ParticleSource->GetEneDist()->SetMonoEnergy(singleNeutronEnergy);
-    // Set the time (adopted from Sally's AlphaN generator)
-//    SetParentTime(time);
-//    if (LNGSNeutronDetectorManager->GetGenTimeZero())
-//    {
-//        ParticleSource->GetCurrentSource()->SetParticleTime(0 * ns);
-//    }
-//    else
-//    {
-//        ParticleSource->GetCurrentSource()->SetParticleTime(time * ns);
-//    }
+  
     ParticleSource->GeneratePrimaryVertex(event);
-//    LNGSNeutronDetectorManager->AddPrimaryParticle(GetParticleInfo(ParticleSource));
 
     //Generate correlated gamma only for 1st excited state (two gamma emission for the 2nd state is very low, and thus ignored)
     if (state == 1)
     {
 
         ParticleSource->SetParticleDefinition(gamma);
-//        ParticleSource->GetPosDist()->SetCentreCoords(pos);
+        ParticleSource->SetParticleTime(0.*ns);
         ParticleSource->GetEneDist()->SetMonoEnergy(4439. * keV);
-//        ParticleSource->GetAngDist()->SetParticleMomentumDirection(G4ThreeVector(0,0,1));
         ParticleSource->GetAngDist()->SetAngDistType("iso");
+
         ParticleSource->GeneratePrimaryVertex(event);
-//        LNGSNeutronDetectorManager->AddPrimaryParticle(GetParticleInfo(ParticleSource));
+
     }
 }
 
