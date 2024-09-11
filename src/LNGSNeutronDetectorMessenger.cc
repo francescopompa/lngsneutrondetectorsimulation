@@ -168,6 +168,14 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorBGORotationYCmd->SetDefaultValue(0*deg);
     detectorBGORotationYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    detectorAmBeSourceOnCmd = new G4UIcmdWithABool("/LNGS/detector/AmBeSourceOn", this);
+    detectorAmBeSourceOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
+    detectorAmBeSourceOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorAmBeSourcePositionCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/AmBePosition", this);
+    detectorAmBeSourcePositionCmd->SetGuidance("Set position of AmBe source capsula");
+    detectorAmBeSourcePositionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
     detectorAmBeRotationXCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/AmBeRotationX",this);
     detectorAmBeRotationXCmd->SetGuidance("Adjust the AmBe Source by ratating along X-Axis");
     detectorAmBeRotationXCmd->SetDefaultValue(0*deg);
@@ -178,18 +186,21 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorAmBeRotationYCmd->SetDefaultValue(0*deg);
     detectorAmBeRotationYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-
-    detectorAmBeSourceOnCmd = new G4UIcmdWithABool("/LNGS/detector/AmBeSourceOn", this);
-    detectorAmBeSourceOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
-    detectorAmBeSourceOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
-    detectorAmBeSourcePositionCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/AmBePosition", this);
-    detectorAmBeSourcePositionCmd->SetGuidance("Set position of AmBe source capsula");
-    detectorAmBeSourcePositionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
-
     detectorLabWallsOnCmd = new G4UIcmdWithABool("/LNGS/detector/LabWallsOn", this);
     detectorLabWallsOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
     detectorLabWallsOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorLabWallPositionCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/LabWallPosition", this);
+    detectorLabWallPositionCmd->SetGuidance("Set position of Lab Walls");
+    detectorLabWallPositionCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorLabDimentionsCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/LabDimetions", this);
+    detectorLabDimentionsCmd->SetGuidance("Set dimentions of Lab (width, deapth and height)");
+    detectorLabDimentionsCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorLabWallThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/LabWallThickness",this);
+    detectorLabWallThicknessCmd->SetGuidance("Adjust the Thickness of Lab Walls");
+    detectorLabWallThicknessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
 }
 
@@ -236,6 +247,9 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorBGORotationYCmd;
     delete detectorAmBeRotationXCmd;
     delete detectorAmBeRotationYCmd;
+    delete detectorLabWallPositionCmd;
+    delete detectorLabDimentionsCmd;
+    delete detectorLabWallThicknessCmd;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -333,13 +347,13 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
         detectorConstruction->SetBGORotateX(detectorBGORotationXCmd->GetNewDoubleValue(newValue));
     
     if (command==detectorBGORotationYCmd)
-        detectorConstruction->SetBGORotateX(detectorBGORotationYCmd->GetNewDoubleValue(newValue));
+        detectorConstruction->SetBGORotateY(detectorBGORotationYCmd->GetNewDoubleValue(newValue));
 
     if (command==detectorAmBeRotationXCmd)
         detectorConstruction->SetAmBeRotateX(detectorBGORotationXCmd->GetNewDoubleValue(newValue));
     
     if (command==detectorAmBeRotationYCmd)
-        detectorConstruction->SetAmBeRotateX(detectorBGORotationYCmd->GetNewDoubleValue(newValue));
+        detectorConstruction->SetAmBeRotateY(detectorBGORotationYCmd->GetNewDoubleValue(newValue));
 
     if (command==detectorAmBeSourceOnCmd)
         detectorConstruction->SetAmBeSource(detectorAmBeSourceOnCmd->GetNewBoolValue(newValue));
@@ -348,6 +362,15 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
         detectorConstruction->SetAmBePosition(detectorAmBeSourcePositionCmd->GetNew3VectorValue(newValue));
 
     if (command==detectorLabWallsOnCmd)
-        detectorConstruction->SetLabWalls(detectorLabWallsOnCmd->GetNewBoolValue(newValue));
+        detectorConstruction->SetLabWallsOn(detectorLabWallsOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorLabWallPositionCmd)
+        detectorConstruction->SetLabWallPosition(detectorLabWallPositionCmd->GetNew3VectorValue(newValue));
+
+    if (command==detectorLabDimentionsCmd)
+        detectorConstruction->SetLabDimentions(detectorLabDimentionsCmd->GetNew3VectorValue(newValue));
+    
+    if (command==detectorLabWallThicknessCmd)
+        detectorConstruction->SetLabWallThickness(detectorLabWallThicknessCmd->GetNewDoubleValue(newValue));
 
 }

@@ -58,8 +58,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4double airGapBetweenSuperModulesY, airGapBetweenSuperModulesZ;
         G4double gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ;
 	    G4bool assemblePMTArray;
-        G4ThreeVector BGOposition,AmBePosition;
-        G4double BGORotateX, BGORotateY, AmBeRotateX, AmBeRotateY;
+        G4ThreeVector BGOposition,AmBePosition,LabWallPosition,LabDimentions;
+        G4double BGORotateX, BGORotateY, AmBeRotateX, AmBeRotateY,LabWallThickness;
 
         G4LogicalVolume* labWorld_log;
         G4VPhysicalVolume* labWorld_phys;
@@ -69,6 +69,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4LogicalVolume* gammaSourceCenterLogicalVolume;
         G4LogicalVolume* AmBeSourceLogicalVolume;
         G4LogicalVolume* AmBeHousingLogicalVolume;
+        G4LogicalVolume* AmBeRodLogicalVolume;
+        G4LogicalVolume* AmBeMainLogicalVolume;
         G4LogicalVolume* LabWallsLogicalVolume;
 
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;
@@ -100,7 +102,6 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
     public:
      
         void SetOverlapCheck(G4bool val){checkOverlap=val;}
-        void SetLabWalls(G4bool val){LabWallsOn=val;}
         void SetPMTAssembly(G4bool val){assemblePMTArray=val;}
         void SetScintillatorAbsLength (G4double);	
         void SetESRReflectivity (G4double);
@@ -125,6 +126,12 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetAmBePosition(G4ThreeVector);
         void SetAmBeRotateX (G4double val){AmBeRotateX=val;};
         void SetAmBeRotateY (G4double val){AmBeRotateY=val;};
+
+    public:
+        void SetLabWallsOn(G4bool val){LabWallsOn=val;};
+        void SetLabWallPosition(G4ThreeVector);
+        void SetLabDimentions(G4ThreeVector);
+        void SetLabWallThickness(G4double);
 
     public:
         
