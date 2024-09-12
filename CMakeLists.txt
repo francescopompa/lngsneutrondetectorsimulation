@@ -120,6 +120,12 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   jobSubmission/haddROOT.sh
   jobSubmission/wrapper.sh
   jobSubmission/mainWrapper.sh
+  generator/AmBe_SOURCES4A_n0_neutronCDF.dat
+  generator/AmBe_SOURCES4A_n1_neutronCDF.dat
+  generator/AmBe_SOURCES4A_n2_neutronCDF.dat
+  generator/AmBe_SOURCES4A_n0_neutronEnergy.dat
+  generator/AmBe_SOURCES4A_n1_neutronEnergy.dat
+  generator/AmBe_SOURCES4A_n2_neutronEnergy.dat
   )
 
 foreach(_script ${LNGSNEUTRONDETECTOR_SCRIPTS})
