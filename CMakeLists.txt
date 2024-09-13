@@ -98,6 +98,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/geantino_run_volume.mac
   macros/preRun.mac
   macros/preRunBatch.mac
+  macros/preRunTOF.mac
   macros/neutron_run_volume.mac
   macros/Cf252_neutron_run.mac
   macros/Cf252_neutron_shooting_straight.mac
@@ -105,6 +106,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/optPhoton_run_volume.mac
   macros/optPhoton_run.mac
   macros/GammaSources.mac
+  macros/AmBeSource.mac
   macros/GammaSourcesBatch.mac
   macros/thermalNeutron_run_GdFoil.mac
   macros/spectra/Cf252_NeutronISOSpectrum.dat
