@@ -383,7 +383,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         AmBeSourceLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Green"));
 
         new G4PVPlacement(0,G4ThreeVector(0,0,-AmBeRodBottomHeight/2),
-            AmBeSourceLogicalVolume, "AmBeSteelHousing", AmBeMainLogicalVolume,
+            AmBeSourceLogicalVolume, "AmBeSource", AmBeMainLogicalVolume,
             false, 0, true);
 
         G4Tubs*AmBeRodSolid_1=new G4Tubs("AmBeRodSolid_1",

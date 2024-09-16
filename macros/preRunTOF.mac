@@ -62,7 +62,7 @@
 #/LNGS/run/setRandomSeed 819536
 
 ### Turn on volume overlap checks
-/LNGS/detector/checkOverlap true
+/LNGS/detector/checkOverlap false
 
 ### Add the PMT array to the detector geometry
 /LNGS/detector/assemblePMTArray true

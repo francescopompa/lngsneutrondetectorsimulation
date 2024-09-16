@@ -24,8 +24,8 @@
 
 /LNGS/GeneratorAmBe/type Volume
 /LNGS/GeneratorAmBe/shape Sphere
-/LNGS/GeneratorAmBe/centre 0 5 210 cm
-/LNGS/GeneratorAmBe/radius 2.6 cm 
+/LNGS/GeneratorAmBe/centre 0 18 210 cm
+/LNGS/GeneratorAmBe/radius 10 cm 
 /LNGS/GeneratorAmBe/confine AmBeSource
 
 # place the isotopes in the middle of the target, at rest.
