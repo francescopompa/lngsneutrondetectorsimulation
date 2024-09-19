@@ -181,7 +181,7 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorAmBeRotationXCmd->SetDefaultValue(0*deg);
     detectorAmBeRotationXCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-    detectorAmBeRotationYCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/AmBeRotationX",this);
+    detectorAmBeRotationYCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/AmBeRotationY",this);
     detectorAmBeRotationYCmd->SetGuidance("Adjust the AmBe Source by ratating along Y-Axis");
     detectorAmBeRotationYCmd->SetDefaultValue(0*deg);
     detectorAmBeRotationYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
