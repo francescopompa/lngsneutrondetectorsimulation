@@ -510,6 +510,7 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "Plexiglass") material = Plexiglass;
     else if (name == "BGO") material = BGO;
     else if (name == "Beryllium") material = Beryllium;
+    else if (name == "Concrete") material = Concrete;
     else {
 	G4cout <<"The requested material is not found. Air is used by default." << G4endl;
         material = Air;
