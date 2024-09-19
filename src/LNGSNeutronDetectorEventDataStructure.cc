@@ -81,6 +81,17 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitBGOTrackID = new vector<int>;
     hitBGOParentID = new vector<int>;    
 
+    // LabWalls hit information
+    numberOfLabWallsSteps=0;
+    hitLabWallsParticleName = new vector<string>;
+    hitLabWallsProcessName = new vector<string>;
+    hitLabWallsCreatorProcessName = new vector<string>;
+    hitLabWallsTime_ns = new vector<float>;
+    hitLabWallsEnergyDeposit_keV = new vector<float>;
+    hitLabWallsEnergyKinetic_keV = new vector<float>;
+    hitLabWallsTrackID = new vector<int>;
+    hitLabWallsParentID = new vector<int>;  
+
     //Primary information
     numberOfPrimaries=0;
     primaryParticleName = new vector<string>;
@@ -149,6 +160,15 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitBGOEnergyKinetic_keV;
     delete hitBGOTrackID;
     delete hitBGOParentID;
+
+    delete hitLabWallsParticleName;
+    delete hitLabWallsProcessName;
+    delete hitLabWallsCreatorProcessName;
+    delete hitLabWallsTime_ns;
+    delete hitLabWallsEnergyDeposit_keV;
+    delete hitLabWallsEnergyKinetic_keV;
+    delete hitLabWallsTrackID;
+    delete hitLabWallsParentID;
 
     delete primaryParticleName;
     delete primaryVolumeName;
@@ -219,6 +239,16 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitBGOEnergyKinetic_keV->clear();
     hitBGOTrackID->clear();
     hitBGOParentID->clear();
+
+    numberOfLabWallsSteps=0;
+    hitLabWallsParticleName->clear();
+    hitLabWallsProcessName->clear();
+    hitLabWallsCreatorProcessName->clear();
+    hitLabWallsTime_ns->clear();
+    hitLabWallsEnergyDeposit_keV->clear();
+    hitLabWallsEnergyKinetic_keV->clear();
+    hitLabWallsTrackID->clear();
+    hitLabWallsParentID->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();

@@ -154,9 +154,6 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4RotationMatrix *rotPMTv2 = new G4RotationMatrix();
     rotPMTv2->rotateY(270. * deg);
 
-    //BGODetector
-    BGO=new LNGSNeutronDetectorBGO();
-
     for (G4int i=1; i<=nSuperModulesZ; i++){
         // The nY x nZ scintillator array lies on y-z plane
         // The enumeration starts from 1st row on the
@@ -267,7 +264,8 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    shielding->GetMainLogicalVolume(), "Shielding", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
     
-    if(BGODetectorOn){
+    BGO=new LNGSNeutronDetectorBGO();
+    if(BGODetectorOn){        
         G4RotationMatrix* BGORotation=new G4RotationMatrix();
         BGORotation->rotateX(BGORotateX);
         BGORotation->rotateY(BGORotateY);
@@ -275,6 +273,13 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         new G4PVPlacement(BGORotation,BGOposition,
                    BGO->GetMainLogicalVolume(), "BGOdetectorAirGap", labWorld_log,
                    false, 0, true);
+    }
+
+    LabWalls=new LNGSNeutronDetectorLabWalls(LabDimentions,LabWallThickness);
+     if (LabWallsOn){        
+        new G4PVPlacement(0, LabWallPosition,
+            LabWalls->GetMainLogicalVolume(), "LabWall", labWorld_log,
+            false, 0, true);
     }
 
     if(gammaSourceOn){
@@ -408,37 +413,6 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
             AmBeMainLogicalVolume, "AmBeSourceAirGap", labWorld_log,
             false, 0, true);
         
-    }
-
-    if (LabWallsOn){
-    //    G4double LabY=314*cm;
-    //    G4double LabZ=559*cm;
-    //    G4double LabX=436*cm;
-        G4double LabX=LabDimentions.x();
-        G4double LabY=LabDimentions.y();
-        G4double LabZ=LabDimentions.z();
-
-        G4cout<<LabDimentions.x()<<"  "<<LabDimentions.y()<<"  "<<LabDimentions.z()<<"  \n";
-
-    //    G4double WallThickness=10*cm;
-
-        G4Box*WallSolid_1=new G4Box("WallSolid_1",
-            LabX/2+LabWallThickness,LabY/2+LabWallThickness,LabZ/2+LabWallThickness);
-
-        G4Box*WallSolid_2=new G4Box("WallSolid_2",
-            LabX/2,LabY/2,LabZ/2);
-
-        G4SubtractionSolid*LabWalls_solid=new G4SubtractionSolid("LabWalls_solid",
-            WallSolid_1,WallSolid_2, 0, G4ThreeVector(0.,0.,0.));
-
-        LabWallsLogicalVolume=new G4LogicalVolume(LabWalls_solid,
-            ptrMaterials->GetMaterial("Concrete"),"LabWallsLogical");
-        
-        LabWallsLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Orange"));
-        
-        new G4PVPlacement(0, LabWallPosition,
-            LabWallsLogicalVolume, "LabWall", labWorld_log,
-            false, 0, true);
     }
     
 

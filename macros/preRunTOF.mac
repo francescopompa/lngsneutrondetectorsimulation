@@ -73,11 +73,14 @@
 ### Save only the steps with non-zero energy deposits in the output
 /LNGS/analysis/energyDepositsOnly true
 
+### Save the LabWall Hits 
+/LNGS/analysis/saveLabWallHits true
+
 ### Turn off the track position recording by default
 /LNGS/analysis/saveTrackPositionInScintillator false
 
 ### Turn on Dicebox model for Gd and/or choose Photon Evaporation
-/LNGS/physics/setDiceboxGd false
+/LNGS/physics/setDiceboxGd true
 /LNGS/physics/setPhotonEvaporation true
 
 ### Turn on/off scintillation and Cerenkov light

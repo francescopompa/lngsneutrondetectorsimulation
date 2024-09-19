@@ -61,6 +61,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         void SetNumberOfEvents (G4int nEvents) {numberOfEvents = nEvents;}	
         void SetSeedNumber (G4long runSeed) {seedNumber = runSeed;}
 	void SaveEnergyDepositsOnly(G4bool save){saveNonZeroEnergyDepositsOnly = save;}
+    void SaveLabWallHits(G4bool save){saveLabWallHits = save;}
 	void SavePositionInScintillator(G4bool save){savePositionInScintillator = save;}
         void SaveLCEMapHit(G4int superModule, G4int parentID, G4double wavelength, G4int pheNumber);
 
@@ -77,11 +78,12 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
 
     private:
         G4String outputFileName;
-	G4String outputFileDir;
+	    G4String outputFileDir;
         G4int iScintillatorModuleHitsCollectionID;
         G4int iPmtHitsCollectionID;
         G4int iShieldingHitsCollectionID;
         G4int iBGOHitsCollectionID;
+        G4int iLabWallsHitsCollectionID;
 
 	TFile *outputFile;
 	TTree *outputEventTree;
@@ -99,6 +101,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         G4int numberOfEvents;
         G4long seedNumber;
 	G4bool saveNonZeroEnergyDepositsOnly;
+    G4bool saveLabWallHits;
 	G4bool savePositionInScintillator;
 
 	LNGSNeutronDetectorEventDataStructure *eventDataStructure;
