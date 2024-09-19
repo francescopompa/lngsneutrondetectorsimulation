@@ -129,7 +129,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     // Event information
     outputEventTree->Branch("eventNumber", &eventDataStructure->eventNumber, "eventNumber/I");
 
-    // Scintillator hit information
+//    // Scintillator hit information
     outputEventTree->Branch("numberOfScintSteps", &eventDataStructure->numberOfScintSteps, "numberOfScintSteps/I");
     outputEventTree->Branch("stepParticleName", "vector<string>",  &eventDataStructure->hitParticleName);
     outputEventTree->Branch("stepProcessName", "vector<string>",  &eventDataStructure->hitProcessName);
@@ -147,7 +147,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepTrackID", "vector<int>", &eventDataStructure->hitTrackID);
     outputEventTree->Branch("stepParentID", "vector<int>", &eventDataStructure->hitParentID);
 
-    // PMT hit information
+//    // PMT hit information
     outputEventTree->Branch("numberOfPmtHits", &eventDataStructure->numberOfPmtHits, "numberOfPmtHits/I");
     outputEventTree->Branch("pmtHitTime_ns", "vector<float>", &eventDataStructure->hitPmtTime_ns);
     outputEventTree->Branch("pmtHitEnergy_eV", "vector<float>", &eventDataStructure->hitPmtEnergy_eV);
@@ -168,7 +168,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepShieldingTrackID", "vector<int>", &eventDataStructure->hitShieldingTrackID);
     outputEventTree->Branch("stepShieldingParentID", "vector<int>", &eventDataStructure->hitShieldingParentID);
 
-    // BGO hit information
+//    // BGO hit information
     outputEventTree->Branch("numberOfBGOSteps", &eventDataStructure->numberOfBGOSteps, "numberOfBGOSteps/I");
     outputEventTree->Branch("stepBGOParticleName", "vector<string>",  &eventDataStructure->hitBGOParticleName);
     outputEventTree->Branch("stepBGOProcessName", "vector<string>",  &eventDataStructure->hitBGOProcessName);
@@ -180,15 +180,15 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepBGOParentID", "vector<int>", &eventDataStructure->hitBGOParentID);
 
     // LabWall hit information
-    outputEventTree->Branch("numberOfLabWallSteps", &eventDataStructure->numberOfBGOSteps, "numberOfBGOSteps/I");
-    outputEventTree->Branch("stepLabWallParticleName", "vector<string>",  &eventDataStructure->hitBGOParticleName);
-    outputEventTree->Branch("stepLabWallProcessName", "vector<string>",  &eventDataStructure->hitBGOProcessName);
-    outputEventTree->Branch("stepLabWallCreatorProcessName", "vector<string>",  &eventDataStructure->hitBGOCreatorProcessName);
-    outputEventTree->Branch("stepLabWallTime_ns", "vector<float>",  &eventDataStructure->hitBGOTime_ns);
-    outputEventTree->Branch("stepLabWallEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitBGOEnergyDeposit_keV);
-    outputEventTree->Branch("stepLabWallEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitBGOEnergyKinetic_keV);
-    outputEventTree->Branch("stepLabWallTrackID", "vector<int>", &eventDataStructure->hitBGOTrackID);
-    outputEventTree->Branch("stepLabWallParentID", "vector<int>", &eventDataStructure->hitBGOParentID);
+    outputEventTree->Branch("numberOfLabWallSteps", &eventDataStructure->numberOfLabWallsSteps, "numberOfLabWallSteps/I");
+    outputEventTree->Branch("stepLabWallParticleName", "vector<string>",  &eventDataStructure->hitLabWallsParticleName);
+    outputEventTree->Branch("stepLabWallProcessName", "vector<string>",  &eventDataStructure->hitLabWallsProcessName);
+    outputEventTree->Branch("stepLabWallCreatorProcessName", "vector<string>",  &eventDataStructure->hitLabWallsCreatorProcessName);
+    outputEventTree->Branch("stepLabWallTime_ns", "vector<float>",  &eventDataStructure->hitLabWallsTime_ns);
+    outputEventTree->Branch("stepLabWallEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitLabWallsEnergyDeposit_keV);
+    outputEventTree->Branch("stepLabWallEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitLabWallsEnergyKinetic_keV);
+    outputEventTree->Branch("stepLabWallTrackID", "vector<int>", &eventDataStructure->hitLabWallsTrackID);
+    outputEventTree->Branch("stepLabWallParentID", "vector<int>", &eventDataStructure->hitLabWallsParentID);
 
 
     // Primary particle information
@@ -221,7 +221,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
 
 void LNGSNeutronDetectorAnalysisManager::EndOfRun(const G4Run *)
 {
-
+    
     outputFile->cd();
     outputFile->Write();
     outputFile->Close();
@@ -234,7 +234,6 @@ void LNGSNeutronDetectorAnalysisManager::EndOfRun(const G4Run *)
 
 void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
 {
-
     if(iScintillatorModuleHitsCollectionID == -1){
         G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
         iScintillatorModuleHitsCollectionID = pSDManager->GetCollectionID("ScintillatorModuleHitsCollection");
@@ -253,7 +252,7 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
     }
     if(iLabWallsHitsCollectionID == -1){
         G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
-        iBGOHitsCollectionID = pSDManager->GetCollectionID("LabWallsHitsCollection");
+        iLabWallsHitsCollectionID = pSDManager->GetCollectionID("LabWallsHitsCollection");
     }
 
 }
@@ -264,7 +263,6 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
 
 void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 {
-
     eventsDir->cd();
 //    outputFile->cd();
     G4HCofThisEvent* pHCofThisEvent = pEvent->GetHCofThisEvent();
@@ -273,7 +271,6 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     LNGSNeutronDetectorShieldingHitsCollection *pShieldingHitsCollection = 0;
     LNGSNeutronDetectorBGOHitsCollection *pBGOHitsCollection = 0;
     LNGSNeutronDetectorLabWallsHitsCollection *pLabWallsHitsCollection = 0;
-
 
     G4int nScintHits = 0;
     G4int nScintSteps = 0;
@@ -389,8 +386,8 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
         }
         // Loop over LabWalls hits
         if(saveLabWallHits){
-            for (G4int i=0; i<nBGOHits; i++){
-                LNGSNeutronDetectorBGOHit *pHit = (*pBGOHitsCollection)[i];
+            for (G4int i=0; i<nLabWallsHits; i++){
+                LNGSNeutronDetectorLabWallsHit *pHit = (*pLabWallsHitsCollection)[i];
                 energyDep = pHit->GetEnergyDeposit()/keV; // energy deposit in this hit
                 if ( saveNonZeroEnergyDepositsOnly && !energyDep ) continue; // ignore zero energy deposits
                 eventDataStructure->hitLabWallsParticleName->push_back(pHit->GetParticleName());
@@ -404,7 +401,6 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
                 nLabWallsSteps++;
             }
         }
-
     }
 
     // Step number information

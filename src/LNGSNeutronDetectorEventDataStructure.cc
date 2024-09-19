@@ -40,6 +40,9 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitVolumeName = new vector<string>;
     hitProcessName = new vector<string>;
     hitCreatorProcessName = new vector<string>;
+    hitPositionX_mm=new vector<float>;
+    hitPositionY_mm=new vector<float>;
+    hitPositionZ_mm=new vector<float>;
     hitTime_ns = new vector<float>; 
     hitEnergyDeposit_keV = new vector<float>;
     hitEnergyDepositBirksCorrected_keV = new vector<float>;
@@ -127,6 +130,9 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitProcessName;
     delete hitCreatorProcessName;
     delete hitTime_ns;
+    delete hitPositionX_mm;
+    delete hitPositionY_mm;
+    delete hitPositionZ_mm;
     delete hitEnergyDeposit_keV;
     delete hitEnergyKinetic_keV;
     delete hitEnergyDepositBirksCorrected_keV;
@@ -203,6 +209,9 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitVolumeName->clear();
     hitProcessName->clear();
     hitCreatorProcessName->clear();
+    hitPositionX_mm->clear();
+    hitPositionY_mm->clear();
+    hitPositionZ_mm->clear();
     hitTime_ns->clear();
     hitEnergyDeposit_keV->clear();
     hitEnergyDepositBirksCorrected_keV->clear();
