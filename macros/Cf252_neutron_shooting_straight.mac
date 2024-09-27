@@ -27,7 +27,7 @@
 # Initialize kernel
 /run/initialize
 
-/LNGS/analysis/outputFileDir ./SimulationOutput
+/LNGS/analysis/outputFileDir .
 #/LNGS/analysis/outputFileName neutron_Cf252_UniformScintillator_CaptureTime_24x24_1p25cm_25um_Gd
 /LNGS/analysis/outputFileName neutron_Cf252_dummy
 

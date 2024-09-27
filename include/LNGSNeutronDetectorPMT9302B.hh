@@ -14,7 +14,7 @@ class LNGSNeutronDetectorPMT9302B
 {
 
 public:
-    LNGSNeutronDetectorPMT9302B();
+    LNGSNeutronDetectorPMT9302B(G4double pmtGlassFaceHeight=49.4*CLHEP::mm);
     ~LNGSNeutronDetectorPMT9302B();
 
     G4LogicalVolume* GetMainLogicalVolume();

@@ -18,7 +18,8 @@ Change Log
     Apr-21-2022 - Shielding hit information added
     		  Volume name in the shielding hit removed, since it is redundant
     Feb-13-2024 - Birks-corrected energy information added		  
-    Feb-23-2024 - LCE map hits now added		  
+    Feb-23-2024 - LCE map hits now added
+    Sep-27-2024 - BGO and Lab Wall hits added    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -69,6 +70,28 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitShieldingEnergyKinetic_keV = new vector<float>;
     hitShieldingTrackID = new vector<int>;
     hitShieldingParentID = new vector<int>;    
+
+    // BGO hit information
+    numberOfBGOSteps=0;
+    hitBGOParticleName = new vector<string>;
+    hitBGOProcessName = new vector<string>;
+    hitBGOCreatorProcessName = new vector<string>;
+    hitBGOTime_ns = new vector<float>;
+    hitBGOEnergyDeposit_keV = new vector<float>;
+    hitBGOEnergyKinetic_keV = new vector<float>;
+    hitBGOTrackID = new vector<int>;
+    hitBGOParentID = new vector<int>;    
+
+    // LabWalls hit information
+    numberOfLabWallsSteps=0;
+    hitLabWallsParticleName = new vector<string>;
+    hitLabWallsProcessName = new vector<string>;
+    hitLabWallsCreatorProcessName = new vector<string>;
+    hitLabWallsTime_ns = new vector<float>;
+    hitLabWallsEnergyDeposit_keV = new vector<float>;
+    hitLabWallsEnergyKinetic_keV = new vector<float>;
+    hitLabWallsTrackID = new vector<int>;
+    hitLabWallsParentID = new vector<int>;  
 
     //Primary information
     numberOfPrimaries=0;
@@ -130,6 +153,24 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitShieldingTrackID;
     delete hitShieldingParentID;
 
+    delete hitBGOParticleName;
+    delete hitBGOProcessName;
+    delete hitBGOCreatorProcessName;
+    delete hitBGOTime_ns;
+    delete hitBGOEnergyDeposit_keV;
+    delete hitBGOEnergyKinetic_keV;
+    delete hitBGOTrackID;
+    delete hitBGOParentID;
+
+    delete hitLabWallsParticleName;
+    delete hitLabWallsProcessName;
+    delete hitLabWallsCreatorProcessName;
+    delete hitLabWallsTime_ns;
+    delete hitLabWallsEnergyDeposit_keV;
+    delete hitLabWallsEnergyKinetic_keV;
+    delete hitLabWallsTrackID;
+    delete hitLabWallsParentID;
+
     delete primaryParticleName;
     delete primaryVolumeName;
     delete primaryTime_ns;
@@ -190,6 +231,26 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitShieldingEnergyKinetic_keV->clear();
     hitShieldingTrackID->clear();
     hitShieldingParentID->clear();
+
+    numberOfBGOSteps=0;
+    hitBGOParticleName->clear();
+    hitBGOProcessName->clear();
+    hitBGOCreatorProcessName->clear();
+    hitBGOTime_ns->clear();
+    hitBGOEnergyDeposit_keV->clear();
+    hitBGOEnergyKinetic_keV->clear();
+    hitBGOTrackID->clear();
+    hitBGOParentID->clear();
+
+    numberOfLabWallsSteps=0;
+    hitLabWallsParticleName->clear();
+    hitLabWallsProcessName->clear();
+    hitLabWallsCreatorProcessName->clear();
+    hitLabWallsTime_ns->clear();
+    hitLabWallsEnergyDeposit_keV->clear();
+    hitLabWallsEnergyKinetic_keV->clear();
+    hitLabWallsTrackID->clear();
+    hitLabWallsParentID->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();

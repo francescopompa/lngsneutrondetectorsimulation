@@ -4,7 +4,7 @@
 #/control/verbose 2
 #/control/saveHistory
 /run/verbose 0
-/tracking/verbose 1
+/tracking/verbose 0
 /event/verbose 0
 
 #

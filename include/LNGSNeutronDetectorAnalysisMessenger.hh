@@ -40,6 +40,7 @@ class LNGSNeutronDetectorAnalysisMessenger: public G4UImessenger
 	G4UIcmdWithAString* analysisOutputFileCmd;
 	G4UIcmdWithABool* analysisSaveNonZeroEnergyStepsOnlyCmd;
 	G4UIcmdWithABool* analysisSavePositionInScintillatorCmd;
+	G4UIcmdWithABool* analysisSaveLabWallHitsCmd;
 
 };
 

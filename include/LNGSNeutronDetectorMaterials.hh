@@ -37,10 +37,10 @@ class LNGSNeutronDetectorMaterials
     private:
         
         G4Element *Hydrogen, *Carbon, *Oxygen;
-	G4Material *Air, *Lead, *Gadolinium, *PVT, *Vacuum;
+	G4Material *Air, *Lead, *Beryllium, *Gadolinium, *PVT, *Vacuum;
 	G4Material *PVTGdDoped, *ESR, *Tyvek;
 	G4Material *BorosilicateGlass, *Bialkali, *Kovar, *Ceramic;
-	G4Material *Steel, *Aluminum, *NiFeAlloy, *Polyethylene;
+	G4Material *Steel, *Aluminum, *NiFeAlloy, *Polyethylene, *BGO, *Concrete;
 	G4Material *SiliconeRubber, *PVC, *Acetal, *MuMetal, *BeCu, *PCB, *Plexiglass;
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;

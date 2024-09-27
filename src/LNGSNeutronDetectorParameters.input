@@ -4,9 +4,9 @@
 //------------------------------------
 
 //LabWorld dimensions
-labX = 6.*m;
-labY = 6.*m;
-labZ = 6.*m;
+labX = 10.*m;
+labY = 10.*m;
+labZ = 10.*m;
 
 //Dimensions for scintillator modules
 scintBarX = 20.*cm;

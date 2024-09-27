@@ -7,7 +7,8 @@ was our intial choice before the low background (U/Th content) requirement.
 Change log
     Oct-4-2022 - Initial submission based on 3-inch Hamamatsu R6091 geometry
                  used previously
-    Oct-19-2022 - Glass window and glass envelope thicknesses changed		 
+    Oct-19-2022 - Glass window and glass envelope thicknesses changed
+    Sep-27-2024 - Adopting the changes implemented by Felix    
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -38,7 +39,7 @@ Change log
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 //                      LNGSNeutronDetectorPMT9302B
 //------++++++------++++++------++++++------++++++------++++++------++++++------
-LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
+LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B(G4double pmtGlassFaceHeight)
 {
 
     // Get material pointer
@@ -58,7 +59,7 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
   
     // Starting with the PMT glass first
     G4double pmtGlassFaceDiameter = 78*mm;
-    G4double pmtGlassFaceHeight = 49.4*mm;
+//    G4double pmtGlassFaceHeight = 49.4*mm;
     G4double pmtGlassBodyDiameter = 51.5*mm;
     pmtGlassTotalHeight = 113*mm;
 
@@ -103,7 +104,7 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
 
     G4Tubs* pvcSleeve_solid2 = new G4Tubs("pvcSleeve_solid2",
         pmtPVCSleeveBodyDiameter / 2.,
-	pmtPVCSleeveFaceDiameter / 2.,
+	pmtPVCSleeveFaceDiameter / 2.+0.01*mm,
 	pmtGlassTotalHeight / 2,
 	0. * deg, 360. * deg);
 
@@ -132,7 +133,7 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
 
     G4Tubs* pmtMagnetic_solid2 = new G4Tubs("pmtMagnetic_solid2",
         pmtMagneticShieldBodyDiameter / 2.,
-        pmtMagneticShieldFaceDiameter / 2.,
+        pmtMagneticShieldFaceDiameter / 2.+0.01*mm,
         pmtGlassTotalHeight / 2,
         0. * deg, 360. * deg);
 
@@ -148,8 +149,8 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
         ptrMaterials->GetMaterial("MuMetal"),
         "pmtMagneticShielding_log");
 
-//    pmtMagneticShield_log->SetVisAttributes(ptrMaterials->GetVisAttributes("Magenta"));
-    pmtMagneticShield_log->SetVisAttributes(G4VisAttributes::GetInvisible());
+    pmtMagneticShield_log->SetVisAttributes(ptrMaterials->GetVisAttributes("Magenta"));
+//    pmtMagneticShield_log->SetVisAttributes(G4VisAttributes::GetInvisible());
 
     PMTMagneticShield = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.),
         pmtMagneticShield_log, "PMTMagneticShield", mainLogicalVolume, false, 0, true);
@@ -164,7 +165,7 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
 
     G4Tubs* pmtBody_solid2 = new G4Tubs("pmtBody_solid2",
         pmtGlassBodyDiameter / 2.,
-        pmtGlassFaceDiameter / 2.,
+        pmtGlassFaceDiameter / 2.+0.01*mm,
         pmtGlassTotalHeight / 2,
         0. * deg, 360. * deg);
 
@@ -235,7 +236,7 @@ LNGSNeutronDetectorPMT9302B::LNGSNeutronDetectorPMT9302B()
 
     G4Tubs* pmtVacuum_solid2 = new G4Tubs("pmtVacuum_solid2",
         pmtVacuumBodyDiameter / 2.,
-        pmtVacuumFaceDiameter / 2.,
+        pmtVacuumFaceDiameter / 2.+0.01*mm,
         pmtVacuumHeight / 2,
         0. * deg, 360. * deg);
 

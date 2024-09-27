@@ -107,6 +107,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/GammaSources.mac
   macros/GammaSourcesBatch.mac
   macros/thermalNeutron_run_GdFoil.mac
+  macros/AmBeSource.mac
   macros/spectra/Cf252_NeutronISOSpectrum.dat
   macros/spectra/Cf252_NeutronISOSpectrum2.dat
   macros/spectra/Cf252_NeutronISOSpectrum3.dat
@@ -120,6 +121,12 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   jobSubmission/haddROOT.sh
   jobSubmission/wrapper.sh
   jobSubmission/mainWrapper.sh
+  generator/AmBe_SOURCES4A_n0_neutronCDF.dat
+  generator/AmBe_SOURCES4A_n1_neutronCDF.dat
+  generator/AmBe_SOURCES4A_n2_neutronCDF.dat
+  generator/AmBe_SOURCES4A_n0_neutronEnergy.dat
+  generator/AmBe_SOURCES4A_n1_neutronEnergy.dat
+  generator/AmBe_SOURCES4A_n2_neutronEnergy.dat  
   )
 
 foreach(_script ${LNGSNEUTRONDETECTOR_SCRIPTS})

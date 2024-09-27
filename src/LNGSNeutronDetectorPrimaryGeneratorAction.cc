@@ -5,14 +5,18 @@ extra futures for your own purposes.
 ********************************************************************************
 Change Log
     Aug-24-2021 - Initial submission
+    Sep-27-2024 - Felix' AmBe generator patch added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "LNGSNeutronDetectorPrimaryGeneratorAction.hh"
+#include "LNGSNeutronDetectorGeneratorAmBeSOURCES4A.hh"
+#include "LNGSNeutronDetectorPrimaryGeneratorActionMessenger.hh"
+
 
 #include "G4Event.hh"
 #include "G4GeneralParticleSource.hh"
-
+#include "G4ParticleGun.hh"
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 //                        LNGSNeutronDetectorPrimaryGeneratorAction()
@@ -20,7 +24,9 @@ Change Log
 
 LNGSNeutronDetectorPrimaryGeneratorAction::LNGSNeutronDetectorPrimaryGeneratorAction()
 {
-    particleGun = new G4GeneralParticleSource ();
+    gps = new G4GeneralParticleSource();
+    AmBe = new LNGSNeutronDetectorGeneratorAmBeSOURCES4A();
+    pPrimaryGeneratorActionMessenger = new LNGSNeutronDetectorPrimaryGeneratorActionMessenger(this);
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -29,7 +35,11 @@ LNGSNeutronDetectorPrimaryGeneratorAction::LNGSNeutronDetectorPrimaryGeneratorAc
 
 LNGSNeutronDetectorPrimaryGeneratorAction::~LNGSNeutronDetectorPrimaryGeneratorAction()
 {
-    delete particleGun;
+    delete gps;
+    delete AmBe;
+
+    delete pPrimaryGeneratorActionMessenger;
+	
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -38,7 +48,12 @@ LNGSNeutronDetectorPrimaryGeneratorAction::~LNGSNeutronDetectorPrimaryGeneratorA
 
 void LNGSNeutronDetectorPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
-    particleGun->SetParticleTime(0.0*ns); //Initial particle set @ t=0	
-    particleGun->GeneratePrimaryVertex(anEvent);
+    //AmBe Source
+    if(useAmBe)
+        AmBe->GeneratePrimaryVertex(anEvent);
+    else { // Otherwise use the standard gps
+        gps->SetParticleTime(0.0*ns); //Initial particle set @ t=0	
+        gps->GeneratePrimaryVertex(anEvent);	    
+    }
 }
 

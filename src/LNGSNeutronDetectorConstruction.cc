@@ -20,6 +20,7 @@ Change Log
     Oct-19-2022 - 9302B PMT end cap added.
     Oct-24-2022 - Optical pad thickness changed for the epoxy-based glue
     Aug-3-2023  - Gamma disk source placed
+    Sep-27-2024 - Adding BGO, AmBe source and lab walls as coded by Felix
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -30,6 +31,9 @@ Change Log
 
 #include "G4Box.hh"
 #include "G4Tubs.hh"
+#include "G4SubtractionSolid.hh"
+#include "G4UnionSolid.hh"
+
 #include "G4PVPlacement.hh"
 #include "G4GeometryManager.hh"
 #include "G4LogicalBorderSurface.hh"
@@ -51,6 +55,9 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     assemblePMTArray=true;
     shieldingOn=false;
     gammaSourceOn=false;
+    BGODetectorOn=false;
+    AmBeSourceOn=false;
+    LabWallsOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -257,6 +264,24 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    shielding->GetMainLogicalVolume(), "Shielding", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
 
+    if(BGODetectorOn){        
+        BGO=new LNGSNeutronDetectorBGO();
+        G4RotationMatrix* BGORotation=new G4RotationMatrix();
+        BGORotation->rotateX(BGORotateX);
+        BGORotation->rotateY(BGORotateY);
+
+        new G4PVPlacement(BGORotation,BGOposition,
+                   BGO->GetMainLogicalVolume(), "BGOdetectorAirGap", labWorld_log,
+                   false, 0, true);
+    }
+
+     if (LabWallsOn){        
+        LabWalls=new LNGSNeutronDetectorLabWalls(LabDimentions,LabWallThickness);
+        new G4PVPlacement(0, LabWallPosition,
+            LabWalls->GetMainLogicalVolume(), "LabWall", labWorld_log,
+            false, 0, true);
+    }
+    
     if(gammaSourceOn){
 /*
         // This snippet is for the circular Na22 disk source
@@ -303,6 +328,93 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    gammaSourceLogicalVolume, "GammaDiskSource", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
     }
+
+    if (AmBeSourceOn){
+    //    G4double AmBeHeight=15*cm;
+        G4double AmBeHeight=5.4*cm;
+    //    G4double AmBeDia=17.4*mm;
+    //    G4double AmBeDia=7.8*cm;
+        G4double AmBeDia=2.8*cm;
+    //    G4double AmBeWallThick=1.6*mm;
+        G4double AmBeWallThick=0.16*cm;
+        G4double AmBeRodTipHeight=7*cm;
+        G4double AmBeRodBottomHeight=19*cm;
+        G4double AmBeRodHeight=48.5*cm;
+    //    G4double AmBeRodStickDia=5.1*cm;
+        G4double AmBeRodStickDia=2*cm;
+
+        G4Tubs*AmBeMainSolid_1=new G4Tubs("AmBeMainSolid_1",
+            0.*mm,AmBeDia/2.,(AmBeHeight+AmBeRodBottomHeight)/2,0. * deg, 360. * deg);
+
+        G4Tubs*AmBeMainSolid_2=new G4Tubs("AmBeMainSolid_2",
+            0.*mm,AmBeRodStickDia/2,(AmBeRodHeight-AmBeRodBottomHeight)/2,0. * deg, 360. * deg);
+
+        G4UnionSolid* AmBeMain_solid=new G4UnionSolid("AmBeMain_solid",
+            AmBeMainSolid_1,AmBeMainSolid_2, 0, G4ThreeVector(0.,0.,AmBeHeight/2+AmBeRodHeight/2));
+
+        AmBeMainLogicalVolume=new G4LogicalVolume(AmBeMain_solid,
+            ptrMaterials->GetMaterial("Vacuum"),"AmBeMainLogical");
+
+        AmBeMainLogicalVolume->SetVisAttributes(G4VisAttributes::GetInvisible());
+
+        G4Tubs*AmBeSolid_1=new G4Tubs("AmBeSolid_1",
+            0.*mm,AmBeDia/2.,(AmBeHeight+AmBeRodTipHeight)/2.,0. * deg, 360. * deg);
+
+        G4Tubs*AmBeSolid_2=new G4Tubs("AmBeSolid_2",
+            0.*mm,AmBeDia/2.-AmBeWallThick,AmBeHeight/2.-AmBeWallThick,0. * deg, 360. * deg);
+        
+        G4Tubs*AmBeSolid_3=new G4Tubs("AmBeSolid_3",
+            0.*mm,AmBeDia/2.-AmBeWallThick,AmBeHeight/2.-AmBeWallThick,0. * deg, 360. * deg);
+
+        G4SubtractionSolid*AmBeCapsula_solid=new G4SubtractionSolid("AmBeCapsula_solid",
+            AmBeSolid_1,AmBeSolid_2, 0, G4ThreeVector(0.,0.,-AmBeRodTipHeight/2));
+
+        G4RotationMatrix* AmBeRotation=new G4RotationMatrix();
+        AmBeRotation->rotateX(AmBeRotateX);
+        AmBeRotation->rotateY(AmBeRotateY);
+
+        AmBeHousingLogicalVolume=new G4LogicalVolume(AmBeCapsula_solid,
+            ptrMaterials->GetMaterial("Steel"),"AmBeHousingLogical");
+
+        AmBeHousingLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
+
+        new G4PVPlacement(0,G4ThreeVector(0,0,AmBeRodTipHeight/2-AmBeRodBottomHeight/2),
+            AmBeHousingLogicalVolume, "AmBeSteelHousing", AmBeMainLogicalVolume,
+            false, 0, true);
+
+        AmBeSourceLogicalVolume=new G4LogicalVolume(AmBeSolid_3,
+            ptrMaterials->GetMaterial("Beryllium"),"AmBeSourceLogical");
+
+        AmBeSourceLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Green"));
+
+        new G4PVPlacement(0,G4ThreeVector(0,0,-AmBeRodBottomHeight/2),
+            AmBeSourceLogicalVolume, "AmBeSource", AmBeMainLogicalVolume,
+            false, 0, true);
+
+        G4Tubs*AmBeRodSolid_1=new G4Tubs("AmBeRodSolid_1",
+            0.*mm,AmBeDia/2.,(AmBeRodBottomHeight-AmBeRodTipHeight)/2.,0. * deg, 360. * deg);
+
+        G4Tubs*AmBeRodSolid_2=new G4Tubs("AmBeRodSolid_2",
+            0.*mm,AmBeRodStickDia/2,(AmBeRodHeight-AmBeRodBottomHeight)/2,0. * deg, 360. * deg);
+
+        G4UnionSolid* AmBeRod_solid=new G4UnionSolid("AmBeRod_solid",
+            AmBeRodSolid_1,AmBeRodSolid_2, 0, G4ThreeVector(0.,0.,-AmBeRodTipHeight/2+AmBeRodHeight/2));
+
+        AmBeRodLogicalVolume=new G4LogicalVolume(AmBeRod_solid,
+            ptrMaterials->GetMaterial("Polyethylene"),"AmBeRodLogical");
+        
+        AmBeRodLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Blue"));
+
+        new G4PVPlacement(0,G4ThreeVector(0,0,AmBeHeight/2+AmBeRodTipHeight/2),
+            AmBeRodLogicalVolume, "AmBePlsticRod", AmBeMainLogicalVolume,
+            false, 0, true);
+        
+        new G4PVPlacement(AmBeRotation,AmBePosition,
+            AmBeMainLogicalVolume, "AmBeSourceAirGap", labWorld_log,
+            false, 0, true);
+        
+    }
+
 
     if (checkOverlap) ThoroughOverlapCheck(); // Perform thorough overlap checks here
     return labWorld_phys;
@@ -551,3 +663,55 @@ void LNGSNeutronDetectorConstruction::SetPVTElectronBirksConstant(G4double val)
 {
     ptrMaterials->SetPVTElectronBirksConstant(val);
 }
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetBGO()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorConstruction::SetBGO(G4bool val)
+{
+    BGODetectorOn = val;
+    G4cout << "LNGSNeutronDetectorConstruction::BGODetectorOn option is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetBGOposition(G4ThreeVector val)
+{
+    BGOposition = val;
+    G4cout << "LNGSNeutronDetectorConstruction::BGOposition is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetAmBe()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorConstruction::SetAmBeSource(G4bool val)
+{
+    AmBeSourceOn = val;
+    G4cout << "LNGSNeutronDetectorConstruction::AmBeSourceOn option is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetAmBePosition(G4ThreeVector val)
+{
+    AmBePosition = val;
+    G4cout << "LNGSNeutronDetectorConstruction::AmBePosition is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetLabWallPosition()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorConstruction::SetLabWallPosition(G4ThreeVector val)
+{
+    LabWallPosition = val;
+    G4cout << "LNGSNeutronDetectorConstruction::LabWallPosition is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetLabDimentions(G4ThreeVector val)
+{
+    LabDimentions = val;
+    G4cout << "LNGSNeutronDetectorConstruction::LabDimentions is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetLabWallThickness(G4double val)
+{
+    LabWallThickness = val;
+    G4cout << "LNGSNeutronDetectorConstruction::LabWallThickness is set to " << val << G4endl;
+}
+

@@ -70,6 +70,13 @@ LNGSNeutronDetectorMaterials::LNGSNeutronDetectorMaterials()
     Plexiglass = pNistManager->FindOrBuildMaterial("G4_PLEXIGLASS");
 
     Vacuum = pNistManager->FindOrBuildMaterial("G4_Galactic");
+
+    Beryllium = pNistManager->FindOrBuildMaterial("G4_Be");
+
+    BGO = pNistManager->FindOrBuildMaterial("G4_BGO");
+
+    Concrete = pNistManager->FindOrBuildMaterial("G4_CONCRETE");
+
     //Add optical properties
     G4double vacEnergy[2] = {1.5*eV, 6.*eV}; // Copy of airMPT
     G4double vacRefractiveIndex[2] = {1., 1.};
@@ -502,6 +509,9 @@ G4Material * LNGSNeutronDetectorMaterials::GetMaterial(G4String name)
     else if (name == "BeCu") material = BeCu;
     else if (name == "PCB") material = PCB;
     else if (name == "Plexiglass") material = Plexiglass;
+    else if (name == "BGO") material = BGO;
+    else if (name == "Beryllium") material = Beryllium;
+    else if (name == "Concrete") material = Concrete;
     else {
 	G4cout <<"The requested material is not found. Air is used by default." << G4endl;
         material = Air;

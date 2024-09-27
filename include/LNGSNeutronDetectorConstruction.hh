@@ -21,6 +21,8 @@ class G4VPhysicalVolume;
 #include "LNGSNeutronDetectorPMT9302B.hh"
 #include "LNGSNeutronDetectorPMTEndCap9302B.hh"
 #include "LNGSNeutronDetectorShielding.hh"
+#include "LNGSNeutronDetectorBGO.hh"
+#include "LNGSNeutronDetectorLabWalls.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
 
 class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
@@ -47,6 +49,9 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 	G4int nSuperModulesY, nSuperModulesZ;
 	G4bool shieldingOn;
 	G4bool gammaSourceOn;
+        G4bool BGODetectorOn;
+        G4bool AmBeSourceOn;
+        G4bool LabWallsOn;
 	G4double shieldingThickness;
 	G4String shieldingMaterial;
 	G4double opticalPadThickness;
@@ -55,18 +60,28 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4double gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ;
 	G4bool assemblePMTArray;
 
+        G4ThreeVector BGOposition,AmBePosition,LabWallPosition,LabDimentions;
+        G4double BGORotateX, BGORotateY, AmBeRotateX, AmBeRotateY,LabWallThickness;
+	
         G4LogicalVolume* labWorld_log;
         G4VPhysicalVolume* labWorld_phys;
  
 	G4LogicalVolume* opticalPad_log;
         G4LogicalVolume* gammaSourceLogicalVolume;
         G4LogicalVolume* gammaSourceCenterLogicalVolume;
+        G4LogicalVolume* AmBeSourceLogicalVolume;
+        G4LogicalVolume* AmBeHousingLogicalVolume;
+        G4LogicalVolume* AmBeRodLogicalVolume;
+        G4LogicalVolume* AmBeMainLogicalVolume;
+        G4LogicalVolume* LabWallsLogicalVolume;
 
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;
         LNGSNeutronDetectorPMT9302B* pmt9302B;
         LNGSNeutronDetectorPMTEndCap9302B* pmtEndCap9302B;
         LNGSNeutronDetectorShielding* shielding;
-        LNGSNeutronDetectorMaterials * ptrMaterials;
+        LNGSNeutronDetectorBGO* BGO;
+        LNGSNeutronDetectorLabWalls* LabWalls;
+	LNGSNeutronDetectorMaterials * ptrMaterials;
         LNGSNeutronDetectorMessenger* detectorMessenger;	
 
     public:
@@ -100,6 +115,26 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetShielding (G4bool);
         void SetShieldingThickness (G4double);	
         void SetShieldingMaterial (G4String);	
+
+    public:
+  
+        void SetBGO (G4bool);
+        void SetBGOposition(G4ThreeVector);
+        void SetBGORotateX (G4double val){BGORotateX=val;};
+        void SetBGORotateY (G4double val){BGORotateY=val;};
+
+    public:
+  
+        void SetAmBeSource (G4bool);
+        void SetAmBePosition(G4ThreeVector);
+        void SetAmBeRotateX (G4double val){AmBeRotateX=val;};
+        void SetAmBeRotateY (G4double val){AmBeRotateY=val;};
+
+    public:
+        void SetLabWallsOn(G4bool val){LabWallsOn=val;};
+        void SetLabWallPosition(G4ThreeVector);
+        void SetLabDimentions(G4ThreeVector);
+        void SetLabWallThickness(G4double);
 
     public:
         
