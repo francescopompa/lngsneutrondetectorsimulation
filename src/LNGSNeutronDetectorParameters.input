@@ -41,3 +41,19 @@ opticalPadThickness = 0.125*mm;
 gammaSourcePositionX = 0.*mm;
 gammaSourcePositionY = 0.*mm;
 gammaSourcePositionZ = 0.*mm;
+
+//BGO
+BGOposition=G4ThreeVector(15.*cm, 12.*cm, 210.*cm);
+BGORotateX=90.*deg;
+BGORotateY=0.*deg;
+
+//Lab Wall
+LabDimentions=G4ThreeVector(559.*cm, 314.*cm, 426.*cm);
+LabWallPosition=G4ThreeVector(9.5*cm, 110.*cm, 133.*cm);
+LabWallThickness= 10.*cm;
+
+//AmBe source
+AmBePosition=G4ThreeVector(0*cm, 18.*cm, 210.*cm);
+AmBeRotateX=90.*deg;
+AmBeRotateY=0.*deg;
+

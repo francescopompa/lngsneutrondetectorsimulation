@@ -135,6 +135,10 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4double innerZ = nSuperModulesZ*Lz+(nSuperModulesZ-1)*airGapBetweenSuperModulesZ+5.*cm;
     //Shielding Instance
     shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial);
+    //BGO Instance
+    BGO=new LNGSNeutronDetectorBGO();
+    //LabWall Instance
+    LabWalls=new LNGSNeutronDetectorLabWalls(LabDimentions,LabWallThickness);
 
     // Define optical pad geometry
     G4Box* opticalPad_tubs = new G4Box("opticalPad_tubs",
@@ -265,7 +269,6 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
                    false, 0, true); // Turn off the on-the-fly overlap check
 
     if(BGODetectorOn){        
-        BGO=new LNGSNeutronDetectorBGO();
         G4RotationMatrix* BGORotation=new G4RotationMatrix();
         BGORotation->rotateX(BGORotateX);
         BGORotation->rotateY(BGORotateY);
@@ -276,7 +279,6 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     }
 
      if (LabWallsOn){        
-        LabWalls=new LNGSNeutronDetectorLabWalls(LabDimentions,LabWallThickness);
         new G4PVPlacement(0, LabWallPosition,
             LabWalls->GetMainLogicalVolume(), "LabWall", labWorld_log,
             false, 0, true);

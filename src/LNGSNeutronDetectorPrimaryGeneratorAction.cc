@@ -26,6 +26,7 @@ LNGSNeutronDetectorPrimaryGeneratorAction::LNGSNeutronDetectorPrimaryGeneratorAc
 {
     gps = new G4GeneralParticleSource();
     AmBe = new LNGSNeutronDetectorGeneratorAmBeSOURCES4A();
+    useAmBe = false;
     pPrimaryGeneratorActionMessenger = new LNGSNeutronDetectorPrimaryGeneratorActionMessenger(this);
 }
 
