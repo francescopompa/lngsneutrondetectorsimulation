@@ -49,6 +49,12 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitSuperModuleNumber = new vector<int>;
     hitTrackID = new vector<int>;
     hitParentID = new vector<int>;
+    // Usually the position information are not saved
+    // still  need to initialize
+    // in order to avoid seg-fault error
+    hitPositionX_mm = new vector<float>;
+    hitPositionY_mm = new vector<float>;
+    hitPositionZ_mm = new vector<float>;
 
     // PMT hit information
     numberOfPmtHits=0;
@@ -135,6 +141,9 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitSuperModuleNumber;
     delete hitTrackID;
     delete hitParentID;
+    delete hitPositionX_mm;
+    delete hitPositionY_mm;
+    delete hitPositionZ_mm;
 
     delete hitPmtTime_ns;
     delete hitPmtEnergy_eV;
@@ -212,6 +221,9 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitSuperModuleNumber->clear();
     hitTrackID->clear();
     hitParentID->clear();
+    hitPositionX_mm->clear();
+    hitPositionY_mm->clear();
+    hitPositionZ_mm->clear();
 
     numberOfPmtHits=0;
     hitPmtTime_ns->clear();
