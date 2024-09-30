@@ -4,7 +4,7 @@
 #/control/verbose 2
 #/control/saveHistory
 /run/verbose 0
-/tracking/verbose 1
+/tracking/verbose 0
 /event/verbose 0
 
 #
@@ -14,8 +14,8 @@
 # Initialize kernel
 /run/initialize
 
-/LNGS/analysis/outputFileDir .
-/LNGS/analysis/outputFileName AmBeSource
+/LNGS/analysis/outputFileDir /kalinka/scratch/uvmdn/master/AmBeSimV3
+/LNGS/analysis/outputFileName 2MioAmBeSource
 
 # AmBe Generator Sommands
 #/LNGS/GeneratorAmBe/position 0 0 30 cm #Generates Point Source 
@@ -37,5 +37,5 @@
 #/gps/ene/mono 2.6 MeV
 #/gps/pos/centre 0 0 -30 cm
 
-/run/beamOn 10
+/run/beamOn 2000000
 #exit

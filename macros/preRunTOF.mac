@@ -60,7 +60,7 @@
 #/LNGS/detector/setGammaSourceOffsetX 0. mm
 
 ### Set the random seed for this run
-#/LNGS/run/setRandomSeed 819536
+#/LNGS/run/setRandomSeed 722343
 
 ### Turn on volume overlap checks
 /LNGS/detector/checkOverlap false
@@ -69,13 +69,13 @@
 /LNGS/detector/assemblePMTArray true
 
 ### Show the time elapsed once in every N events
-/LNGS/event/setEventProgressFrequency 1000
+/LNGS/event/setEventProgressFrequency 1000000
 
 ### Save only the steps with non-zero energy deposits in the output
-/LNGS/analysis/energyDepositsOnly true
+/LNGS/analysis/energyDepositsOnly false
 
 ### Save the LabWall Hits 
-/LNGS/analysis/saveLabWallHits true
+/LNGS/analysis/saveLabWallHits false
 
 ### Turn off the track position recording by default
 /LNGS/analysis/saveTrackPositionInScintillator false
