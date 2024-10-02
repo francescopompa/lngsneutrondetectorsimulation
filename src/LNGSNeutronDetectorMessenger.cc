@@ -147,6 +147,14 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorGammaSourceOffsetXCmd->SetGuidance("Setting the x-offset of the gamma source");
     detectorGammaSourceOffsetXCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    detectorGammaSourceOffsetYCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setGammaSourceOffsetY", this);
+    detectorGammaSourceOffsetYCmd->SetGuidance("Setting the y-offset of the gamma source");
+    detectorGammaSourceOffsetYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorGammaSourceOffsetZCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setGammaSourceOffsetZ", this);
+    detectorGammaSourceOffsetZCmd->SetGuidance("Setting the z-offset of the gamma source");
+    detectorGammaSourceOffsetZCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
     detectorScintElectronBirksCmd = new G4UIcmdWithADouble("/LNGS/detector/setScintillatorElectronBirksConstant", this);
     detectorScintElectronBirksCmd->SetGuidance("Setting the electron Birks' constant for electron radiation");
     detectorScintElectronBirksCmd->AvailableForStates(G4State_PreInit, G4State_Idle);    
@@ -238,6 +246,8 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorRescalePVTScintYieldCmd;
     delete detectorGammaSourceOnCmd;
     delete detectorGammaSourceOffsetXCmd;
+    delete detectorGammaSourceOffsetYCmd;
+    delete detectorGammaSourceOffsetZCmd;
     delete detectorScintElectronBirksCmd; 
     delete detectorBGODetectorOnCmd;
     delete detectorBGOpositionCmd;
@@ -335,6 +345,12 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorGammaSourceOffsetXCmd)
         detectorConstruction->SetGammaSourcePositionX(detectorGammaSourceOffsetXCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorGammaSourceOffsetYCmd)
+        detectorConstruction->SetGammaSourcePositionY(detectorGammaSourceOffsetYCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorGammaSourceOffsetZCmd)
+        detectorConstruction->SetGammaSourcePositionZ(detectorGammaSourceOffsetZCmd->GetNewDoubleValue(newValue));
 
     if (command==detectorScintElectronBirksCmd)
         detectorConstruction->SetPVTElectronBirksConstant(detectorScintElectronBirksCmd->GetNewDoubleValue(newValue));

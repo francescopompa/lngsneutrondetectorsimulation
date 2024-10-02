@@ -317,8 +317,12 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 	new G4PVPlacement(0, G4ThreeVector(0, 0, 0), gammaSourceCenterLogicalVolume,
 			"GammaSourceCenter", gammaSourceLogicalVolume, false, 0, true);
 
+	// Use this default y-offset only for single module calibration
+	// Otherwise, set the y-offset via a pre-run macro command
+	if (nSuperModulesY == 1){
 //        gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+3.*mm)/2.; // Na22
-        gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+1.5*mm)/2.; // Cs137
+            gammaSourcePositionY = (nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+1.5*mm)/2.; // Cs137
+        }
 /*	
         // This part is needed for the circular Na22 source
         // Define second rotation for the PMTs
@@ -645,6 +649,26 @@ void LNGSNeutronDetectorConstruction::SetGammaSourcePositionX(G4double val)
 {
     gammaSourcePositionX = val;
     G4cout << "LNGSNeutronDetectorConstruction::Gamma source disk x-offset is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetGammaSourcePositionY()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Set the y-position of the gamma source
+void LNGSNeutronDetectorConstruction::SetGammaSourcePositionY(G4double val)
+{
+    gammaSourcePositionY = val;
+    G4cout << "LNGSNeutronDetectorConstruction::Gamma source disk y-offset is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetGammaSourcePositionZ()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Set the z-position of the gamma source
+void LNGSNeutronDetectorConstruction::SetGammaSourcePositionZ(G4double val)
+{
+    gammaSourcePositionZ = val;
+    G4cout << "LNGSNeutronDetectorConstruction::Gamma source disk z-offset is set to " << val << G4endl;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------

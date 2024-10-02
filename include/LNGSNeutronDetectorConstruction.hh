@@ -144,6 +144,8 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void ResetPVTScintillationYield (G4double);
 	void SetGammaSource (G4bool);
         void SetGammaSourcePositionX (G4double);
+        void SetGammaSourcePositionY (G4double);
+        void SetGammaSourcePositionZ (G4double);
         void SetPVTElectronBirksConstant (G4double);	
 	
 };

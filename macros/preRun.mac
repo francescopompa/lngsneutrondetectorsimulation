@@ -33,8 +33,13 @@
 ### The PMT face is at x=+125mm and the far end of the scintillator bar is at x=-125 mm
 ### The offset should be set by keeping these boundary conditions in mind
 ### The source is a disk with a diameter of 25 mm, so one needs to make sure there is no overlap with the PMT
+### For the scenarios not concerning the single module calibration,
+### any (x,y,z) offset can be assigned.
+### For the single module case, only the x-offset command should be activated.
 #/LNGS/detector/gammaSourceOn true
 #/LNGS/detector/setGammaSourceOffsetX 0. mm
+#/LNGS/detector/setGammaSourceOffsetY 0. mm
+#/LNGS/detector/setGammaSourceOffsetZ 0. mm
 
 ### BGO Commands
 #/LNGS/detector/BGODetectorOn false
