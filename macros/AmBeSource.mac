@@ -26,7 +26,7 @@
 /LNGS/GeneratorAmBe/type Volume
 /LNGS/GeneratorAmBe/shape Sphere
 /LNGS/GeneratorAmBe/centre 0 18 210 cm
-/LNGS/GeneratorAmBe/radius 10 cm 
+/LNGS/GeneratorAmBe/radius 15 cm 
 /LNGS/GeneratorAmBe/confine AmBeSource
 
 /run/beamOn 10
