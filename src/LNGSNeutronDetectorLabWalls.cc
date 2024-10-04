@@ -43,19 +43,32 @@ LNGSNeutronDetectorLabWalls::LNGSNeutronDetectorLabWalls ( G4ThreeVector LabDime
     // Get material pointer
     LNGSNeutronDetectorMaterials * ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
 
-     G4double LabX=LabDimentions.x();
-     G4double LabY=LabDimentions.y();
-     G4double LabZ=LabDimentions.z();
+    G4double LabX=LabDimentions.x();
+    G4double LabY=LabDimentions.y();
+    G4double LabZ=LabDimentions.z();
+    
+    G4double dDoorWall=50*cm;
+    G4double DoorHeight=195*cm;
+    G4double DoorWidth=85*cm;
 
 
-     G4Box*WallSolid_1=new G4Box("WallSolid_1",
-            LabX/2+LabWallThickness,LabY/2+LabWallThickness,LabZ/2+LabWallThickness);
+    G4Box*WallSolid_1=new G4Box("WallSolid_1",
+            LabX/2+LabWallThickness,LabY/2+LabWallThickness,LabZ+LabWallThickness*3./2.);
 
     G4Box*WallSolid_2=new G4Box("WallSolid_2",
             LabX/2,LabY/2,LabZ/2);
 
+    G4Box*DoorSolid=new G4Box("DoorSolid",
+            DoorWidth/2,DoorHeight/2,LabWallThickness/2);
+
+    G4SubtractionSolid*LabWalls_solid1=new G4SubtractionSolid("LabWalls_solid",
+            WallSolid_1,WallSolid_2, 0, G4ThreeVector(0.,0.,LabZ/2.+LabWallThickness/2.));
+    
+    G4SubtractionSolid*LabWalls_solid2=new G4SubtractionSolid("LabWalls_solid",
+            LabWalls_solid1,WallSolid_2, 0, G4ThreeVector(0.,0.,-LabZ/2.-LabWallThickness/2.));
+
     G4SubtractionSolid*LabWalls_solid=new G4SubtractionSolid("LabWalls_solid",
-            WallSolid_1,WallSolid_2, 0, G4ThreeVector(0.,0.,0.));
+            LabWalls_solid2,DoorSolid, 0, G4ThreeVector(DoorWidth/2+dDoorWall-LabX/2.,DoorHeight/2-LabY/2.,0.));
 
     mainLogicalVolume=new G4LogicalVolume(LabWalls_solid,
             ptrMaterials->GetMaterial("Concrete"),"LabWallsLogical");
