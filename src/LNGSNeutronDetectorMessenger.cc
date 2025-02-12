@@ -115,6 +115,10 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorShieldingOnCmd->SetGuidance("Adding a shield around the detector in the shape of a thin-walled hollow rectangular box");
     detectorShieldingOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    detectorShieldingOnlyBottomOnCmd = new G4UIcmdWithABool("/LNGS/detector/shieldingBottomOnlyOn", this);
+    detectorShieldingOnlyBottomOnCmd->SetGuidance("Adding a shield only on the bottom of the detector");
+    detectorShieldingOnlyBottomOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
     detectorShieldingThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setShieldingThickness", this);
     detectorShieldingThicknessCmd->SetGuidance("Setting the shielding thickness");
     detectorShieldingThicknessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -238,6 +242,7 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorESRReflectivityCmd;
     delete detectorESRSigmaAlphaCmd;
     delete detectorShieldingOnCmd;
+    delete detectorShieldingBottomOnlyOnCmd;
     delete detectorShieldingThicknessCmd;
     delete detectorShieldingMaterialCmd;
     delete detectorOpticalPadThicknessCmd;
@@ -321,6 +326,9 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorShieldingOnCmd)
         detectorConstruction->SetShielding(detectorShieldingOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorShieldingBottomOnlyOnCmd)
+        detectorConstruction->SetShieldingBottomOnly(detectorShieldingBottomOnlyOnCmd->GetNewBoolValue(newValue));
 
     if (command==detectorShieldingThicknessCmd)
         detectorConstruction->SetShieldingThickness(detectorShieldingThicknessCmd->GetNewDoubleValue(newValue));

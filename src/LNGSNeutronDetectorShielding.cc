@@ -38,20 +38,36 @@ Change log
 //                      LNGSNeutronDetectorShielding
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 LNGSNeutronDetectorShielding::LNGSNeutronDetectorShielding ( G4double innerX,
-        G4double innerY, G4double innerZ, G4double shieldThickness, G4String materialName )
+        G4double innerY, G4double innerZ, G4double shieldThickness, G4String materialName, G4bool OnlyBottomOn )
 {
 
     // Get material pointer
     LNGSNeutronDetectorMaterials * ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
 
-    G4Box *box1 = new G4Box("box1", innerX/2.+shieldThickness,
-            innerY/2.+shieldThickness, innerZ/2.+shieldThickness);
 
-    G4Box *box2 = new G4Box("box2", innerX/2.,
+    if(OnlyBottomOn)
+    {
+        G4Box *box1 = new G4Box("box1", innerX/2,
+            innerY/2., innerZ/2.+shieldThickness/2.);
+
+        G4Box *box2 = new G4Box("box2", innerX/2.,
             innerY/2., innerZ/2.);
 
-    G4SubtractionSolid *box = new G4SubtractionSolid("box",
-	    box1, box2, 0, G4ThreeVector(0.,0.,0.));
+        G4SubtractionSolid *box = new G4SubtractionSolid("box",
+    	    box1, box2, 0, G4ThreeVector(0.,0.,shieldThickness/2.));
+    }
+    else
+    {
+        G4Box *box1 = new G4Box("box1", innerX/2.+shieldThickness,
+            innerY/2.+shieldThickness, innerZ/2.+shieldThickness);
+        
+        G4Box *box2 = new G4Box("box2", innerX/2.,
+            innerY/2., innerZ/2.);
+
+        G4SubtractionSolid *box = new G4SubtractionSolid("box",
+    	    box1, box2, 0, G4ThreeVector(0.,0.,0.));
+    }
+    
 
     mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
 	    "ShieldingLogical"); 
