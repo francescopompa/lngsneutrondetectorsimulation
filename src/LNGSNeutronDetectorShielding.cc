@@ -48,13 +48,16 @@ LNGSNeutronDetectorShielding::LNGSNeutronDetectorShielding ( G4double innerX,
     if(OnlyBottomOn)
     {
         G4Box *box1 = new G4Box("box1", innerX/2,
-            innerY/2., innerZ/2.+shieldThickness/2.);
+            innerY/2.+shieldThickness/2., innerZ/2);
 
-        G4Box *box2 = new G4Box("box2", innerX/2.,
-            innerY/2., innerZ/2.);
+        G4Box *box2 = new G4Box("box2", innerX/2.+10*mm,
+            innerY/2, innerZ/2.+10*mm);
 
         G4SubtractionSolid *box = new G4SubtractionSolid("box",
-    	    box1, box2, 0, G4ThreeVector(0.,0.,shieldThickness/2.));
+    	    box1, box2, 0, G4ThreeVector(0.,shieldThickness/2.,0.));
+
+        mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
+	    "ShieldingLogical"); 
     }
     else
     {
@@ -66,11 +69,11 @@ LNGSNeutronDetectorShielding::LNGSNeutronDetectorShielding ( G4double innerX,
 
         G4SubtractionSolid *box = new G4SubtractionSolid("box",
     	    box1, box2, 0, G4ThreeVector(0.,0.,0.));
+
+        mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
+	    "ShieldingLogical"); 
     }
     
-
-    mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
-	    "ShieldingLogical"); 
 
     mainLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Orange"));
 

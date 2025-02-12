@@ -23,6 +23,7 @@
 
 ### Shielding Commands
 #/LNGS/detector/shieldingOn true
+#/LNGS/detector/shieldingBottomOnlyOn true
 #/LNGS/detector/setShieldingThickness 1. mm
 #/LNGS/detector/setShieldingMaterial Lead
 
@@ -42,19 +43,19 @@
 #/LNGS/detector/setGammaSourceOffsetZ 0. mm
 
 ### BGO Commands
-#/LNGS/detector/BGODetectorOn false
-#/LNGS/detector/BGOposition 15 12 210 cm
+#/LNGS/detector/BGODetectorOn true
+#/LNGS/detector/BGOposition 15 12 25 cm
 #/LNGS/detector/BGORotationX 90 deg
 #/LNGS/detector/BGORotationY 0 deg
 
 ### AmBe Commands
-#/LNGS/detector/AmBeSourceOn false
-#/LNGS/detector/AmBePosition 0 18 210 cm #Check again
+#/LNGS/detector/AmBeSourceOn true
+#/LNGS/detector/AmBePosition 0 18 25 cm #Check again
 #/LNGS/detector/AmBeRotationX 90 deg
 #/LNGS/detector/AmBeRotationY 0 deg
 
 ### LabWall Commands
-#/LNGS/detector/LabWallsOn false
+#/LNGS/detector/LabWallsOn true
 #/LNGS/detector/LabDimetions 559 314 426 cm
 #/LNGS/detector/LabWallPosition 9.5 110 133  cm #(559/2-270,314/2-47,426/2-80)
 #/LNGS/detector/LabWallThickness 10 cm

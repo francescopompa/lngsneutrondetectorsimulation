@@ -589,7 +589,7 @@ void LNGSNeutronDetectorConstruction::SetShielding(G4bool val)
 //                          SetShieldingBottomOnly()
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 // Deciding whether the is only on the bottom of ALMOND (on/off)
-void LNGSNeutronDetectorConstruction::SetShielding(G4bool val)
+void LNGSNeutronDetectorConstruction::SetShieldingBottomOnly(G4bool val)
 {
     shieldingBottomOnlyOn = val;
     G4cout << "LNGSNeutronDetectorMaterials::Shielding option is set to " << val << G4endl;

@@ -115,9 +115,9 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorShieldingOnCmd->SetGuidance("Adding a shield around the detector in the shape of a thin-walled hollow rectangular box");
     detectorShieldingOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
-    detectorShieldingOnlyBottomOnCmd = new G4UIcmdWithABool("/LNGS/detector/shieldingBottomOnlyOn", this);
-    detectorShieldingOnlyBottomOnCmd->SetGuidance("Adding a shield only on the bottom of the detector");
-    detectorShieldingOnlyBottomOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+    detectorShieldingBottomOnlyOnCmd = new G4UIcmdWithABool("/LNGS/detector/shieldingBottomOnlyOn", this);
+    detectorShieldingBottomOnlyOnCmd->SetGuidance("Adding a shield only on the bottom of the detector");
+    detectorShieldingBottomOnlyOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
     detectorShieldingThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setShieldingThickness", this);
     detectorShieldingThicknessCmd->SetGuidance("Setting the shielding thickness");
