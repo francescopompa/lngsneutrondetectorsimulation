@@ -48,6 +48,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4int nModulesY, nModulesZ;
 	G4int nSuperModulesY, nSuperModulesZ;
 	G4bool shieldingOn;
+	G4bool shieldingBottomOnlyOn;
 	G4bool gammaSourceOn;
         G4bool BGODetectorOn;
         G4bool AmBeSourceOn;
@@ -113,6 +114,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
     public:
   
         void SetShielding (G4bool);
+	void SetShieldingBottomOnly (G4bool);
         void SetShieldingThickness (G4double);	
         void SetShieldingMaterial (G4String);	
 

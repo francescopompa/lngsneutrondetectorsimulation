@@ -18,7 +18,8 @@ Change log
     Aug-2-2023 - Scintillation yield rescaling and  command    
     Aug-3-2023 - Gamma source commands implemented
     Feb-13-2024 - Electron Birks' constant command added 
-    Sep-27-2024 - Lab wall, AmBe source and BGO commands added from Felix' branch  
+    Sep-27-2024 - Lab wall, AmBe source and BGO commands added from Felix' branch
+    Feb-20-2025 - Lead shield bottom-only-plate option command added, per Felix' branch  
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -114,6 +115,10 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorShieldingOnCmd = new G4UIcmdWithABool("/LNGS/detector/shieldingOn", this);
     detectorShieldingOnCmd->SetGuidance("Adding a shield around the detector in the shape of a thin-walled hollow rectangular box");
     detectorShieldingOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorShieldingBottomOnlyOnCmd = new G4UIcmdWithABool("/LNGS/detector/shieldingBottomOnlyOn", this);
+    detectorShieldingBottomOnlyOnCmd->SetGuidance("Adding a shield only on the bottom of the detector");
+    detectorShieldingBottomOnlyOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
     detectorShieldingThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/setShieldingThickness", this);
     detectorShieldingThicknessCmd->SetGuidance("Setting the shielding thickness");
@@ -238,6 +243,7 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorESRReflectivityCmd;
     delete detectorESRSigmaAlphaCmd;
     delete detectorShieldingOnCmd;
+    delete detectorShieldingBottomOnlyOnCmd;
     delete detectorShieldingThicknessCmd;
     delete detectorShieldingMaterialCmd;
     delete detectorOpticalPadThicknessCmd;
@@ -321,6 +327,9 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorShieldingOnCmd)
         detectorConstruction->SetShielding(detectorShieldingOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorShieldingBottomOnlyOnCmd)
+        detectorConstruction->SetShieldingBottomOnly(detectorShieldingBottomOnlyOnCmd->GetNewBoolValue(newValue));
 
     if (command==detectorShieldingThicknessCmd)
         detectorConstruction->SetShieldingThickness(detectorShieldingThicknessCmd->GetNewDoubleValue(newValue));

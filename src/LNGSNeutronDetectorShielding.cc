@@ -6,6 +6,7 @@ box with a thin wall.
 ********************************************************************************
 Change log
     Apr-20-2022 - Initial submission
+    Feb-20-2025 - Bottom-plate-only option added, following up with Felix' branch
 *******************************************************************************
 */
 ////////////////////////////////////////////////////////////////////////////////
@@ -38,23 +39,40 @@ Change log
 //                      LNGSNeutronDetectorShielding
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 LNGSNeutronDetectorShielding::LNGSNeutronDetectorShielding ( G4double innerX,
-        G4double innerY, G4double innerZ, G4double shieldThickness, G4String materialName )
+        G4double innerY, G4double innerZ, G4double shieldThickness, G4String materialName, G4bool OnlyBottomOn )
 {
 
     // Get material pointer
     LNGSNeutronDetectorMaterials * ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
 
-    G4Box *box1 = new G4Box("box1", innerX/2.+shieldThickness,
+    if(OnlyBottomOn)
+    {
+        G4Box *box1 = new G4Box("box1", innerX/2,
+            innerY/2.+shieldThickness/2., innerZ/2);
+
+        G4Box *box2 = new G4Box("box2", innerX/2.+10*mm,
+            innerY/2, innerZ/2.+10*mm);
+
+        G4SubtractionSolid *box = new G4SubtractionSolid("box",
+            box1, box2, 0, G4ThreeVector(0.,shieldThickness/2.,0.));
+
+        mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
+            "ShieldingLogical");
+    }
+    else
+    {
+        G4Box *box1 = new G4Box("box1", innerX/2.+shieldThickness,
             innerY/2.+shieldThickness, innerZ/2.+shieldThickness);
 
-    G4Box *box2 = new G4Box("box2", innerX/2.,
+        G4Box *box2 = new G4Box("box2", innerX/2.,
             innerY/2., innerZ/2.);
 
-    G4SubtractionSolid *box = new G4SubtractionSolid("box",
-	    box1, box2, 0, G4ThreeVector(0.,0.,0.));
+        G4SubtractionSolid *box = new G4SubtractionSolid("box",
+            box1, box2, 0, G4ThreeVector(0.,0.,0.));
 
-    mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
-	    "ShieldingLogical"); 
+        mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial(materialName),
+            "ShieldingLogical");
+    }    
 
     mainLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Orange"));
 

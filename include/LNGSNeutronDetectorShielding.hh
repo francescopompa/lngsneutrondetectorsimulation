@@ -12,7 +12,7 @@ class LNGSNeutronDetectorShielding
 
     public:
     
-        LNGSNeutronDetectorShielding(G4double, G4double, G4double, G4double, G4String);
+        LNGSNeutronDetectorShielding(G4double, G4double, G4double, G4double, G4String, G4bool);       
         ~LNGSNeutronDetectorShielding();
 
         G4LogicalVolume* GetMainLogicalVolume();	

@@ -23,7 +23,8 @@
 
 ### Shielding Commands
 #/LNGS/detector/shieldingOn true
-#/LNGS/detector/setShieldingThickness 1. mm
+#/LNGS/detector/shieldingBottomOnlyOn true
+#/LNGS/detector/setShieldingThickness 16 mm
 #/LNGS/detector/setShieldingMaterial Lead
 
 ### Gamma Source Commands
@@ -36,6 +37,7 @@
 ### For the scenarios not concerning the single module calibration,
 ### any (x,y,z) offset can be assigned.
 ### For the single module case, only the x-offset command should be activated.
+### y and z coordinates are fixed in this particular case.
 #/LNGS/detector/gammaSourceOn true
 #/LNGS/detector/setGammaSourceOffsetX 0. mm
 #/LNGS/detector/setGammaSourceOffsetY 0. mm
@@ -43,13 +45,13 @@
 
 ### BGO Commands
 #/LNGS/detector/BGODetectorOn false
-#/LNGS/detector/BGOposition 15 12 210 cm
+#/LNGS/detector/BGOposition 15 12 100 cm #z-value is the distance between the source and the ALMOND center
 #/LNGS/detector/BGORotationX 90 deg
 #/LNGS/detector/BGORotationY 0 deg
 
 ### AmBe Commands
 #/LNGS/detector/AmBeSourceOn false
-#/LNGS/detector/AmBePosition 0 18 210 cm #Check again
+#/LNGS/detector/AmBePosition 0 18 100 cm #z-value is the distance between the source and the ALMOND center
 #/LNGS/detector/AmBeRotationX 90 deg
 #/LNGS/detector/AmBeRotationY 0 deg
 

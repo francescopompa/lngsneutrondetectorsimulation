@@ -21,6 +21,7 @@ Change Log
     Oct-24-2022 - Optical pad thickness changed for the epoxy-based glue
     Aug-3-2023  - Gamma disk source placed
     Sep-27-2024 - Adding BGO, AmBe source and lab walls as coded by Felix
+    Feb-20-2025 - Adding the bottom-plate-only for the lead shield, as imported from Felix' branch
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -54,6 +55,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     checkOverlap=false; // By default, don't check the overlaps	
     assemblePMTArray=true;
     shieldingOn=false;
+    shieldingBottomOnlyOn=false;
     gammaSourceOn=false;
     BGODetectorOn=false;
     AmBeSourceOn=false;
@@ -134,7 +136,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4double innerY = nSuperModulesY*Ly+(nSuperModulesY-1)*airGapBetweenSuperModulesY+5.*cm;
     G4double innerZ = nSuperModulesZ*Lz+(nSuperModulesZ-1)*airGapBetweenSuperModulesZ+5.*cm;
     //Shielding Instance
-    shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial);
+    shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial,shieldingBottomOnlyOn);
     //BGO Instance
     BGO=new LNGSNeutronDetectorBGO();
     //LabWall Instance
@@ -581,6 +583,16 @@ void LNGSNeutronDetectorConstruction::SetESRSigmaAlpha(G4double val)
 void LNGSNeutronDetectorConstruction::SetShielding(G4bool val)
 {
     shieldingOn = val;
+    G4cout << "LNGSNeutronDetectorMaterials::Shielding option is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetShieldingBottomOnly()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Deciding whether the is only on the bottom of ALMOND (on/off)
+void LNGSNeutronDetectorConstruction::SetShieldingBottomOnly(G4bool val)
+{
+    shieldingBottomOnlyOn = val;
     G4cout << "LNGSNeutronDetectorMaterials::Shielding option is set to " << val << G4endl;
 }
 
