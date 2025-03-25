@@ -21,6 +21,7 @@ class G4VPhysicalVolume;
 #include "LNGSNeutronDetectorPMT9302B.hh"
 #include "LNGSNeutronDetectorPMTEndCap9302B.hh"
 #include "LNGSNeutronDetectorShielding.hh"
+#include "LNGSNeutronDetectorPolyethyleneShield.hh"
 #include "LNGSNeutronDetectorBGO.hh"
 #include "LNGSNeutronDetectorLabWalls.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
@@ -80,6 +81,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         LNGSNeutronDetectorPMT9302B* pmt9302B;
         LNGSNeutronDetectorPMTEndCap9302B* pmtEndCap9302B;
         LNGSNeutronDetectorShielding* shielding;
+        LNGSNeutronDetectorPolyethyleneShield* polyethyleneShield;
         LNGSNeutronDetectorBGO* BGO;
         LNGSNeutronDetectorLabWalls* LabWalls;
 	LNGSNeutronDetectorMaterials * ptrMaterials;

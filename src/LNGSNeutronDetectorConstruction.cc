@@ -137,6 +137,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4double innerZ = nSuperModulesZ*Lz+(nSuperModulesZ-1)*airGapBetweenSuperModulesZ+5.*cm;
     //Shielding Instance
     shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial,shieldingBottomOnlyOn);
+    polyethyleneShield = new LNGSNeutronDetectorPolyethyleneShield(innerX+shieldingThickness+2*cm, innerY+shieldingThickness+2*cm, innerZ+shieldingThickness+2*cm, 20*cm);
     //BGO Instance
     BGO=new LNGSNeutronDetectorBGO();
     //LabWall Instance
@@ -269,6 +270,10 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
                    shielding->GetMainLogicalVolume(), "Shielding", labWorld_log,
                    false, 0, true); // Turn off the on-the-fly overlap check
+
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0),
+       polyethyleneShield->GetMainLogicalVolume(), "PolyethyleneShield", labWorld_log,
+       true, 0, true); 
 
     if(BGODetectorOn){        
         G4RotationMatrix* BGORotation=new G4RotationMatrix();
