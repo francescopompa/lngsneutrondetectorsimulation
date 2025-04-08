@@ -54,7 +54,9 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4bool BGODetectorOn;
         G4bool AmBeSourceOn;
         G4bool LabWallsOn;
+        G4bool polyShieldOn;
 	G4double shieldingThickness;
+    G4double polyShieldThickness;
 	G4String shieldingMaterial;
 	G4double opticalPadThickness;
 	G4bool checkOverlap;
@@ -62,6 +64,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4double gammaSourcePositionX, gammaSourcePositionY, gammaSourcePositionZ;
 	G4bool assemblePMTArray;
 
+        G4ThreeVector polyShieldCavityDimentions;
         G4ThreeVector BGOposition,AmBePosition,LabWallPosition,LabDimentions;
         G4double BGORotateX, BGORotateY, AmBeRotateX, AmBeRotateY,LabWallThickness;
 	
@@ -139,6 +142,11 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetLabWallPosition(G4ThreeVector);
         void SetLabDimentions(G4ThreeVector);
         void SetLabWallThickness(G4double);
+
+    public:
+        void SetPolyShieldOn(G4bool val){polyShieldOn=val;};
+        void SetPolyShieldThickness(G4double);
+        void SetPolyShieldCavityDimentions(G4ThreeVector);
 
     public:
         

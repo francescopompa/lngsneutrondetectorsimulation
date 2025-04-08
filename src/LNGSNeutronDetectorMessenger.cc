@@ -215,6 +215,18 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorLabWallThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/LabWallThickness",this);
     detectorLabWallThicknessCmd->SetGuidance("Adjust the Thickness of Lab Walls");
     detectorLabWallThicknessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorPolyShieldOnCmd = new G4UIcmdWithABool("/LNGS/detector/PolyShieldOn", this);
+    detectorPolyShieldOnCmd->SetGuidance("Add the Geometry of a Polyetheylene Shielding");
+    detectorPolyShieldOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorPolyShieldCavityDimentionsCmd = new G4UIcmdWith3VectorAndUnit("/LNGS/detector/PolyShieldCayvityDimetions", this);
+    detectorPolyShieldCavityDimentionsCmd->SetGuidance("Set dimentions of the Polyethylene Shield Cavity (width, deapth and height)");
+    detectorPolyShieldCavityDimentionsCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    detectorPolyShieldThicknessCmd = new G4UIcmdWithADoubleAndUnit("/LNGS/detector/PolyShieldThickness",this);
+    detectorPolyShieldThicknessCmd->SetGuidance("Adjust the Thickness of the Polyethylene Shield");
+    detectorPolyShieldThicknessCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
     
 }
 
@@ -267,6 +279,9 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorLabWallPositionCmd;
     delete detectorLabDimentionsCmd;
     delete detectorLabWallThicknessCmd;
+    delete detectorPolyShieldOnCmd;
+    delete detectorPolyShieldCavityDimentionsCmd;
+    delete detectorPolyShieldOnCmd;
 
 }
 
@@ -399,5 +414,14 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorLabWallThicknessCmd)
         detectorConstruction->SetLabWallThickness(detectorLabWallThicknessCmd->GetNewDoubleValue(newValue));
+
+    if (command==detectorPolyShieldOnCmd)
+        detectorConstruction->SetPolyShieldOn(detectorPolyShieldOnCmd->GetNewBoolValue(newValue));
+
+    if (command==detectorPolyShieldCavityDimentionsCmd)
+        detectorConstruction->SetPolyShieldCavityDimentions(detectorPolyShieldCavityDimentionsCmd->GetNew3VectorValue(newValue));
+
+    if (command==detectorPolyShieldThicknessCmd)
+        detectorConstruction->SetPolyShieldThickness(detectorPolyShieldThicknessCmd->GetNewDoubleValue(newValue));
 
 }

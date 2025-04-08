@@ -57,3 +57,7 @@ AmBePosition=G4ThreeVector(0*cm, 18.*cm, 210.*cm);
 AmBeRotateX=90.*deg;
 AmBeRotateY=0.*deg;
 
+//Polyethylene Shielding
+polyShieldCavityDimentions=G4ThreeVector(90*cm, 107*cm, 90*cm);
+polyShieldThickness= 20*cm;
+

@@ -12,7 +12,7 @@ class LNGSNeutronDetectorPolyethyleneShield
 
     public:
     
-        LNGSNeutronDetectorPolyethyleneShield(G4double, G4double, G4double, G4double);       
+        LNGSNeutronDetectorPolyethyleneShield(G4ThreeVector, G4double);       
         ~LNGSNeutronDetectorPolyethyleneShield();
 
         G4LogicalVolume* GetMainLogicalVolume();	

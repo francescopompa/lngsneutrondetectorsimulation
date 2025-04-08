@@ -37,17 +37,18 @@ Change log
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 //                      LNGSNeutronDetectorPolyethyleneShield
 //------++++++------++++++------++++++------++++++------++++++------++++++------
-LNGSNeutronDetectorPolyethyleneShield::LNGSNeutronDetectorPolyethyleneShield ( G4double innerX,
-        G4double innerY, G4double innerZ, G4double shieldThickness)
+LNGSNeutronDetectorPolyethyleneShield::LNGSNeutronDetectorPolyethyleneShield ( G4ThreeVector cavityDimentions, G4double shieldThickness)
 {
-
+    G4double cavityX=cavityDimentions.x();
+    G4double cavityY=cavityDimentions.y();
+    G4double cavityZ=cavityDimentions.z();
     // Get material pointer
     LNGSNeutronDetectorMaterials * ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
 
-    G4Box *box1 = new G4Box("box1", innerX/2.+shieldThickness,
-        innerY/2.+shieldThickness, innerZ/2.+shieldThickness);
-    G4Box *box2 = new G4Box("box2", innerX/2.,
-        innerY/2., innerZ/2.);
+    G4Box *box1 = new G4Box("box1", cavityX/2.+shieldThickness,
+        cavityY/2.+shieldThickness, cavityZ/2.+shieldThickness);
+    G4Box *box2 = new G4Box("box2", cavityX/2.,
+        cavityY/2., cavityZ/2.);
     G4SubtractionSolid *box = new G4SubtractionSolid("box",
         box1, box2, 0, G4ThreeVector(0.,0.,0.));
     mainLogicalVolume = new G4LogicalVolume(box, ptrMaterials->GetMaterial("Polyethylene"),

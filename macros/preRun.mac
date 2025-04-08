@@ -61,6 +61,11 @@
 #/LNGS/detector/LabWallPosition 9.5 110 133  cm #(559/2-270,314/2-47,426/2-80)
 #/LNGS/detector/LabWallThickness 10 cm
 
+### Polyethylene Shielding Commands
+#/LNGS/detector/PolyShieldOn false
+#/LNGS/detector/PolyShieldCayvityDimetions 90 107 90 cm 
+#/LNGS/detector/PolyShieldThickness 20 cm 
+
 ### Optical Pad Commands
 #/LNGS/detector/setOpticalPadThickness 0.125 mm
 #/LNGS/detector/setOpticalPadRefIndex 1.57
