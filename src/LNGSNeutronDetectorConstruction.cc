@@ -423,6 +423,50 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         
     }
 
+    // Americium Boron source starts here
+    if (AmBoronSourceOn){
+        //it is an X14 type source
+        G4double AmBoronHeight=6.0*cm;
+        G4double AmBoronDia=3.0*cm;
+        G4double AmBoronSteelThickness=0.22*cm;
+        G4double AmBoronTopThickness = 0.33*cm;
+        G4double AmBoronBottomThickness = 0.5*cm;
+
+        G4Tubs* AmBoronMainSolid=new G4Tubs("AmBoronMainSolid",
+            0.*mm,AmBoronDia/2.,AmBoronHeight/2,0. * deg, 360. * deg);
+
+        // reason about the place of the AmBoronMainSolid
+
+        G4Tubs* AmBoronMainSolid_2=new G4Tubs("AmBoronMainSolid_2",
+            0.*mm,(AmBoronDia/2+AmBoronSteelThickness),AmBoronHeight/2 + AmBoronTopThickness/2 + AmBoronBottomThickness/2,0. * deg, 360. * deg);
+
+        G4SubtractionSolid* AmBoronShell=new G4SubtractionSolid("AmBoronShell_solid",
+            AmBoronMainSolid_2,AmBoronMainSolid, 0, G4ThreeVector(0.,0.,0.));
+        
+        G4RotationMatrix* AmBoronRotation=new G4RotationMatrix();
+        AmBoronRotation->rotateX(AmBoronRotateX);
+        AmBoronRotation->rotateY(AmBoronRotateY);
+
+
+        AmBoronSourceLogicalVolume=new G4LogicalVolume(AmBoronMainSolid,
+            ptrMaterials->GetMaterial("Boron"),"AmBoronSourceLogical");
+
+        AmBoronSourceLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Green"));
+
+        AmBoronShellLogicalVolume=new G4LogicalVolume(AmBoronShell,
+            ptrMaterials->GetMaterial("Steel"),"AmBoronShellLogical");
+        AmBoronShellLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
+       
+        new G4PVPlacement(AmBoronRotation,AmBoronPosition,
+            AmBoronSourceLogicalVolume, "AmBoronSource", labWorld_log,
+            false, 0, true);
+        new G4PVPlacement(AmBoronRotation,AmBoronPosition,
+            AmBoronShellLogicalVolume, "AmBoronShell", labWorld_log,
+            false, 0, true);
+        
+        
+    }
+
 
     if (checkOverlap) ThoroughOverlapCheck(); // Perform thorough overlap checks here
     return labWorld_phys;
@@ -730,6 +774,21 @@ void LNGSNeutronDetectorConstruction::SetAmBePosition(G4ThreeVector val)
 {
     AmBePosition = val;
     G4cout << "LNGSNeutronDetectorConstruction::AmBePosition is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetAmBoron()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorConstruction::SetAmBoronSource(G4bool val)
+{
+    AmBoronSourceOn = val;
+    G4cout << "LNGSNeutronDetectorConstruction::AmBoronSourceOn option is set to " << val << G4endl;
+}
+
+void LNGSNeutronDetectorConstruction::SetAmBoronPosition(G4ThreeVector val)
+{
+    AmBoronPosition = val;
+    G4cout << "LNGSNeutronDetectorConstruction::AmBoronPosition is set to " << val << G4endl;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------

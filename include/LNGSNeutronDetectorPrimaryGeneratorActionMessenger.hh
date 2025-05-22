@@ -37,6 +37,7 @@ class LNGSNeutronDetectorPrimaryGeneratorActionMessenger: public G4UImessenger
         LNGSNeutronDetectorPrimaryGeneratorAction* PrimaryGeneratorAction;
         G4UIdirectory *PrimaryGeneratorCmdDir;
         G4UIcmdWithABool* PrimaryGeneratorUseAmBeSourceCmd;
+        G4UIcmdWithABool* PrimaryGeneratorUseAmBoronSourceCmd;
 //        G4UIcmdWithABool* PrimaryGeneratorUseGPSCmd;
 
 };

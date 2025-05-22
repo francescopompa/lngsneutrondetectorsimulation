@@ -34,6 +34,10 @@ LNGSNeutronDetectorPrimaryGeneratorActionMessenger::LNGSNeutronDetectorPrimaryGe
     PrimaryGeneratorUseAmBeSourceCmd = new G4UIcmdWithABool("/LNGS/PrimaryGenerator/useAmBeSource", this);
     PrimaryGeneratorUseAmBeSourceCmd->SetGuidance("Use AmBe source to generate Primaries");
     PrimaryGeneratorUseAmBeSourceCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
+    PrimaryGeneratorUseAmBoronSourceCmd = new G4UIcmdWithABool("/LNGS/PrimaryGenerator/useAmBoronSource", this);
+    PrimaryGeneratorUseAmBoronSourceCmd->SetGuidance("Use AmBe source to generate Primaries");
+    PrimaryGeneratorUseAmBoronSourceCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 /*
     PrimaryGeneratorUseGPSCmd = new G4UIcmdWithABool("/LNGS/PrimaryGenerator/useGPS", this);
     PrimaryGeneratorUseGPSCmd->SetGuidance("Use GPS to generate Primaries");
@@ -50,6 +54,7 @@ LNGSNeutronDetectorPrimaryGeneratorActionMessenger::~LNGSNeutronDetectorPrimaryG
 
     delete PrimaryGeneratorCmdDir;
     delete PrimaryGeneratorUseAmBeSourceCmd;
+    delete PrimaryGeneratorUseAmBoronSourceCmd;
 //    delete PrimaryGeneratorUseGPSCmd;
 }
 
@@ -62,6 +67,9 @@ void LNGSNeutronDetectorPrimaryGeneratorActionMessenger::SetNewValue(G4UIcommand
 
     if (command == PrimaryGeneratorUseAmBeSourceCmd)
         PrimaryGeneratorAction->SetAmBeSource(PrimaryGeneratorUseAmBeSourceCmd->GetNewBoolValue(newValue));
+
+    if (command == PrimaryGeneratorUseAmBoronSourceCmd)
+        PrimaryGeneratorAction->SetAmBoronSource(PrimaryGeneratorUseAmBoronSourceCmd->GetNewBoolValue(newValue));
 /*
     if (command == PrimaryGeneratorUseGPSCmd)
         PrimaryGeneratorAction->SetGPS(PrimaryGeneratorUseGPSCmd->GetNewBoolValue(newValue));

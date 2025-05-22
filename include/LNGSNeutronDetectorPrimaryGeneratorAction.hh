@@ -10,6 +10,7 @@
 class G4GeneralParticleSource;
 class G4Event;
 class LNGSNeutronDetectorGeneratorAmBeSOURCES4A;
+class LNGSNeutronDetectorGeneratorAmBoron;
 class LNGSNeutronDetectorPrimaryGeneratorActionMessenger;
 
 
@@ -22,6 +23,7 @@ class LNGSNeutronDetectorPrimaryGeneratorAction : public G4VUserPrimaryGenerator
   public:
     void GeneratePrimaries(G4Event* anEvent);
     void SetAmBeSource(G4bool val){useAmBe=val;};
+    void SetAmBoronSource(G4bool val){useAmBoron=val;};
 //    void SetGPS(G4bool val){useGPS=val;};
 
 
@@ -31,10 +33,12 @@ class LNGSNeutronDetectorPrimaryGeneratorAction : public G4VUserPrimaryGenerator
     G4ParticleDefinition* neutron;
     G4ParticleTable* particleTable;
     LNGSNeutronDetectorGeneratorAmBeSOURCES4A* AmBe;
+    LNGSNeutronDetectorGeneratorAmBoron* AmBoron;
 
     LNGSNeutronDetectorPrimaryGeneratorActionMessenger* pPrimaryGeneratorActionMessenger;
 
     G4bool useAmBe;
+    G4bool useAmBoron;
 //    G4bool useGPS;
 
 };

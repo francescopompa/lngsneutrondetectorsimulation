@@ -1,0 +1,33 @@
+# This is an initial macro for AmBe source
+#
+# Set some default verbose
+#/control/verbose 2
+#/control/saveHistory
+/run/verbose 1
+/tracking/verbose 0
+/event/verbose 0
+
+#
+# Change the default number of threads (in multi-threaded mode)
+#/run/numberOfThreads 4
+#
+# Initialize kernel
+/run/initialize
+
+/LNGS/analysis/outputFileDir .
+/LNGS/analysis/outputFileName AmBoronSource
+
+# AmBoron Generator Commands
+
+# Set the variable below to false if you want to use gps commands and sources
+/LNGS/PrimaryGenerator/useAmBoronSource true
+#/LNGS/GeneratorAmBoron/position 0 0 30 cm #Generates Point Source 
+
+/LNGS/GeneratorAmBoron/type Volume
+/LNGS/GeneratorAmBoron/shape Sphere
+/LNGS/GeneratorAmBoron/centre 0 18 100 cm
+/LNGS/GeneratorAmBoron/radius 15 cm 
+/LNGS/GeneratorAmBoron/confine AmBoronSource
+
+/run/beamOn 10000
+exit

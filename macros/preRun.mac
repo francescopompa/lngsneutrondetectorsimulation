@@ -55,6 +55,12 @@
 #/LNGS/detector/AmBeRotationX 90 deg
 #/LNGS/detector/AmBeRotationY 0 deg
 
+### AmB Commands
+#/LNGS/detector/AmBoronSourceOn true
+#/LNGS/detector/AmBoronPosition 0 18 100 cm z-value is the distance between the source and the ALMOND center
+#/LNGS/detector/AmBoronRotationX 0 deg
+#/LNGS/detector/AmBoronRotationY 0 deg
+
 ### LabWall Commands
 #/LNGS/detector/LabWallsOn false
 #/LNGS/detector/LabDimetions 559 314 426 cm
