@@ -76,6 +76,7 @@ private:
 
     G4LogicalVolume* AmBoronSourceLogicalVolume;
     G4LogicalVolume* AmBoronShellLogicalVolume;
+    G4LogicalVolume* AmBoronShieldLogicalVolume;
 
 
     LNGSNeutronDetectorScintillatorSuperModule *scintSuperModule;

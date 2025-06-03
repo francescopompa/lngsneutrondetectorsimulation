@@ -431,6 +431,9 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         G4double AmBoronSteelThickness=0.22*cm;
         G4double AmBoronTopThickness = 0.33*cm;
         G4double AmBoronBottomThickness = 0.5*cm;
+        G4double slabThickness = 0.8*cm;
+        G4double slabLength = 18*cm;
+        G4double slabHeight = 17*cm;
 
         G4Tubs* AmBoronMainSolid=new G4Tubs("AmBoronMainSolid",
             0.*mm,AmBoronDia/2.,AmBoronHeight/2,0. * deg, 360. * deg);
@@ -442,6 +445,11 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 
         G4SubtractionSolid* AmBoronShell=new G4SubtractionSolid("AmBoronShell_solid",
             AmBoronMainSolid_2,AmBoronMainSolid, 0, G4ThreeVector(0.,0.,0.));
+
+
+        G4Box* steelSlabSolid = new G4Box("steelSlabSolid",
+            slabLength/2, slabThickness/2, slabHeight/2);
+
         
         G4RotationMatrix* AmBoronRotation=new G4RotationMatrix();
         AmBoronRotation->rotateX(AmBoronRotateX);
@@ -456,6 +464,16 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         AmBoronShellLogicalVolume=new G4LogicalVolume(AmBoronShell,
             ptrMaterials->GetMaterial("Steel"),"AmBoronShellLogical");
         AmBoronShellLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
+
+        AmBoronShieldLogicalVolume=new G4LogicalVolume(steelSlabSolid,
+            ptrMaterials->GetMaterial("Steel"),"AmBoronShieldLogical");
+        AmBoronShieldLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
+
+        G4ThreeVector slabOffset(0, +AmBoronDia/2 + AmBoronSteelThickness + slabThickness, slabHeight/2 - AmBoronHeight/2 - AmBoronTopThickness);
+        
+        new G4PVPlacement(AmBoronRotation, slabOffset + AmBoronPosition,
+            AmBoronShieldLogicalVolume, "AmBoronShield", labWorld_log,
+            false, 0, true);
        
         new G4PVPlacement(AmBoronRotation,AmBoronPosition,
             AmBoronSourceLogicalVolume, "AmBoronSource", labWorld_log,
