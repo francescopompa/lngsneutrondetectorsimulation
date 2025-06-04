@@ -434,11 +434,12 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         G4double slabThickness = 0.8*cm;
         G4double slabLength = 18*cm;
         G4double slabHeight = 17*cm;
+        G4double baseThickness = 3.0*cm;
+        G4double baseLength = 30*cm;
+        G4double baseWidth = 26*cm;
 
         G4Tubs* AmBoronMainSolid=new G4Tubs("AmBoronMainSolid",
             0.*mm,AmBoronDia/2.,AmBoronHeight/2,0. * deg, 360. * deg);
-
-        // reason about the place of the AmBoronMainSolid
 
         G4Tubs* AmBoronMainSolid_2=new G4Tubs("AmBoronMainSolid_2",
             0.*mm,(AmBoronDia/2+AmBoronSteelThickness),AmBoronHeight/2 + AmBoronTopThickness/2 + AmBoronBottomThickness/2,0. * deg, 360. * deg);
@@ -449,6 +450,9 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 
         G4Box* steelSlabSolid = new G4Box("steelSlabSolid",
             slabLength/2, slabThickness/2, slabHeight/2);
+
+        G4Box* baseSolid = new G4Box("baseSolid",baseLength/2,
+            baseWidth/2, baseThickness/2);
 
         
         G4RotationMatrix* AmBoronRotation=new G4RotationMatrix();
@@ -465,14 +469,23 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
             ptrMaterials->GetMaterial("Steel"),"AmBoronShellLogical");
         AmBoronShellLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
-        AmBoronShieldLogicalVolume=new G4LogicalVolume(steelSlabSolid,
+        AmBoronShieldLogicalVolume = new G4LogicalVolume(steelSlabSolid,
             ptrMaterials->GetMaterial("Steel"),"AmBoronShieldLogical");
-        AmBoronShieldLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
+        AmBoronShieldLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Red"));
+
+        AmBoronBaseLogicalVolume = new G4LogicalVolume(baseSolid,
+            ptrMaterials->GetMaterial("Steel"),"AmBoronBaseLogical");
+        AmBoronBaseLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
         G4ThreeVector slabOffset(0, +AmBoronDia/2 + AmBoronSteelThickness + slabThickness, slabHeight/2 - AmBoronHeight/2 - AmBoronTopThickness);
+        G4ThreeVector baseOffset(0, -baseWidth/2 + 4.5*cm, baseThickness/2 - AmBoronHeight - AmBoronTopThickness - AmBoronBottomThickness);
         
         new G4PVPlacement(AmBoronRotation, slabOffset + AmBoronPosition,
             AmBoronShieldLogicalVolume, "AmBoronShield", labWorld_log,
+            false, 0, true);
+
+        new G4PVPlacement(AmBoronRotation, baseOffset + AmBoronPosition,
+            AmBoronBaseLogicalVolume, "AmBoronBase", labWorld_log,
             false, 0, true);
        
         new G4PVPlacement(AmBoronRotation,AmBoronPosition,
