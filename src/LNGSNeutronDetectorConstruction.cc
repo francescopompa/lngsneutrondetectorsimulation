@@ -59,6 +59,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     gammaSourceOn=false;
     BGODetectorOn=false;
     AmBeSourceOn=false;
+    AmBShieldingOn=false;
     LabWallsOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
@@ -137,6 +138,8 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4double innerZ = nSuperModulesZ*Lz+(nSuperModulesZ-1)*airGapBetweenSuperModulesZ+5.*cm;
     //Shielding Instance
     shielding = new LNGSNeutronDetectorShielding(innerX, innerY, innerZ, shieldingThickness, shieldingMaterial,shieldingBottomOnlyOn);
+    AmBShielding = new LNGSNeutronDetectorAmBShielding();
+
     //BGO Instance
     BGO=new LNGSNeutronDetectorBGO();
     //LabWall Instance
@@ -431,6 +434,7 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         G4double AmBoronSteelThickness=0.22*cm;
         G4double AmBoronTopThickness = 0.33*cm;
         G4double AmBoronBottomThickness = 0.5*cm;
+
         G4double slabThickness = 0.8*cm;
         G4double slabLength = 18*cm;
         G4double slabHeight = 17*cm;
@@ -447,13 +451,6 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         G4SubtractionSolid* AmBoronShell=new G4SubtractionSolid("AmBoronShell_solid",
             AmBoronMainSolid_2,AmBoronMainSolid, 0, G4ThreeVector(0.,0.,0.));
 
-
-        G4Box* steelSlabSolid = new G4Box("steelSlabSolid",
-            slabLength/2, slabThickness/2, slabHeight/2);
-
-        G4Box* baseSolid = new G4Box("baseSolid",baseLength/2,
-            baseWidth/2, baseThickness/2);
-
         
         G4RotationMatrix* AmBoronRotation=new G4RotationMatrix();
         AmBoronRotation->rotateX(AmBoronRotateX);
@@ -461,32 +458,20 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
 
 
         AmBoronSourceLogicalVolume=new G4LogicalVolume(AmBoronMainSolid,
-            ptrMaterials->GetMaterial("Boron"),"AmBoronSourceLogical");
+            ptrMaterials->GetMaterial("Vacuum"),"AmBoronSourceLogical");
 
         AmBoronSourceLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Green"));
 
         AmBoronShellLogicalVolume=new G4LogicalVolume(AmBoronShell,
-            ptrMaterials->GetMaterial("Steel"),"AmBoronShellLogical");
+            ptrMaterials->GetMaterial("Vacuum"),"AmBoronShellLogical");
         AmBoronShellLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
 
-        AmBoronShieldLogicalVolume = new G4LogicalVolume(steelSlabSolid,
-            ptrMaterials->GetMaterial("Steel"),"AmBoronShieldLogical");
-        AmBoronShieldLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Red"));
+        G4ThreeVector shieldingOffset(0, +AmBoronDia/2 + AmBoronSteelThickness + slabThickness, slabHeight/2 - AmBoronHeight/2 - AmBoronTopThickness - baseThickness/2 - 0.5*cm);
 
-        AmBoronBaseLogicalVolume = new G4LogicalVolume(baseSolid,
-            ptrMaterials->GetMaterial("Steel"),"AmBoronBaseLogical");
-        AmBoronBaseLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("White"));
-
-        G4ThreeVector slabOffset(0, +AmBoronDia/2 + AmBoronSteelThickness + slabThickness, slabHeight/2 - AmBoronHeight/2 - AmBoronTopThickness);
-        G4ThreeVector baseOffset(0, -baseWidth/2 + 4.5*cm, baseThickness/2 - AmBoronHeight - AmBoronTopThickness - AmBoronBottomThickness);
-        
-        new G4PVPlacement(AmBoronRotation, slabOffset + AmBoronPosition,
-            AmBoronShieldLogicalVolume, "AmBoronShield", labWorld_log,
-            false, 0, true);
-
-        new G4PVPlacement(AmBoronRotation, baseOffset + AmBoronPosition,
-            AmBoronBaseLogicalVolume, "AmBoronBase", labWorld_log,
-            false, 0, true);
+        if(AmBShieldingOn)
+            new G4PVPlacement(AmBoronRotation,shieldingOffset + AmBoronPosition,
+                   AmBShielding->GetMainLogicalVolume(), "AmBShielding", labWorld_log,
+                   false, 0, true); // Turn off the on-the-fly overlap check
        
         new G4PVPlacement(AmBoronRotation,AmBoronPosition,
             AmBoronSourceLogicalVolume, "AmBoronSource", labWorld_log,
@@ -649,6 +634,16 @@ void LNGSNeutronDetectorConstruction::SetESRSigmaAlpha(G4double val)
     // val is in radians and should be between 0 and pi/2.	
     sigmaAlpha = val;
     G4cout << "LNGSNeutronDetectorMaterials::Setting the ESR sigma alpha to " << val << " rad" << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetamBShielding()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+// Deciding whether the shielding is on/off
+void LNGSNeutronDetectorConstruction::SetAmBShielding(G4bool val)
+{
+    AmBShieldingOn = val;
+    G4cout << "LNGSNeutronDetectorMaterials::Shielding option is set to " << val << G4endl;
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------

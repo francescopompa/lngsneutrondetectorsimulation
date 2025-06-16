@@ -3,7 +3,7 @@
 # Set some default verbose
 #/control/verbose 2
 #/control/saveHistory
-/run/verbose 1
+/run/verbose 0
 /tracking/verbose 0
 /event/verbose 0
 
@@ -25,9 +25,9 @@
 
 /LNGS/GeneratorAmBoron/type Volume
 /LNGS/GeneratorAmBoron/shape Sphere
-/LNGS/GeneratorAmBoron/centre 0 18 100 cm
+/LNGS/GeneratorAmBoron/centre 0 18 300 cm
 /LNGS/GeneratorAmBoron/radius 15 cm 
 /LNGS/GeneratorAmBoron/confine AmBoronSource
 
-/run/beamOn 10000
+/run/beamOn 100
 exit

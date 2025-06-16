@@ -90,7 +90,9 @@ class LNGSNeutronDetectorMessenger: public G4UImessenger
         G4UIcmdWith3VectorAndUnit *detectorAmBoronSourcePositionCmd;
         G4UIcmdWithADoubleAndUnit *detectorAmBoronRotationYCmd;
         G4UIcmdWithADoubleAndUnit *detectorAmBoronRotationXCmd;
-        
+
+        G4UIcmdWithABool *detectorAmBShieldingOnCmd;
+
         G4UIcmdWithABool *detectorLabWallsOnCmd;
         G4UIcmdWith3VectorAndUnit *detectorLabWallPositionCmd;
         G4UIcmdWith3VectorAndUnit *detectorLabDimentionsCmd;

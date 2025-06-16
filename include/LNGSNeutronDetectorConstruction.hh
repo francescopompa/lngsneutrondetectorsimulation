@@ -21,6 +21,7 @@ class G4VPhysicalVolume;
 #include "LNGSNeutronDetectorPMT9302B.hh"
 #include "LNGSNeutronDetectorPMTEndCap9302B.hh"
 #include "LNGSNeutronDetectorShielding.hh"
+#include "LNGSNeutronDetectorAmBShielding.hh"
 #include "LNGSNeutronDetectorBGO.hh"
 #include "LNGSNeutronDetectorLabWalls.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
@@ -45,6 +46,7 @@ private:
     G4int nModulesY, nModulesZ;
     G4int nSuperModulesY, nSuperModulesZ;
     G4bool shieldingOn;
+    G4bool AmBShieldingOn;
     G4bool shieldingBottomOnlyOn;
     G4bool gammaSourceOn;
     G4bool BGODetectorOn;
@@ -84,6 +86,7 @@ private:
     LNGSNeutronDetectorPMT9302B *pmt9302B;
     LNGSNeutronDetectorPMTEndCap9302B *pmtEndCap9302B;
     LNGSNeutronDetectorShielding *shielding;
+    LNGSNeutronDetectorAmBShielding *AmBShielding;
     LNGSNeutronDetectorBGO *BGO;
     LNGSNeutronDetectorLabWalls *LabWalls;
     LNGSNeutronDetectorMaterials *ptrMaterials;
@@ -118,6 +121,9 @@ public:
     void SetShieldingBottomOnly(G4bool);
     void SetShieldingThickness(G4double);
     void SetShieldingMaterial(G4String);
+
+public:
+    void SetAmBShielding(G4bool);
 
 public:
     void SetBGO(G4bool);

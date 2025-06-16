@@ -82,6 +82,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         G4int iScintillatorModuleHitsCollectionID;
         G4int iPmtHitsCollectionID;
         G4int iShieldingHitsCollectionID;
+        G4int iAmBShieldingHitsCollectionID;
         G4int iBGOHitsCollectionID;
         G4int iLabWallsHitsCollectionID;
 

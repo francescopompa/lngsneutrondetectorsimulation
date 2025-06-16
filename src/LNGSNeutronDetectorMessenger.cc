@@ -200,6 +200,10 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorAmBeRotationYCmd->SetDefaultValue(0*deg);
     detectorAmBeRotationYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    detectorAmBShieldingOnCmd = new G4UIcmdWithABool("/LNGS/detector/AmBShieldingOn", this);
+    detectorAmBShieldingOnCmd->SetGuidance("Adding a shield around the AmBoron source");
+    detectorAmBShieldingOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
     detectorAmBoronSourceOnCmd = new G4UIcmdWithABool("/LNGS/detector/AmBoronSourceOn", this);
     detectorAmBeSourceOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
     detectorAmBeSourceOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -260,6 +264,7 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorScintAbsLengthCmd;
     delete detectorESRReflectivityCmd;
     delete detectorESRSigmaAlphaCmd;
+    delete detectorAmBShieldingOnCmd;
     delete detectorShieldingOnCmd;
     delete detectorShieldingBottomOnlyOnCmd;
     delete detectorShieldingThicknessCmd;
@@ -421,6 +426,9 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorAmBoronSourcePositionCmd)
         detectorConstruction->SetAmBoronPosition(detectorAmBoronSourcePositionCmd->GetNew3VectorValue(newValue));
+    
+    if (command==detectorAmBShieldingOnCmd)
+        detectorConstruction->SetAmBShielding(detectorAmBShieldingOnCmd->GetNewBoolValue(newValue));
 
     if (command==detectorLabWallsOnCmd)
         detectorConstruction->SetLabWallsOn(detectorLabWallsOnCmd->GetNewBoolValue(newValue));

@@ -61,7 +61,19 @@ class LNGSNeutronDetectorEventDataStructure
         vector<float> *hitShieldingEnergyDeposit_keV;
         vector<float> *hitShieldingEnergyKinetic_keV;
         vector<int> *hitShieldingTrackID;
-        vector<int> *hitShieldingParentID;	
+        vector<int> *hitShieldingParentID;
+        
+        // AmB Shielding
+        int numberOfAmBShieldingSteps;
+        vector<string> *hitAmBShieldingParticleName;
+        vector<string> *hitAmBShieldingProcessName;
+        vector<string> *hitAmBShieldingCreatorProcessName;
+//        vector<string> *hitShieldingVolumeName;
+        vector<float> *hitAmBShieldingTime_ns;
+        vector<float> *hitAmBShieldingEnergyDeposit_keV;
+        vector<float> *hitAmBShieldingEnergyKinetic_keV;
+        vector<int> *hitAmBShieldingTrackID;
+        vector<int> *hitAmBShieldingParentID;
 
 	// BGO
         int numberOfBGOSteps;

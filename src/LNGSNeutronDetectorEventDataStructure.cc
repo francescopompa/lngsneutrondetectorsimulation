@@ -75,7 +75,19 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitShieldingEnergyDeposit_keV = new vector<float>;
     hitShieldingEnergyKinetic_keV = new vector<float>;
     hitShieldingTrackID = new vector<int>;
-    hitShieldingParentID = new vector<int>;    
+    hitShieldingParentID = new vector<int>;  
+    
+    // AmB Shielding hit information
+    numberOfAmBShieldingSteps=0;
+    hitAmBShieldingParticleName = new vector<string>;
+//    hitShieldingVolumeName = new vector<string>;
+    hitAmBShieldingProcessName = new vector<string>;
+    hitAmBShieldingCreatorProcessName = new vector<string>;
+    hitAmBShieldingTime_ns = new vector<float>;
+    hitAmBShieldingEnergyDeposit_keV = new vector<float>;
+    hitAmBShieldingEnergyKinetic_keV = new vector<float>;
+    hitAmBShieldingTrackID = new vector<int>;
+    hitAmBShieldingParentID = new vector<int>;  
 
     // BGO hit information
     numberOfBGOSteps=0;
@@ -162,6 +174,16 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitShieldingTrackID;
     delete hitShieldingParentID;
 
+    delete hitAmBShieldingParticleName;
+//    delete hitShieldingVolumeName;
+    delete hitAmBShieldingProcessName;
+    delete hitAmBShieldingCreatorProcessName;
+    delete hitAmBShieldingTime_ns;
+    delete hitAmBShieldingEnergyDeposit_keV;
+    delete hitAmBShieldingEnergyKinetic_keV;
+    delete hitAmBShieldingTrackID;
+    delete hitAmBShieldingParentID;
+
     delete hitBGOParticleName;
     delete hitBGOProcessName;
     delete hitBGOCreatorProcessName;
@@ -243,6 +265,17 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitShieldingEnergyKinetic_keV->clear();
     hitShieldingTrackID->clear();
     hitShieldingParentID->clear();
+
+    numberOfAmBShieldingSteps=0;
+    hitAmBShieldingParticleName->clear();
+//    hitShieldingVolumeName->clear();
+    hitAmBShieldingProcessName->clear();
+    hitAmBShieldingCreatorProcessName->clear();
+    hitAmBShieldingTime_ns->clear();
+    hitAmBShieldingEnergyDeposit_keV->clear();
+    hitAmBShieldingEnergyKinetic_keV->clear();
+    hitAmBShieldingTrackID->clear();
+    hitAmBShieldingParentID->clear();
 
     numberOfBGOSteps=0;
     hitBGOParticleName->clear();
