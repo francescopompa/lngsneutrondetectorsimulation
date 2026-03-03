@@ -55,6 +55,9 @@
 #/LNGS/detector/AmBeRotationX 90 deg
 #/LNGS/detector/AmBeRotationY 0 deg
 
+### TOF Commands
+#/LNGS/detector/TOFSetupOn false
+
 ### LabWall Commands
 #/LNGS/detector/LabWallsOn false
 #/LNGS/detector/LabDimetions 559 314 426 cm
@@ -132,3 +135,7 @@
 
 ### Commend to use light collection efficiency map
 #/LNGS/stacking/setUseLCEMap false
+
+### Set the maximum livetime for the tracks to reduce the computation time (i.e., especially for the TOF simulations) 
+### The time set is in nanoseconds.
+#/LNGS/stepping/setStepKillTimeInNanoseconds 500

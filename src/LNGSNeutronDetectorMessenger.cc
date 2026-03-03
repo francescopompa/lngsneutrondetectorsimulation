@@ -20,6 +20,7 @@ Change log
     Feb-13-2024 - Electron Birks' constant command added 
     Sep-27-2024 - Lab wall, AmBe source and BGO commands added from Felix' branch
     Feb-20-2025 - Lead shield bottom-only-plate option command added, per Felix' branch  
+    Mar-3-2026 - TOF setup command added  
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -200,6 +201,10 @@ LNGSNeutronDetectorMessenger::LNGSNeutronDetectorMessenger(LNGSNeutronDetectorCo
     detectorAmBeRotationYCmd->SetDefaultValue(0*deg);
     detectorAmBeRotationYCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    detectorTOFSetupOnCmd = new G4UIcmdWithABool("/LNGS/detector/TOFSetupOn", this);
+    detectorTOFSetupOnCmd->SetGuidance("Construct the environment of the TOF measurements");
+    detectorTOFSetupOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
     detectorLabWallsOnCmd = new G4UIcmdWithABool("/LNGS/detector/LabWallsOn", this);
     detectorLabWallsOnCmd->SetGuidance("Add the Geometry of the AmBe source capsula");
     detectorLabWallsOnCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
@@ -259,6 +264,7 @@ LNGSNeutronDetectorMessenger::~LNGSNeutronDetectorMessenger()
     delete detectorBGOpositionCmd;
     delete detectorAmBeSourceOnCmd;
     delete detectorAmBeSourcePositionCmd;
+    delete detectorTOFSetupOnCmd;
     delete detectorLabWallsOnCmd;
     delete detectorBGORotationXCmd;
     delete detectorBGORotationYCmd;
@@ -387,6 +393,9 @@ void LNGSNeutronDetectorMessenger::SetNewValue(G4UIcommand* command, G4String ne
 
     if (command==detectorAmBeSourcePositionCmd)
         detectorConstruction->SetAmBePosition(detectorAmBeSourcePositionCmd->GetNew3VectorValue(newValue));
+
+    if (command==detectorTOFSetupOnCmd)
+        detectorConstruction->SetTOFSetup(detectorTOFSetupOnCmd->GetNewBoolValue(newValue));
 
     if (command==detectorLabWallsOnCmd)
         detectorConstruction->SetLabWallsOn(detectorLabWallsOnCmd->GetNewBoolValue(newValue));

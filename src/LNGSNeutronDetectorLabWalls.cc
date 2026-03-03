@@ -61,6 +61,7 @@ LNGSNeutronDetectorLabWalls::LNGSNeutronDetectorLabWalls ( G4ThreeVector LabDime
             ptrMaterials->GetMaterial("Concrete"),"LabWallsLogical");
         
     mainLogicalVolume->SetVisAttributes(ptrMaterials->GetVisAttributes("Orange"));
+//    mainLogicalVolume->SetVisAttributes(G4VisAttributes::GetInvisible());
 
     // Here we declare that the main logical volume is sensitive detector
 

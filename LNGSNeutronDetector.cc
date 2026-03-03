@@ -30,6 +30,7 @@
 #include "LNGSNeutronDetectorRunAction.hh"
 #include "LNGSNeutronDetectorEventAction.hh"
 #include "LNGSNeutronDetectorStackingAction.hh"
+#include "LNGSNeutronDetectorSteppingAction.hh"
 #include "LNGSNeutronDetectorAnalysisManager.hh"
 #include "LNGSNeutronDetectorPhysicsListManager.hh"
 
@@ -139,6 +140,10 @@ int main(int argc, char** argv)//
     // Stacking Action
     LNGSNeutronDetectorStackingAction* stackingAction = new LNGSNeutronDetectorStackingAction(analysisManager);
     runManager->SetUserAction(stackingAction);
+
+    // Stepping Action
+    LNGSNeutronDetectorSteppingAction* steppingAction = new LNGSNeutronDetectorSteppingAction();
+    runManager->SetUserAction(steppingAction);
 
     // Primary Generator Action
     LNGSNeutronDetectorPrimaryGeneratorAction* genAction = new LNGSNeutronDetectorPrimaryGeneratorAction();

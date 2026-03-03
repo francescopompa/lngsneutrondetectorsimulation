@@ -52,6 +52,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
 	G4bool gammaSourceOn;
         G4bool BGODetectorOn;
         G4bool AmBeSourceOn;
+        G4bool TOFSetupOn;
         G4bool LabWallsOn;
 	G4double shieldingThickness;
 	G4String shieldingMaterial;
@@ -131,6 +132,10 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         void SetAmBePosition(G4ThreeVector);
         void SetAmBeRotateX (G4double val){AmBeRotateX=val;};
         void SetAmBeRotateY (G4double val){AmBeRotateY=val;};
+
+    public:
+
+	void SetTOFSetup (G4bool);	
 
     public:
         void SetLabWallsOn(G4bool val){LabWallsOn=val;};

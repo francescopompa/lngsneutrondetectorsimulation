@@ -22,6 +22,7 @@ Change Log
     Aug-3-2023  - Gamma disk source placed
     Sep-27-2024 - Adding BGO, AmBe source and lab walls as coded by Felix
     Feb-20-2025 - Adding the bottom-plate-only for the lead shield, as imported from Felix' branch
+    Mar-3-2026 - Adding a flag to pick the TOF measurement configuration
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -60,6 +61,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     BGODetectorOn=false;
     AmBeSourceOn=false;
     LabWallsOn=false;
+    TOFSetupOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -160,108 +162,152 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     G4RotationMatrix *rotPMTv2 = new G4RotationMatrix();
     rotPMTv2->rotateY(270. * deg);
 
-    for (G4int i=1; i<=nSuperModulesZ; i++){
-        // The nY x nZ scintillator array lies on y-z plane
-        // The enumeration starts from 1st row on the
-	// positive z-axis. The module number increases 
-	// from left to right and from top to bottom.
-        // The whole array is symmetric around x-axis.
-        for (G4int j=1; j<=nSuperModulesY; j++){	
-	    //The y-z offsets are determined by the bar size and air gap dimensions
-	    // The z-air gap must be set to at least 1.6 cm in the macro to avoid overlap
-                
-            // Set the y-z offsets for this module
-            zOffset = static_cast<double>(nSuperModulesZ-2*i+1)*(Lz+airGapBetweenSuperModulesZ)*0.5;
-            yOffset = static_cast<double>(-nSuperModulesY+2*j-1)*(Ly+airGapBetweenSuperModulesY)*0.5;
-            // Now place the physical volume of the individual module
-            // We need to rotate the modules such that any two adjacent modules
-	    // do not face in the same direction
-	    if ((i%2 == 1 && j%2==1) || (i%2 == 0 && j%2==0)){
-	       	// if both row and column are even or odd,
-		// the scintillator faces +x and PMT faces -x direction
-                // Now place the physical volume of the individual module
-		// Don't rotate the scintillator modules
-		// For this configuration, x=0 is always the middle of the scintillator modules.
-                xOffset = 0.;
-		name.str("");
-                name << "ScintillatorSuperModule_" << counter;
-                new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
-                   scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
-                   false, counter, true); // Turn off the on-the-fly overlap check
-	        if (assemblePMTArray){
-		    //Place the optical pad
-		    xOffset = Lx/2. + opticalPadThickness/2.; // y-z offsets are same
-	            name.str("");
-	            name <<"OpticalPad_" << counter;
-	            // Optical pad physical volume
-//		    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
-		    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
-		        opticalPad_log, name.str(), labWorld_log,
-			false, counter, true); // Turn off the on-the-fly overlap check	    
-	            //Then place the PMT
-                    xOffset = LxPMT/2. + Lx/2. + opticalPadThickness; // y-z offsets are same
-		    name.str("");
-                    name << "PMT9302B_" << counter;	
-		    // Now place the physical volume of the PMT
-                    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
-                        pmt9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
-                        false, counter, true); // Turn off the on-the-fly overlap check	    
-	            //Then place the PMT endcap
-                    xOffset = LxPMTEndCap/2. + Lx/2 + LxPMT + opticalPadThickness; // y-z offsets are same
-		    name.str("");
-                    name << "PMTEndcap9302B_" << counter;	
-		    // Now place the physical volume of the PMT endcap
-                    new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
-                        pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
-                        false, counter, true); // Turn off the on-the-fly overlap check	    
-		}
-	    }
-	    else {
-                // In this case, the scintillator faces -x and PMT faces +x direction
-                // Now place the physical volume of the individual module
-                // ROTATE the scintillator modules
-                xOffset = 0.;
-                name.str("");
-                name << "ScintillatorSuperModule_" << counter;	
-		// Rotate the scintillator
-                // Now place the physical volume of the individual module
-                new G4PVPlacement(rotScint, G4ThreeVector(xOffset, yOffset, zOffset),
-                    scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
-                    false, counter, true); // Turn off the on-the-fly overlap check
-		if (assemblePMTArray){
-		    //Place the optical pad
-                    xOffset = -Lx/2. - opticalPadThickness/2.; // y-z offsets are same
-                    name.str("");
-                    name <<"OpticalPad_" << counter;
-                    // Optical pad physical volume
-//                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
-                    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
-                        opticalPad_log, name.str(), labWorld_log,
-                        false, counter, true); // Turn off the on-the-fly overlap check
-                    //Then place the PMT
-                    xOffset = -LxPMT/2. - Lx/2. - opticalPadThickness; // y-z offsets are same
-                    name.str("");
-                    name << "PMT9302B_" << counter;
-                    // Now place the physical volume of the PMT
-		    // We have a different rotation for PMTs
-                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
-                        pmt9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
-                        false, counter, true); // Turn off the on-the-fly overlap check
-                    //Then place the PMT endcap
-                    xOffset = -LxPMTEndCap/2. - Lx/2. - LxPMT - opticalPadThickness; // y-z offsets are same
-                    name.str("");
-                    name << "PMTEndcap9302B_" << counter;
-                    // Now place the physical volume of the PMT endcap
-		    // We have a different rotation for PMTs
-                    new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
-                        pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
-                        false, counter, true); // Turn off the on-the-fly overlap check
-                }
-	    }
-	    // Don't forget the counter
-	    counter++;
-        }
+    // Now define the rotation of the scintillator module for the TOF
+    G4RotationMatrix *rotScintTOF = new G4RotationMatrix();
+    rotScintTOF->rotateY(90. * deg); // To make it perpendicular to the x-axis
+
+    // Now define the rotation of the scintillator module for the TOF
+    G4RotationMatrix *rotPMTTOF = new G4RotationMatrix();
+    rotPMTTOF->rotateX(180. * deg);
+//    rotPMTTOF->rotateY(90. * deg); // First make it parallel to the x-axis
+//    rotPMTTOF->rotateZ(90. * deg); // To make it perpendicular to the x-axis
+
+    // Make a special case for the TOF simulations if the flag is true
+    // The standard ALMOND configuration is chosen otherwise
+    if (TOFSetupOn){
+    	// Note that the lab position must be set to (0,0,0) in the preRun macro
+	// All the position offsets will be applied to the single module
+	xOffset = 0;
+	yOffset = 0;
+	zOffset = 0;
+
+	new G4PVPlacement(rotScintTOF, G4ThreeVector(xOffset, yOffset, zOffset),
+            scintSuperModule->GetMainLogicalVolume(), "TOFScintillatorModule", labWorld_log,
+            false, 0, true); // Turn off the on-the-fly overlap check
+
+        //Place the optical pad
+        zOffset = Lx/2.+ opticalPadThickness/2.; // x-z offsets are same
+        // Optical pad physical volume
+        new G4PVPlacement(rotScintTOF, G4ThreeVector(xOffset, yOffset, zOffset),
+            opticalPad_log, "TOFOpticalPad", labWorld_log,
+            false, 0, true); // Turn off the on-the-fly overlap check	
+        //Then place the PMT
+        zOffset = LxPMT/2. + Lx/2. + opticalPadThickness; // x-z offsets are same
+        // Now place the physical volume of the PMT
+        new G4PVPlacement(rotPMTTOF, G4ThreeVector(xOffset, yOffset, zOffset),
+            pmt9302B->GetMainLogicalVolume(), "TOFPMT", labWorld_log,
+            false, 0, true); // Turn off the on-the-fly overlap check         
+        //Then place the PMT endcap
+        zOffset = LxPMTEndCap/2. + Lx/2 + LxPMT + opticalPadThickness; // x-z offsets are same
+        // Now place the physical volume of the PMT endcap
+        new G4PVPlacement(rotPMTTOF, G4ThreeVector(xOffset, yOffset, zOffset),
+            pmtEndCap9302B->GetMainLogicalVolume(), "TOFPMTEndcap", labWorld_log,
+            false, 0, true); // Turn off the on-the-fly overlap check	    
     }
+    else {
+    	for (G4int i=1; i<=nSuperModulesZ; i++){
+            // The nY x nZ scintillator array lies on y-z plane
+            // The enumeration starts from 1st row on the
+	    // positive z-axis. The module number increases 
+	    // from left to right and from top to bottom.
+            // The whole array is symmetric around x-axis.
+            for (G4int j=1; j<=nSuperModulesY; j++){	
+	        //The y-z offsets are determined by the bar size and air gap dimensions
+	    	// The z-air gap must be set to at least 1.6 cm in the macro to avoid overlap
+                
+            	// Set the y-z offsets for this module
+            	zOffset = static_cast<double>(nSuperModulesZ-2*i+1)*(Lz+airGapBetweenSuperModulesZ)*0.5;
+            	yOffset = static_cast<double>(-nSuperModulesY+2*j-1)*(Ly+airGapBetweenSuperModulesY)*0.5;
+            	// Now place the physical volume of the individual module
+            	// We need to rotate the modules such that any two adjacent modules
+	    	// do not face in the same direction
+	    	if ((i%2 == 1 && j%2==1) || (i%2 == 0 && j%2==0)){
+	       	    // if both row and column are even or odd,
+		    // the scintillator faces +x and PMT faces -x direction
+                    // Now place the physical volume of the individual module
+		    // Don't rotate the scintillator modules
+		    // For this configuration, x=0 is always the middle of the scintillator modules.
+                    xOffset = 0.;
+		    name.str("");
+                    name << "ScintillatorSuperModule_" << counter;
+                    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
+                       scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
+                       false, counter, true); // Turn off the on-the-fly overlap check
+	            if (assemblePMTArray){
+		        //Place the optical pad
+		        xOffset = Lx/2. + opticalPadThickness/2.; // y-z offsets are same
+	                name.str("");
+	                name <<"OpticalPad_" << counter;
+	                // Optical pad physical volume
+//		        new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+		        new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
+		            opticalPad_log, name.str(), labWorld_log,
+			    false, counter, true); // Turn off the on-the-fly overlap check	    
+	                //Then place the PMT
+                        xOffset = LxPMT/2. + Lx/2. + opticalPadThickness; // y-z offsets are same
+		        name.str("");
+                        name << "PMT9302B_" << counter;	
+		        // Now place the physical volume of the PMT
+                        new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+                            pmt9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
+                            false, counter, true); // Turn off the on-the-fly overlap check	    
+	                //Then place the PMT endcap
+                    	xOffset = LxPMTEndCap/2. + Lx/2 + LxPMT + opticalPadThickness; // y-z offsets are same
+		        name.str("");
+                    	name << "PMTEndcap9302B_" << counter;	
+		    	// Now place the physical volume of the PMT endcap
+                    	new G4PVPlacement(rotPMT, G4ThreeVector(xOffset, yOffset, zOffset),
+                            pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
+                            false, counter, true); // Turn off the on-the-fly overlap check	    
+		    }
+	        }
+	        else {
+                    // In this case, the scintillator faces -x and PMT faces +x direction
+                    // Now place the physical volume of the individual module
+                    // ROTATE the scintillator modules
+                    xOffset = 0.;
+                    name.str("");
+                    name << "ScintillatorSuperModule_" << counter;	
+		    // Rotate the scintillator
+                    // Now place the physical volume of the individual module
+                    new G4PVPlacement(rotScint, G4ThreeVector(xOffset, yOffset, zOffset),
+                        scintSuperModule->GetMainLogicalVolume(), name.str(), labWorld_log,
+                        false, counter, true); // Turn off the on-the-fly overlap check
+		    if (assemblePMTArray){
+		        //Place the optical pad
+                        xOffset = -Lx/2. - opticalPadThickness/2.; // y-z offsets are same
+                        name.str("");
+                        name <<"OpticalPad_" << counter;
+                        // Optical pad physical volume
+//                      new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+                        new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
+                            opticalPad_log, name.str(), labWorld_log,
+                            false, counter, true); // Turn off the on-the-fly overlap check
+                        //Then place the PMT
+                        xOffset = -LxPMT/2. - Lx/2. - opticalPadThickness; // y-z offsets are same
+                        name.str("");
+                        name << "PMT9302B_" << counter;
+                        // Now place the physical volume of the PMT
+		        // We have a different rotation for PMTs
+                        new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+                            pmt9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
+                            false, counter, true); // Turn off the on-the-fly overlap check
+                        //Then place the PMT endcap
+                        xOffset = -LxPMTEndCap/2. - Lx/2. - LxPMT - opticalPadThickness; // y-z offsets are same
+                        name.str("");
+                        name << "PMTEndcap9302B_" << counter;
+                        // Now place the physical volume of the PMT endcap
+		        // We have a different rotation for PMTs
+                        new G4PVPlacement(rotPMTv2, G4ThreeVector(xOffset, yOffset, zOffset),
+                            pmtEndCap9302B->GetMainLogicalVolume(), name.str(), labWorld_log,
+                            false, counter, true); // Turn off the on-the-fly overlap check
+                    }
+	        }
+	        // Don't forget the counter
+	        counter++;
+            }
+        }
+    }	
 
     G4cout <<"Total number of scintillator supermodule+PMT pairs is " << counter << G4endl;
 
@@ -753,3 +799,11 @@ void LNGSNeutronDetectorConstruction::SetLabWallThickness(G4double val)
     G4cout << "LNGSNeutronDetectorConstruction::LabWallThickness is set to " << val << G4endl;
 }
 
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetTOF()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorConstruction::SetTOFSetup(G4bool val)
+{
+    TOFSetupOn = val;
+    G4cout << "LNGSNeutronDetectorConstruction::TOFSetupOn option is set to " << val << G4endl;
+}
