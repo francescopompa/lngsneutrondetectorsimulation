@@ -61,7 +61,10 @@
 ### LabWall Commands
 #/LNGS/detector/LabWallsOn false
 #/LNGS/detector/LabDimetions 559 314 426 cm
+### Command below is for the tagged neutron capture setup (50 cm)
 #/LNGS/detector/LabWallPosition 9.5 110 133  cm #(559/2-270,314/2-47,426/2-80)
+### Command below is for the TOF setup
+#/LNGS/detector/LabWallPosition 106.5 64.5 -43 cm  #direct TOF neutrons from 217,0,0 cm in -x direction
 #/LNGS/detector/LabWallThickness 10 cm
 
 ### Optical Pad Commands
