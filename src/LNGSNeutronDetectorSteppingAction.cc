@@ -50,7 +50,8 @@ void LNGSNeutronDetectorSteppingAction::UserSteppingAction(const G4Step* pStep){
 //    G4cout << "Step time in nanoseconds = " << time << G4endl;
 
     if (time >= stepKillTimeInNanoseconds){
-//        G4cout<< " This is a late track. It shall be killed along with its secondaries." << G4endl;
-	pStep->GetTrack()->SetTrackStatus(fKillTrackAndSecondaries);
+//        G4cout<< " This is a late track. It shall be killed" << G4endl;
+//	pStep->GetTrack()->SetTrackStatus(fKillTrackAndSecondaries); // This command deletes all the previous tracks in the stack.
+	pStep->GetTrack()->SetTrackStatus(fStopAndKill);
     }
 }

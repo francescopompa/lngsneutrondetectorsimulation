@@ -98,6 +98,7 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/geantino_run_volume.mac
   macros/preRun.mac
   macros/preRunBatch.mac
+  macros/neutron_run.mac
   macros/neutron_run_volume.mac
   macros/Cf252_neutron_run.mac
   macros/Cf252_neutron_shooting_straight.mac
