@@ -1,0 +1,85 @@
+# This is the gamma-correlated neutron emission spectrum
+# The spectrum is based on Fig 1. of Ito2023:
+# https://www.sciencedirect.com/science/article/pii/S0168900223006927
+# The curve denoted by "2" was considered to retrieve the spectral information
+#
+# Set some default verbose
+#/control/verbose 2
+#/control/saveHistory
+/run/verbose 0
+/tracking/verbose 0
+/event/verbose 0
+
+#
+# Change the default number of threads (in multi-threaded mode)
+#/run/numberOfThreads 4
+#
+# Initialize kernel
+/run/initialize
+
+/LNGS/analysis/outputFileDir .
+/LNGS/analysis/outputFileName AmBe_Ito_neutron_run
+
+/gps/particle neutron
+/gps/position 217 0 0 cm
+#/gps/direction -1 0 0
+/gps/ang/type iso
+/gps/ene/type User
+/gps/hist/type energy
+
+####Histogram begins######
+/gps/hist/point 1.55 0.0
+/gps/hist/point 1.65 0.008
+/gps/hist/point 1.75 0.018
+/gps/hist/point 1.85 0.033
+/gps/hist/point 1.95 0.048
+/gps/hist/point 2.05 0.05
+/gps/hist/point 2.15 0.053
+/gps/hist/point 2.25 0.061
+/gps/hist/point 2.35 0.071
+/gps/hist/point 2.45 0.078
+/gps/hist/point 2.55 0.085
+/gps/hist/point 2.65 0.096
+/gps/hist/point 2.75 0.118
+/gps/hist/point 2.85 0.136
+/gps/hist/point 2.95 0.149
+/gps/hist/point 3.05 0.162
+/gps/hist/point 3.15 0.165
+/gps/hist/point 3.25 0.163
+/gps/hist/point 3.35 0.16
+/gps/hist/point 3.45 0.154
+/gps/hist/point 3.55 0.147
+/gps/hist/point 3.65 0.138
+/gps/hist/point 3.75 0.137
+/gps/hist/point 3.85 0.135
+/gps/hist/point 3.95 0.13
+/gps/hist/point 4.05 0.123
+/gps/hist/point 4.15 0.124
+/gps/hist/point 4.25 0.127
+/gps/hist/point 4.35 0.132
+/gps/hist/point 4.45 0.138
+/gps/hist/point 4.55 0.142
+/gps/hist/point 4.65 0.139
+/gps/hist/point 4.75 0.141
+/gps/hist/point 4.85 0.146
+/gps/hist/point 4.95 0.149
+/gps/hist/point 5.05 0.143
+/gps/hist/point 5.15 0.137
+/gps/hist/point 5.25 0.127
+/gps/hist/point 5.35 0.119
+/gps/hist/point 5.45 0.108
+/gps/hist/point 5.55 0.097
+/gps/hist/point 5.65 0.084
+/gps/hist/point 5.75 0.074
+/gps/hist/point 5.85 0.063
+/gps/hist/point 5.95 0.053
+/gps/hist/point 6.05 0.042
+/gps/hist/point 6.15 0.025
+/gps/hist/point 6.25 0.01
+/gps/hist/point 6.35 0.006
+/gps/hist/point 6.45 0.003
+/gps/hist/point 6.55 0.0
+####Histogram ends######
+
+/run/beamOn 100000
+exit
