@@ -39,12 +39,24 @@ void LNGSNeutronDetectorLabWallsSD::Initialize(G4HCofThisEvent* pHitsCollectionO
 
 G4bool LNGSNeutronDetectorLabWallsSD::ProcessHits(G4Step* pStep, G4TouchableHistory *)
 {
+    // This class is manipulated to decrease the size of the simulation output significantly
+    // The essential idea is to only store the very first hit in the lab wall volume induced by neutron interaction
+    // As a result, the number of lab wall hits will either be 0 or 1.
+    // The time of the lab wall hit will be compared to the scintillator hit to determine
+    // whether the neutron is direct or indirect.	
     G4double dEnergyDeposited = pStep->GetTotalEnergyDeposit();
     G4Track *pTrack = pStep->GetTrack();
-//    if ( dEnergyDeposited == 0.) return false;
+    if ( dEnergyDeposited == 0.) return false; // Discard hits that don't deposit any energy
    
     // Ignore optical photons for now
     if (strcmp(pTrack->GetDefinition()->GetParticleName(), "opticalphoton") == 0) return false;
+    // Ignore hits due to electrons, positrons and gammas
+    if (strcmp(pTrack->GetDefinition()->GetParticleName(), "e-") == 0) return false;
+    if (strcmp(pTrack->GetDefinition()->GetParticleName(), "e+") == 0) return false;
+    if (strcmp(pTrack->GetDefinition()->GetParticleName(), "gamma") == 0) return false;
+    // If there is already an entry in the hit collection, do not add any more hits
+//    G4int NbHits = pLNGSNeutronDetectorLabWallsHitsCollection->entries();
+//    if (NbHits > 0) return false;
     
     LNGSNeutronDetectorLabWallsHit* pHit = new LNGSNeutronDetectorLabWallsHit();
 
@@ -79,7 +91,7 @@ void LNGSNeutronDetectorLabWallsSD::EndOfEvent(G4HCofThisEvent *)
    // For debuging purposes, print out all the hits
    G4int NbHits = pLNGSNeutronDetectorLabWallsHitsCollection->entries();
    G4cout << "\n-------->Hits Collection: in this event there are " << NbHits
-            << " hits in the gamma shield: " << G4endl;
+            << " hits in the lab wall: " << G4endl;
    for (G4int i=0;i<NbHits;i++) (*pLNGSNeutronDetectorLabWallsHitsCollection)[i]->Print();
 */
 }

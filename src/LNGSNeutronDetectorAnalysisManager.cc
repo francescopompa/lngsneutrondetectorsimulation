@@ -284,6 +284,10 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     G4int nLabWallsHits = 0;
     G4int nLabWallsSteps = 0;
 
+    // These variables are for the special trick to save only the first neutron-induced hit in the lab wall volume
+    G4int indexLabWallsHits = -100;
+    G4float timeLabWallHits = 1000000.;
+    G4float tempTimeLabWallHits;
 
     if(pHCofThisEvent){
  
@@ -387,12 +391,31 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             nBGOSteps++;
         }
         // Loop over LabWalls hits
+	// Then determine the earliest hit and only save that hit
         if(saveLabWallHits){
             for (G4int i=0; i<nLabWallsHits; i++){
                 LNGSNeutronDetectorLabWallsHit *pHit = (*pLabWallsHitsCollection)[i];
                 energyDep = pHit->GetEnergyDeposit()/keV; // energy deposit in this hit
                 if ( saveNonZeroEnergyDepositsOnly && !energyDep ) continue; // ignore zero energy deposits
-                eventDataStructure->hitLabWallsParticleName->push_back(pHit->GetParticleName());
+		tempTimeLabWallHits = pHit->GetTime()/ns;
+		if (tempTimeLabWallHits < timeLabWallHits){
+	            indexLabWallsHits = i;
+    		    timeLabWallHits = tempTimeLabWallHits;		    
+		}
+//                eventDataStructure->hitLabWallsParticleName->push_back(pHit->GetParticleName());
+//                eventDataStructure->hitLabWallsProcessName->push_back(pHit->GetProcessName());
+//                eventDataStructure->hitLabWallsCreatorProcessName->push_back(pHit->GetCreatorProcessName());
+//                eventDataStructure->hitLabWallsEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
+//                eventDataStructure->hitLabWallsEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
+//                eventDataStructure->hitLabWallsTime_ns->push_back(pHit->GetTime()/ns);
+//                eventDataStructure->hitLabWallsTrackID->push_back(pHit->GetTrackID());
+//                eventDataStructure->hitLabWallsParentID->push_back(pHit->GetParentID());
+//                nLabWallsSteps++;
+            }
+	    if (indexLabWallsHits > -100){
+//	    if (nLabWallsHits > 0){
+	        LNGSNeutronDetectorLabWallsHit *pHit = (*pLabWallsHitsCollection)[indexLabWallsHits];
+    	        eventDataStructure->hitLabWallsParticleName->push_back(pHit->GetParticleName());
                 eventDataStructure->hitLabWallsProcessName->push_back(pHit->GetProcessName());
                 eventDataStructure->hitLabWallsCreatorProcessName->push_back(pHit->GetCreatorProcessName());
                 eventDataStructure->hitLabWallsEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
@@ -400,8 +423,18 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
                 eventDataStructure->hitLabWallsTime_ns->push_back(pHit->GetTime()/ns);
                 eventDataStructure->hitLabWallsTrackID->push_back(pHit->GetTrackID());
                 eventDataStructure->hitLabWallsParentID->push_back(pHit->GetParentID());
-                nLabWallsSteps++;
-            }
+                nLabWallsSteps=1;
+//		G4cout << "STORED LAB WALL HIT" << G4endl;
+//		G4cout << "Particle Name = " << pHit->GetParticleName() << G4endl;
+//		G4cout << "Energy deposit = " << pHit->GetEnergyDeposit()/keV << G4endl;
+//		G4cout << "Time = " << pHit->GetTime()/ns << G4endl;
+//	        G4cout << "Track ID = " << pHit->GetTrackID() << G4endl;
+//		G4cout << "Parent ID = " << pHit->GetParentID() << G4endl;	
+	    }
+//	    else if (nLabWallsHits == 0) {
+//		G4cout << "NO ELLIGIBLE LAB WALL HIT FOUND" << G4endl;     
+//	    }
+//	    else {}
         }
     }
 
