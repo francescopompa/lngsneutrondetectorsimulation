@@ -20,6 +20,11 @@
 # Initialize kernel
 /run/initialize
 
+/gps/particle geantino
+/gps/position 217 0 0 cm
+/gps/direction -1 0 0
+/gps/energy 1 MeV
+
 # Use this open statement to create a .heprep file suitable for
 # viewing in HepRApp:
 #/vis/open HepRepFile

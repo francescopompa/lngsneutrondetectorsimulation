@@ -7,6 +7,7 @@ of the analysis manager class.
 Change log
   Oct-4-2021 - Initial submission 
   Sep-27-2024 - Lab wall hit command added (originally by Felix)
+  Apr-16-2026 - Paraffin box hit command added
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -54,6 +55,10 @@ LNGSNeutronDetectorAnalysisMessenger::LNGSNeutronDetectorAnalysisMessenger(LNGSN
     analysisSaveLabWallHitsCmd->SetGuidance("Save Hits in Lab Wall");
     analysisSaveLabWallHitsCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
 
+    analysisSaveParaffinBoxHitsCmd = new G4UIcmdWithABool("/LNGS/analysis/saveParaffinBoxHits", this);
+    analysisSaveParaffinBoxHitsCmd->SetGuidance("Save Hits in Lab Wall");
+    analysisSaveParaffinBoxHitsCmd->AvailableForStates(G4State_PreInit, G4State_Idle);
+
 }
 
 //------++++++------++++++------++++++------++++++------++++++------++++++------
@@ -69,6 +74,7 @@ LNGSNeutronDetectorAnalysisMessenger::~LNGSNeutronDetectorAnalysisMessenger()
     delete analysisSaveNonZeroEnergyStepsOnlyCmd;
     delete analysisSavePositionInScintillatorCmd;
     delete analysisSaveLabWallHitsCmd;
+    delete analysisSaveParaffinBoxHitsCmd;
 
 }
 
@@ -94,4 +100,6 @@ void LNGSNeutronDetectorAnalysisMessenger::SetNewValue(G4UIcommand* command, G4S
     if (command == analysisSaveLabWallHitsCmd)
         analysisManager->SaveLabWallHits(analysisSaveLabWallHitsCmd->GetNewBoolValue(newValue));
 
+    if (command == analysisSaveParaffinBoxHitsCmd)
+        analysisManager->SaveParaffinBoxHits(analysisSaveParaffinBoxHitsCmd->GetNewBoolValue(newValue));
 }

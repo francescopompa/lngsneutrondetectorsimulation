@@ -23,6 +23,7 @@ class G4VPhysicalVolume;
 #include "LNGSNeutronDetectorShielding.hh"
 #include "LNGSNeutronDetectorBGO.hh"
 #include "LNGSNeutronDetectorLabWalls.hh"
+#include "LNGSNeutronDetectorParaffinBox.hh"
 #include "LNGSNeutronDetectorMessenger.hh"
 
 class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
@@ -53,6 +54,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4bool BGODetectorOn;
         G4bool AmBeSourceOn;
         G4bool TOFSetupOn;
+        G4bool TOFParaffinBoxOn;
         G4bool LabWallsOn;
 	G4double shieldingThickness;
 	G4String shieldingMaterial;
@@ -76,6 +78,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         G4LogicalVolume* AmBeRodLogicalVolume;
         G4LogicalVolume* AmBeMainLogicalVolume;
         G4LogicalVolume* LabWallsLogicalVolume;
+        G4LogicalVolume* ParaffinBoxLogicalVolume;
 
         LNGSNeutronDetectorScintillatorSuperModule* scintSuperModule;
         LNGSNeutronDetectorPMT9302B* pmt9302B;
@@ -83,6 +86,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
         LNGSNeutronDetectorShielding* shielding;
         LNGSNeutronDetectorBGO* BGO;
         LNGSNeutronDetectorLabWalls* LabWalls;
+        LNGSNeutronDetectorParaffinBox* ParaffinBox;
 	LNGSNeutronDetectorMaterials * ptrMaterials;
         LNGSNeutronDetectorMessenger* detectorMessenger;	
 
@@ -136,6 +140,7 @@ class LNGSNeutronDetectorConstruction : public G4VUserDetectorConstruction
     public:
 
 	void SetTOFSetup (G4bool);	
+	void SetTOFParaffinBox (G4bool);	
 
     public:
         void SetLabWallsOn(G4bool val){LabWallsOn=val;};

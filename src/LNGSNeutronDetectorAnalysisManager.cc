@@ -18,6 +18,7 @@ Change Log
     Feb-13-2024 - Birks-corrected energy branch added
     Feb-24-2024 - LCE map hit branches added
     Sep-27-2024 - BGO and Lab wall hits added (originally made by Felix)
+    Apr-16-2026 - Paraffin box hits added 
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -27,6 +28,7 @@ Change Log
 #include "LNGSNeutronDetectorShieldingHit.hh"
 #include "LNGSNeutronDetectorBGOHit.hh"
 #include "LNGSNeutronDetectorLabWallsHit.hh"
+#include "LNGSNeutronDetectorParaffinBoxHit.hh"
 #include "LNGSNeutronDetectorEventDataStructure.hh"
 #include "LNGSNeutronDetectorAnalysisManager.hh"
 
@@ -64,12 +66,14 @@ LNGSNeutronDetectorAnalysisManager::LNGSNeutronDetectorAnalysisManager()
     outputFileDir=".";
     saveNonZeroEnergyDepositsOnly=true;
     saveLabWallHits=false;
+    saveParaffinBoxHits=false;
     savePositionInScintillator=false;
     iScintillatorModuleHitsCollectionID = -1;
     iPmtHitsCollectionID = -1;
     iShieldingHitsCollectionID = -1;
     iBGOHitsCollectionID = -1;
     iLabWallsHitsCollectionID = -1;
+    iParaffinBoxHitsCollectionID = -1;
     eventDataStructure = new LNGSNeutronDetectorEventDataStructure();        
     pAnalysisMessenger = new LNGSNeutronDetectorAnalysisMessenger(this);
 
@@ -191,6 +195,17 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfRun(const G4Run *pRun, G4long se
     outputEventTree->Branch("stepLabWallTrackID", "vector<int>", &eventDataStructure->hitLabWallsTrackID);
     outputEventTree->Branch("stepLabWallParentID", "vector<int>", &eventDataStructure->hitLabWallsParentID);
 
+    // ParaffinBox hit information
+    outputEventTree->Branch("numberOfParaffinBoxSteps", &eventDataStructure->numberOfParaffinBoxSteps, "numberOfParaffinBoxSteps/I");
+    outputEventTree->Branch("stepParaffinBoxParticleName", "vector<string>",  &eventDataStructure->hitParaffinBoxParticleName);
+    outputEventTree->Branch("stepParaffinBoxProcessName", "vector<string>",  &eventDataStructure->hitParaffinBoxProcessName);
+    outputEventTree->Branch("stepParaffinBoxCreatorProcessName", "vector<string>",  &eventDataStructure->hitParaffinBoxCreatorProcessName);
+    outputEventTree->Branch("stepParaffinBoxTime_ns", "vector<float>",  &eventDataStructure->hitParaffinBoxTime_ns);
+    outputEventTree->Branch("stepParaffinBoxEnergyDeposit_keV", "vector<float>",  &eventDataStructure->hitParaffinBoxEnergyDeposit_keV);
+    outputEventTree->Branch("stepParaffinBoxEnergyKinetic_keV", "vector<float>",  &eventDataStructure->hitParaffinBoxEnergyKinetic_keV);
+    outputEventTree->Branch("stepParaffinBoxTrackID", "vector<int>", &eventDataStructure->hitParaffinBoxTrackID);
+    outputEventTree->Branch("stepParaffinBoxParentID", "vector<int>", &eventDataStructure->hitParaffinBoxParentID);
+
     // Primary particle information
     outputEventTree->Branch("numberOfPrimaries", &eventDataStructure->numberOfPrimaries, "numberOfPrimaries/I");
     outputEventTree->Branch("primaryParticleName", "vector<string>", eventDataStructure->primaryParticleName);
@@ -255,6 +270,10 @@ void LNGSNeutronDetectorAnalysisManager::BeginOfEvent(const G4Event *)
         G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
         iLabWallsHitsCollectionID = pSDManager->GetCollectionID("LabWallsHitsCollection");
     }
+    if(iParaffinBoxHitsCollectionID == -1){
+        G4SDManager *pSDManager = G4SDManager::GetSDMpointer();
+        iParaffinBoxHitsCollectionID = pSDManager->GetCollectionID("ParaffinBoxHitsCollection");
+    }
 
 }
 
@@ -273,6 +292,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     LNGSNeutronDetectorShieldingHitsCollection *pShieldingHitsCollection = 0;
     LNGSNeutronDetectorBGOHitsCollection *pBGOHitsCollection = 0;
     LNGSNeutronDetectorLabWallsHitsCollection *pLabWallsHitsCollection = 0;
+    LNGSNeutronDetectorParaffinBoxHitsCollection *pParaffinBoxHitsCollection = 0;
 
     G4int nScintHits = 0;
     G4int nScintSteps = 0;
@@ -283,11 +303,16 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     G4int nBGOSteps = 0;
     G4int nLabWallsHits = 0;
     G4int nLabWallsSteps = 0;
+    G4int nParaffinBoxHits = 0;
+    G4int nParaffinBoxSteps = 0;
 
     // These variables are for the special trick to save only the first neutron-induced hit in the lab wall volume
     G4int indexLabWallsHits = -100;
     G4float timeLabWallHits = 1000000.;
     G4float tempTimeLabWallHits;
+    G4int indexParaffinBoxHits = -100;
+    G4float timeParaffinBoxHits = 1000000.;
+    G4float tempTimeParaffinBoxHits;
 
     if(pHCofThisEvent){
  
@@ -315,13 +340,17 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
             pLabWallsHitsCollection = (LNGSNeutronDetectorLabWallsHitsCollection *)(pHCofThisEvent->GetHC(iLabWallsHitsCollectionID));
             nLabWallsHits = (pLabWallsHitsCollection)?(pLabWallsHitsCollection->entries()):(0);
         }
+        if(iParaffinBoxHitsCollectionID != -1){
+            pParaffinBoxHitsCollection = (LNGSNeutronDetectorParaffinBoxHitsCollection *)(pHCofThisEvent->GetHC(iParaffinBoxHitsCollectionID));
+            nParaffinBoxHits = (pParaffinBoxHitsCollection)?(pParaffinBoxHitsCollection->entries()):(0);
+        }
 
     }
 
     // Fill up the data structure
     G4double energyDep = 0.;
     
-    if (nScintHits || nPmtHits || nShieldingHits || nBGOHits || nLabWallsHits){
+    if (nScintHits || nPmtHits || nShieldingHits || nBGOHits || nLabWallsHits || nParaffinBoxHits){
 
         // Loop over scintillator module hits
 	for (G4int i=0; i<nScintHits; i++){
@@ -402,15 +431,6 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 	            indexLabWallsHits = i;
     		    timeLabWallHits = tempTimeLabWallHits;		    
 		}
-//                eventDataStructure->hitLabWallsParticleName->push_back(pHit->GetParticleName());
-//                eventDataStructure->hitLabWallsProcessName->push_back(pHit->GetProcessName());
-//                eventDataStructure->hitLabWallsCreatorProcessName->push_back(pHit->GetCreatorProcessName());
-//                eventDataStructure->hitLabWallsEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
-//                eventDataStructure->hitLabWallsEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
-//                eventDataStructure->hitLabWallsTime_ns->push_back(pHit->GetTime()/ns);
-//                eventDataStructure->hitLabWallsTrackID->push_back(pHit->GetTrackID());
-//                eventDataStructure->hitLabWallsParentID->push_back(pHit->GetParentID());
-//                nLabWallsSteps++;
             }
 	    if (indexLabWallsHits > -100){
 //	    if (nLabWallsHits > 0){
@@ -436,6 +456,43 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
 //	    }
 //	    else {}
         }
+        // Loop over ParaffinBox hits
+	// Then determine the earliest hit and only save that hit
+        if(saveParaffinBoxHits){
+            for (G4int i=0; i<nParaffinBoxHits; i++){
+                LNGSNeutronDetectorParaffinBoxHit *pHit = (*pParaffinBoxHitsCollection)[i];
+                energyDep = pHit->GetEnergyDeposit()/keV; // energy deposit in this hit
+                if ( saveNonZeroEnergyDepositsOnly && !energyDep ) continue; // ignore zero energy deposits
+		tempTimeParaffinBoxHits = pHit->GetTime()/ns;
+		if (tempTimeParaffinBoxHits < timeParaffinBoxHits){
+	            indexParaffinBoxHits = i;
+    		    timeParaffinBoxHits = tempTimeParaffinBoxHits;		    
+		}
+            }
+	    if (indexParaffinBoxHits > -100){
+//	    if (nLabWallsHits > 0){
+	        LNGSNeutronDetectorParaffinBoxHit *pHit = (*pParaffinBoxHitsCollection)[indexParaffinBoxHits];
+    	        eventDataStructure->hitParaffinBoxParticleName->push_back(pHit->GetParticleName());
+                eventDataStructure->hitParaffinBoxProcessName->push_back(pHit->GetProcessName());
+                eventDataStructure->hitParaffinBoxCreatorProcessName->push_back(pHit->GetCreatorProcessName());
+                eventDataStructure->hitParaffinBoxEnergyDeposit_keV->push_back(pHit->GetEnergyDeposit()/keV);
+                eventDataStructure->hitParaffinBoxEnergyKinetic_keV->push_back(pHit->GetEnergyKinetic()/keV);
+                eventDataStructure->hitParaffinBoxTime_ns->push_back(pHit->GetTime()/ns);
+                eventDataStructure->hitParaffinBoxTrackID->push_back(pHit->GetTrackID());
+                eventDataStructure->hitParaffinBoxParentID->push_back(pHit->GetParentID());
+                nParaffinBoxSteps=1;
+//		G4cout << "STORED PARAFFIN BOX HIT" << G4endl;
+//		G4cout << "Particle Name = " << pHit->GetParticleName() << G4endl;
+//		G4cout << "Energy deposit = " << pHit->GetEnergyDeposit()/keV << G4endl;
+//		G4cout << "Time = " << pHit->GetTime()/ns << G4endl;
+//	        G4cout << "Track ID = " << pHit->GetTrackID() << G4endl;
+//		G4cout << "Parent ID = " << pHit->GetParentID() << G4endl;	
+	    }
+//	    else if (nParaffinBoxHits == 0) {
+//		G4cout << "NO ELLIGIBLE PARAFFIN BOX HIT FOUND" << G4endl;     
+//	    }
+//	    else {}
+        }
     }
 
     // Step number information
@@ -444,6 +501,7 @@ void LNGSNeutronDetectorAnalysisManager::EndOfEvent(const G4Event *pEvent)
     eventDataStructure->numberOfShieldingSteps=nShieldingSteps;
     eventDataStructure->numberOfBGOSteps=nBGOSteps;
     eventDataStructure->numberOfLabWallsSteps=nLabWallsSteps;
+    eventDataStructure->numberOfParaffinBoxSteps=nParaffinBoxSteps;
     // Event information
     eventDataStructure->eventNumber = pEvent->GetEventID();
 

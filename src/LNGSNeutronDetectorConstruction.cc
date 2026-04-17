@@ -23,6 +23,7 @@ Change Log
     Sep-27-2024 - Adding BGO, AmBe source and lab walls as coded by Felix
     Feb-20-2025 - Adding the bottom-plate-only for the lead shield, as imported from Felix' branch
     Mar-3-2026 - Adding a flag to pick the TOF measurement configuration
+    Apr-16-2026 - Adding a paraffin box to the TOF configuration
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -62,6 +63,7 @@ LNGSNeutronDetectorConstruction::LNGSNeutronDetectorConstruction()
     AmBeSourceOn=false;
     LabWallsOn=false;
     TOFSetupOn=false;
+    TOFParaffinBoxOn=false;
     // Construction of materials
     ptrMaterials = LNGSNeutronDetectorMaterials::GetInstance();
     // Detector messenger
@@ -143,6 +145,8 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
     BGO=new LNGSNeutronDetectorBGO();
     //LabWall Instance
     LabWalls=new LNGSNeutronDetectorLabWalls(LabDimentions,LabWallThickness);
+    //ParaffinBox instance
+    ParaffinBox=new LNGSNeutronDetectorParaffinBox();
 
     // Define optical pad geometry
     G4Box* opticalPad_tubs = new G4Box("opticalPad_tubs",
@@ -202,7 +206,15 @@ G4VPhysicalVolume* LNGSNeutronDetectorConstruction::Construct() {
         // Now place the physical volume of the PMT endcap
         new G4PVPlacement(rotPMTTOF, G4ThreeVector(xOffset, yOffset, zOffset),
             pmtEndCap9302B->GetMainLogicalVolume(), "TOFPMTEndcap", labWorld_log,
-            false, 0, true); // Turn off the on-the-fly overlap check	    
+            false, 0, true); // Turn off the on-the-fly overlap check
+	if (TOFParaffinBoxOn){
+	    xOffset = 110.*cm;
+    	    yOffset = 0.*cm;
+	    zOffset = 0.*cm;
+	    new G4PVPlacement(0, G4ThreeVector(xOffset, yOffset, zOffset),
+                ParaffinBox->GetMainLogicalVolume(), "TOFParaffinBox", labWorld_log,
+                false, counter, true); // Turn off the on-the-fly overlap check            	    
+	}	
     }
     else {
     	for (G4int i=1; i<=nSuperModulesZ; i++){
@@ -806,4 +818,13 @@ void LNGSNeutronDetectorConstruction::SetTOFSetup(G4bool val)
 {
     TOFSetupOn = val;
     G4cout << "LNGSNeutronDetectorConstruction::TOFSetupOn option is set to " << val << G4endl;
+}
+
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+//                          SetTOFParaffinBox()
+//------++++++------++++++------++++++------++++++------++++++------++++++------
+void LNGSNeutronDetectorConstruction::SetTOFParaffinBox(G4bool val)
+{
+    TOFParaffinBoxOn = val;
+    G4cout << "LNGSNeutronDetectorConstruction::TOFParaffinBoxOn option is set to " << val << G4endl;
 }

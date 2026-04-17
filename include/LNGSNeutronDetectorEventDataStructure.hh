@@ -85,7 +85,18 @@ class LNGSNeutronDetectorEventDataStructure
         vector<int> *hitLabWallsTrackID;
         vector<int> *hitLabWallsParentID;
 
-        // Primary particle information
+        // ParaffinBox
+        int numberOfParaffinBoxSteps;
+        vector<string> *hitParaffinBoxParticleName;
+        vector<string> *hitParaffinBoxProcessName;
+        vector<string> *hitParaffinBoxCreatorProcessName;
+        vector<float> *hitParaffinBoxTime_ns;
+        vector<float> *hitParaffinBoxEnergyDeposit_keV;
+        vector<float> *hitParaffinBoxEnergyKinetic_keV;
+        vector<int> *hitParaffinBoxTrackID;
+        vector<int> *hitParaffinBoxParentID;
+
+	// Primary particle information
 	int numberOfPrimaries;
         vector<string> *primaryParticleName;
         vector<string> *primaryVolumeName;

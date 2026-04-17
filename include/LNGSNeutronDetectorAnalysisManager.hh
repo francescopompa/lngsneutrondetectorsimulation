@@ -64,6 +64,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
 	void SavePositionInScintillator(G4bool save){savePositionInScintillator = save;}
         void SaveLCEMapHit(G4int superModule, G4int parentID, G4double wavelength, G4int pheNumber);
         void SaveLabWallHits(G4bool save){saveLabWallHits = save;}
+        void SaveParaffinBoxHits(G4bool save){saveParaffinBoxHits = save;}
 
     // The function below creates one coherent output file name	
     private:
@@ -84,6 +85,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
         G4int iShieldingHitsCollectionID;
         G4int iBGOHitsCollectionID;
         G4int iLabWallsHitsCollectionID;
+        G4int iParaffinBoxHitsCollectionID;
 
 	TFile *outputFile;
 	TTree *outputEventTree;
@@ -103,6 +105,7 @@ class LNGSNeutronDetectorAnalysisManager  : public LNGSNeutronDetectorAnalysisMa
 	G4bool saveNonZeroEnergyDepositsOnly;
 	G4bool savePositionInScintillator;
 	G4bool saveLabWallHits;
+	G4bool saveParaffinBoxHits;
 
 	LNGSNeutronDetectorEventDataStructure *eventDataStructure;
 	LNGSNeutronDetectorAnalysisMessenger *pAnalysisMessenger;

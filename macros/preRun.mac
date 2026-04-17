@@ -57,6 +57,7 @@
 
 ### TOF Commands
 #/LNGS/detector/TOFSetupOn false
+#/LNGS/detector/TOFParaffinBoxOn false
 
 ### LabWall Commands
 #/LNGS/detector/LabWallsOn false
@@ -89,6 +90,9 @@
 
 ### Save the LabWall Hits
 #/LNGS/analysis/saveLabWallHits false
+
+### Save the ParaffinBox Hits
+#/LNGS/analysis/saveParaffinBoxHits false
 
 ### Turn off the track position recording by default
 /LNGS/analysis/saveTrackPositionInScintillator false

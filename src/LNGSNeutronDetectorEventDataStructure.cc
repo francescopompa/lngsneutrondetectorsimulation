@@ -20,6 +20,7 @@ Change Log
     Feb-13-2024 - Birks-corrected energy information added		  
     Feb-23-2024 - LCE map hits now added
     Sep-27-2024 - BGO and Lab Wall hits added    
+    Apr-16-2026 - Paraffin Box hits added    
 */
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -98,6 +99,17 @@ LNGSNeutronDetectorEventDataStructure::LNGSNeutronDetectorEventDataStructure()
     hitLabWallsEnergyKinetic_keV = new vector<float>;
     hitLabWallsTrackID = new vector<int>;
     hitLabWallsParentID = new vector<int>;  
+
+    // Paraffin Box hit information
+    numberOfParaffinBoxSteps=0;
+    hitParaffinBoxParticleName = new vector<string>;
+    hitParaffinBoxProcessName = new vector<string>;
+    hitParaffinBoxCreatorProcessName = new vector<string>;
+    hitParaffinBoxTime_ns = new vector<float>;
+    hitParaffinBoxEnergyDeposit_keV = new vector<float>;
+    hitParaffinBoxEnergyKinetic_keV = new vector<float>;
+    hitParaffinBoxTrackID = new vector<int>;
+    hitParaffinBoxParentID = new vector<int>;  
 
     //Primary information
     numberOfPrimaries=0;
@@ -179,6 +191,15 @@ LNGSNeutronDetectorEventDataStructure::~LNGSNeutronDetectorEventDataStructure()
     delete hitLabWallsEnergyKinetic_keV;
     delete hitLabWallsTrackID;
     delete hitLabWallsParentID;
+
+    delete hitParaffinBoxParticleName;
+    delete hitParaffinBoxProcessName;
+    delete hitParaffinBoxCreatorProcessName;
+    delete hitParaffinBoxTime_ns;
+    delete hitParaffinBoxEnergyDeposit_keV;
+    delete hitParaffinBoxEnergyKinetic_keV;
+    delete hitParaffinBoxTrackID;
+    delete hitParaffinBoxParentID;
 
     delete primaryParticleName;
     delete primaryVolumeName;
@@ -263,6 +284,16 @@ void LNGSNeutronDetectorEventDataStructure::Clear()
     hitLabWallsEnergyKinetic_keV->clear();
     hitLabWallsTrackID->clear();
     hitLabWallsParentID->clear();
+
+    numberOfParaffinBoxSteps=0;
+    hitParaffinBoxParticleName->clear();
+    hitParaffinBoxProcessName->clear();
+    hitParaffinBoxCreatorProcessName->clear();
+    hitParaffinBoxTime_ns->clear();
+    hitParaffinBoxEnergyDeposit_keV->clear();
+    hitParaffinBoxEnergyKinetic_keV->clear();
+    hitParaffinBoxTrackID->clear();
+    hitParaffinBoxParentID->clear();
 
     numberOfPrimaries=0;
     primaryParticleName->clear();

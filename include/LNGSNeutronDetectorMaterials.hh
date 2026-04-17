@@ -42,6 +42,7 @@ class LNGSNeutronDetectorMaterials
 	G4Material *BorosilicateGlass, *Bialkali, *Kovar, *Ceramic;
 	G4Material *Steel, *Aluminum, *NiFeAlloy, *Polyethylene, *BGO, *Concrete;
 	G4Material *SiliconeRubber, *PVC, *Acetal, *MuMetal, *BeCu, *PCB, *Plexiglass;
+	G4Material *Paraffin;
 	G4VisAttributes *White, *Blue, *Green, *Grey, *LGrey, *Red;
 	G4VisAttributes *Cyan, *Magenta, *Yellow, *Orange, *LBlue;
 	G4VisAttributes *LGreen, *Brown;
