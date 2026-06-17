@@ -134,11 +134,13 @@
 ### the command below needs to be uncommented.
 ### The command must be commented out to turn off the thermal scattering data.
 ### The thermal neutron scattering model is off by default.
-/LNGS/physics/useThermalNeutronScatteringData
+### COMMAND BELOW TURNED OFF BY DEFAULT AS OF 17/06/2026
+#/LNGS/physics/useThermalNeutronScatteringData
 
 ### Commend to use light collection efficiency map
 #/LNGS/stacking/setUseLCEMap false
 
 ### Set the maximum livetime for the tracks to reduce the computation time (i.e., especially for the TOF simulations) 
 ### The time set is in nanoseconds.
+### The default is set to 150 microseconds
 #/LNGS/stepping/setStepKillTimeInNanoseconds 500

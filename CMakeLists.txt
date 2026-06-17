@@ -102,8 +102,10 @@ set(LNGSNEUTRONDETECTOR_SCRIPTS
   macros/AmBe_Ito_neutron_run.mac
   macros/neutron_run_volume.mac
   macros/Cf252_neutron_run.mac
+  macros/Cf252_neutron_run_cos.mac
   macros/Cf252_neutron_shooting_straight.mac
   macros/LNGSgamma_sphere.mac
+  macros/LNGSgamma_sphere_cos.mac
   macros/optPhoton_run_volume.mac
   macros/optPhoton_run.mac
   macros/GammaSources.mac

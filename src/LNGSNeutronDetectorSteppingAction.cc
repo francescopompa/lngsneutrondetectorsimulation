@@ -25,7 +25,7 @@ Change Log
 //------++++++------++++++------++++++------++++++------++++++------++++++------
 LNGSNeutronDetectorSteppingAction::LNGSNeutronDetectorSteppingAction()
 {
-    stepKillTimeInNanoseconds = 100; // in nanoseconds    
+    stepKillTimeInNanoseconds = 150000; // in nanoseconds - 150 microseconds    
     pSteppingActionMessenger = new LNGSNeutronDetectorSteppingActionMessenger(this);
 }
 
