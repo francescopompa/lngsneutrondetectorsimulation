@@ -137,13 +137,18 @@
         ss << file_number;
         ss >> str2;
         ss.clear();
-        G4String lookuptable = "/kalinka/scratch/cz7466/LNGSNeutronDetector/DiceboxDatabase/Dec5-2021/Gd"+str+"/TruncatedOutput/25K_EventEnergies"+str2+".txt";
+        G4String lookuptable_Kalinka = "/kalinka/scratch/cz7466/LNGSNeutronDetector/DiceboxDatabase/Dec5-2021/Gd"+str+"/TruncatedOutput/25K_EventEnergies"+str2+".txt";
+        G4String lookuptable_ULITE = "/nfs/almond/DiceboxDatasets/Gd"+str+"/TruncatedOutput/25K_EventEnergies"+str2+".txt";
 //        G4cout <<"lookup table = " <<lookuptable << G4endl;
-        std::ifstream dicebox_file(lookuptable);
-        if (!dicebox_file)
-        {
-            G4cout << "GD156/158 GAMMA EMISSION DATAFILE NOT FOUND. We have a problem Houston!!!" << G4endl;
-            return nullptr;
+        std::ifstream dicebox_file(lookuptable_Kalinka);
+
+        if (!dicebox_file.is_open()) {
+            dicebox_file.open(lookuptable_ULITE);
+        }
+
+        if (!dicebox_file.is_open()) {
+            G4cerr << "Error: Could not open either lookup table for Gd." << G4endl;
+            std::exit(EXIT_FAILURE);  // or G4Exception(...)
         }
         std::string line;
         std::vector<std::string> parsed_string;
